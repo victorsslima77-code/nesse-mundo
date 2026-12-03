@@ -328,3 +328,44 @@ def tube(name, pts, r, mat, c, res=6):
     cu.materials.append(mat)
     c.objects.link(ob)
     return ob
+
+
+# ---------- biblioteca: assets, catálogos e salvamento ----------
+LIBDIR = os.path.join(ROOT, "biblioteca")
+CATS_FILE = os.path.join(LIBDIR, "blender_assets.cats.txt")
+
+
+def _catalog_id(path):
+    """Devolve o UUID do catálogo (cria a linha no blender_assets.cats.txt se não existir)."""
+    import uuid
+    os.makedirs(LIBDIR, exist_ok=True)
+    lines = open(CATS_FILE, encoding="utf-8").read().splitlines() if os.path.exists(CATS_FILE) else \
+        ["# Catálogos da biblioteca Neste Mundo", "VERSION 1", ""]
+    for l in lines:
+        parts = l.split(":")
+        if len(parts) >= 2 and parts[1] == path:
+            return parts[0]
+    cid = str(uuid.uuid5(uuid.NAMESPACE_URL, "neste-mundo/" + path))
+    lines.append(f"{cid}:{path}:{path.replace('/', '-')}")
+    open(CATS_FILE, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    return cid
+
+
+def mark_asset(idb, catalog, desc="", tags=()):
+    """Marca coleção/objeto/mundo como asset no catálogo (ex.: 'Props/Mobiliario', 'Personagens', 'Cenarios')."""
+    idb.asset_mark()
+    idb.asset_data.catalog_id = _catalog_id(catalog)
+    idb.asset_data.description = desc
+    for t in tags:
+        idb.asset_data.tags.new(t, skip_if_exists=True)
+
+
+def save_library(path):
+    """Salva o arquivo atual em 'path' com caminhos relativos (abre no Windows e no Linux)."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0   # sem arquivos .blend1
+    bpy.data.orphans_purge(do_recursive=True)
+    bpy.ops.wm.save_as_mainfile(filepath=path)
+    bpy.ops.file.make_paths_relative()
+    bpy.ops.wm.save_as_mainfile(filepath=path)
+    return path

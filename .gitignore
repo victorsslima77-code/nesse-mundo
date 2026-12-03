@@ -15,3 +15,8 @@ videos/**/work/
 __pycache__/
 node_modules/
 biblioteca/gltf/
+
+# rascunhos e referências de modelagem (apagados ao aprovar ou reprovar)
+biblioteca/rascunho/
+scripts/rascunho/
+referencias/

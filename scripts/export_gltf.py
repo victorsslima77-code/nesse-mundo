@@ -1,6 +1,7 @@
-"""Exporta o cenário da escola para glTF (GLB) para uso no three.js.
-Uso: blender -b --factory-startup --python scripts/export_gltf.py
-Saída: biblioteca/gltf/escola.glb + biblioteca/gltf/cena.json (câmeras e sol, já em Y-up)
+"""Exporta um arquivo da biblioteca para glTF (GLB) para uso no three.js.
+Uso: blender -b --factory-startup --python scripts/export_gltf.py                      (recria e exporta a escola)
+     blender -b --factory-startup --python scripts/export_gltf.py -- --blend biblioteca/<nome>.blend [--saida <nome>]
+Saída: biblioteca/gltf/<nome>.glb + biblioteca/gltf/<nome>.json (câmeras e sol, já em Y-up; a escola usa cena.json)
 Conversões feitas (o glTF não tem os truques de nó do Blender):
 - projeção em caixa  -> UVs em caixa gravados na malha (mesma escala de repetição);
 - matiz/saturação/brilho e tingimento -> gravados numa cópia da textura;
@@ -14,18 +15,34 @@ from mathutils import Vector
 D = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(D)
 OUT = os.path.join(ROOT, "biblioteca", "gltf")
-TEXOUT = os.path.join(OUT, "tex")
+TEXOUT = os.path.join(OUT, "tex")  # texturas processadas (o GLB já as embute)
 os.makedirs(TEXOUT, exist_ok=True)
 MAXRES = 1024
 
-bpy.ops.wm.read_factory_settings(use_empty=False)
-for s in ["setup.py", "street.py", "assets.py", "school.py", "houses.py", "vehicles.py", "grass.py", "cams.py"]:
-    g = {"LIB": os.path.join(D, "lib.py"), "SKY_ROT": 0, "__name__": "nm"}
-    try:
-        exec(open(os.path.join(D, s), encoding="utf-8").read(), g)
-    except Exception:
-        traceback.print_exc(); sys.exit(1)
-print("[gltf] cena construída")
+import argparse
+_argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+_ap = argparse.ArgumentParser(); _ap.add_argument("--blend"); _ap.add_argument("--saida")
+_ap.add_argument("--sem-props", action="store_true", help="não exporta os objetos avulsos (props) em GLBs separados")
+ARGS = _ap.parse_args(_argv)
+NOME = ARGS.saida or (os.path.splitext(os.path.basename(ARGS.blend))[0] if ARGS.blend else "escola")
+if ARGS.blend:
+    bpy.ops.wm.open_mainfile(filepath=os.path.abspath(ARGS.blend))
+    bpy.ops.file.make_paths_absolute()
+    # traz para a cena as coleções-asset que estejam fora dela (ex.: arquivo só com props)
+    sc0 = bpy.context.scene
+    for c in bpy.data.collections:
+        if c.asset_data and c.name not in sc0.collection.children and not any(c.name in p.children for p in bpy.data.collections):
+            sc0.collection.children.link(c)
+    print("[gltf] aberto", ARGS.blend)
+else:
+    bpy.ops.wm.read_factory_settings(use_empty=False)
+    for s in ["setup.py", "street.py", "assets.py", "school.py", "houses.py", "vehicles.py", "grass.py", "cams.py", "marcar_assets.py"]:
+        g = {"LIB": os.path.join(D, "lib.py"), "SKY_ROT": 0, "__name__": "nm"}
+        try:
+            exec(open(os.path.join(D, s), encoding="utf-8").read(), g)
+        except Exception:
+            traceback.print_exc(); sys.exit(1)
+    print("[gltf] cena construída")
 
 
 # ---------- utilidades de cor ----------
@@ -252,16 +269,85 @@ for ob in bpy.data.objects:
         up = (mw.to_3x3() @ Vector((0, 1, 0))).normalized()
         cena["cameras"][ob.name] = {"pos": yup(mw.translation), "fwd": yup(fwd), "up": yup(up),
                                      "fov_v_graus": math.degrees(ob.data.angle)}
-sun = bpy.data.objects["Sol"]
-d = (sun.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized()
-cena["sol"] = {"dir": yup(d), "energia": sun.data.energy, "cor": list(sun.data.color), "angulo_graus": math.degrees(sun.data.angle)}
+sun = next((o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN"), None)
+if sun:
+    d = (sun.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized()
+    cena["sol"] = {"dir": yup(d), "energia": sun.data.energy, "cor": list(sun.data.color), "angulo_graus": math.degrees(sun.data.angle)}
 cena["exposicao"] = sc.view_settings.exposure
-with open(os.path.join(OUT, "cena.json"), "w", encoding="utf-8") as f:
+with open(os.path.join(OUT, "cena.json" if NOME == "escola" else f"{NOME}.json"), "w", encoding="utf-8") as f:
     json.dump(cena, f, indent=1)
 
 # ---------- exportação ----------
-fp = os.path.join(OUT, "escola.glb")
+fp = os.path.join(OUT, f"{NOME}.glb")
 bpy.ops.export_scene.gltf(filepath=fp, export_format="GLB", export_apply=True, export_cameras=False,
                           export_lights=False, export_image_format="JPEG", export_jpeg_quality=88,
                           export_yup=True, use_visible=True)
 print(f"[gltf] salvo {fp} ({os.path.getsize(fp) / 1e6:.1f} MB)")
+
+
+# ---------- catálogo para o visualizador (biblioteca/gltf/catalogo.json) ----------
+def tipo_de(nome_col, catalogo_path=""):
+    n = nome_col.upper()
+    if n.startswith("CENARIO_") or catalogo_path.startswith("Cenarios"):
+        return "cenario"
+    if n.startswith("PERSONAGEM_") or catalogo_path.startswith("Personagens"):
+        return "avatar"
+    return "objeto"
+
+CAT_FILE = os.path.join(OUT, "catalogo.json")
+catalogo = json.load(open(CAT_FILE, encoding="utf-8")) if os.path.exists(CAT_FILE) else {"itens": []}
+def registrar(item):
+    catalogo["itens"] = [i for i in catalogo["itens"] if i["nome"] != item["nome"]] + [item]
+
+cat_paths = {}
+cats_txt = os.path.join(ROOT, "biblioteca", "blender_assets.cats.txt")
+if os.path.exists(cats_txt):
+    for l in open(cats_txt, encoding="utf-8"):
+        parts = l.strip().split(":")
+        if len(parts) >= 2 and "-" in parts[0]:
+            cat_paths[parts[0]] = parts[1]
+
+principal = next((c for c in bpy.data.collections if c.asset_data and tipo_de(c.name, cat_paths.get(c.asset_data.catalog_id, "")) == "cenario"
+                  and c.name != "Cameras"), None) if NOME != "escola" else bpy.data.collections.get("CENARIO_ESCOLA")
+if NOME == "escola" or principal is not None:
+    registrar({"nome": NOME, "tipo": "cenario", "glb": f"{NOME}.glb", "cena": "cena.json" if NOME == "escola" else f"{NOME}.json",
+               "descricao": (principal.asset_data.description if principal and principal.asset_data else "Escola Vale Verde, rua e bairro")})
+
+# objetos e avatares avulsos: um GLB por coleção-asset (origem no centro da base)
+if not ARGS.sem_props:
+    os.makedirs(os.path.join(OUT, "props"), exist_ok=True)
+    vl = bpy.context.view_layer
+    def acha_lc(lc, nome):
+        if lc.collection.name == nome:
+            return lc
+        for ch in lc.children:
+            r = acha_lc(ch, nome)
+            if r:
+                return r
+    # inclui coleções-fonte (ex.: SRC) para poderem ser exportadas sozinhas
+    def incluir(lc):
+        lc.exclude = False
+        for ch in lc.children:
+            incluir(ch)
+    incluir(vl.layer_collection)
+    for c in list(bpy.data.collections):
+        if not c.asset_data or c.name == "Cameras":
+            continue
+        t = tipo_de(c.name, cat_paths.get(c.asset_data.catalog_id, ""))
+        if t == "cenario":
+            continue
+        lc = acha_lc(vl.layer_collection, c.name)
+        if lc is None:
+            bpy.context.scene.collection.children.link(c); lc = acha_lc(vl.layer_collection, c.name)
+        vl.active_layer_collection = lc
+        arq = os.path.join(OUT, "props", f"{c.name}.glb")
+        bpy.ops.export_scene.gltf(filepath=arq, export_format="GLB", export_apply=True, export_cameras=False,
+                                  export_lights=False, export_image_format="JPEG", export_jpeg_quality=88,
+                                  export_yup=True, use_active_collection=True, use_active_collection_with_nested=True)
+        registrar({"nome": c.name, "tipo": t, "glb": f"props/{c.name}.glb",
+                   "catalogo": cat_paths.get(c.asset_data.catalog_id, ""), "descricao": c.asset_data.description})
+    print(f"[gltf] objetos avulsos exportados em {os.path.join(OUT, 'props')}")
+
+catalogo["itens"].sort(key=lambda i: (i["tipo"], i["nome"]))
+json.dump(catalogo, open(CAT_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(f"[gltf] catálogo: {len(catalogo['itens'])} itens -> {CAT_FILE}")

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca Neste Mundo — visualizador</title>
+<style>
+  :root { --bg:#14161a; --painel:#1c1f24; --linha:#2b2f36; --texto:#e8e6e1; --sub:#9aa0a8; --acento:#f2b84b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--texto); font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow:hidden; }
+  #app { display:grid; grid-template-columns:300px 1fr; height:100%; }
+  aside { background:var(--painel); border-right:1px solid var(--linha); display:flex; flex-direction:column; min-height:0; }
+  header { padding:16px 16px 10px; }
+  header h1 { font-size:16px; margin:0 0 2px; letter-spacing:.2px; }
+  header p { margin:0; color:var(--sub); font-size:12px; }
+  .abas { display:flex; gap:4px; padding:0 12px 10px; border-bottom:1px solid var(--linha); }
+  .abas button { flex:1; background:transparent; color:var(--sub); border:1px solid var(--linha); border-radius:8px; padding:7px 4px; cursor:pointer; font:inherit; font-size:13px; }
+  .abas button.ativa { color:#111; background:var(--acento); border-color:var(--acento); font-weight:600; }
+  .abas small { opacity:.75; }
+  #lista { overflow:auto; padding:8px; flex:1; min-height:0; }
+  .item { display:block; width:100%; text-align:left; background:transparent; color:var(--texto); border:1px solid transparent; border-radius:8px; padding:8px 10px; cursor:pointer; font:inherit; }
+  .item:hover { background:#23272e; }
+  .item.ativo { border-color:var(--acento); background:#262a31; }
+  .item b { display:block; font-weight:600; }
+  .item span { color:var(--sub); font-size:12px; }
+  .grupo { color:var(--sub); font-size:11px; text-transform:uppercase; letter-spacing:.8px; margin:10px 10px 4px; }
+  .vazio { color:var(--sub); padding:16px 10px; font-size:13px; }
+  #controles { border-top:1px solid var(--linha); padding:12px 14px 14px; display:flex; flex-direction:column; gap:10px; }
+  #cams { display:flex; flex-wrap:wrap; gap:6px; }
+  #cams button { background:#23272e; color:var(--texto); border:1px solid var(--linha); border-radius:6px; padding:5px 8px; cursor:pointer; font:inherit; font-size:12px; }
+  #cams button:hover { border-color:var(--acento); }
+  label.chk { display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; }
+  .linha2 { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; }
+  input[type=range] { width:100%; accent-color:var(--acento); }
+  #info { color:var(--sub); font-size:12px; }
+  main { position:relative; min-width:0; }
+  canvas { display:block; width:100%; height:100%; }
+  #guia { position:absolute; inset:0; pointer-events:none; display:none; }
+  #guia .quadro { position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); aspect-ratio:9/16; height:100%;
+    outline:2px solid rgba(242,184,75,.9); box-shadow:0 0 0 9999px rgba(0,0,0,.45); }
+  #carregando { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:rgba(20,22,26,.85); padding:12px 18px; border-radius:10px; display:none; }
+  #dica { position:absolute; right:12px; bottom:10px; color:var(--sub); font-size:12px; background:rgba(20,22,26,.6); padding:4px 8px; border-radius:6px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <header>
+      <h1>Biblioteca Neste Mundo</h1>
+      <p>Modelos exportados para three.js</p>
+    </header>
+    <div class="abas" id="abas"></div>
+    <div id="lista"></div>
+    <div id="controles">
+      <div id="cams"></div>
+      <div class="linha2">
+        <label class="chk"><input type="checkbox" id="opSombra" checked> Sombras</label>
+        <label class="chk"><input type="checkbox" id="opCeu" checked> Céu</label>
+        <label class="chk"><input type="checkbox" id="opPiso" checked> Piso</label>
+        <label class="chk"><input type="checkbox" id="opEscala"> Escala (avatar)</label>
+        <label class="chk"><input type="checkbox" id="opGuia"> Quadro 9:16</label>
+        <label class="chk"><input type="checkbox" id="opArame"> Aramado</label>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--sub)"><span>Exposição</span><span id="expVal">1.00</span></div>
+        <input type="range" id="opExp" min="0.4" max="2" step="0.05" value="1">
+      </div>
+      <div id="info">Escolha um item.</div>
+    </div>
+  </aside>
+  <main>
+    <div id="guia"><div class="quadro"></div></div>
+    <div id="carregando">Carregando…</div>
+    <div id="dica">Girar: botão esquerdo · Mover: botão direito · Zoom: rolagem</div>
+  </main>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const BASE = '../biblioteca/gltf/';
+const $ = (id) => document.getElementById(id);
+const main = document.querySelector('main');
+
+// ---------- renderizador (mesmo look aprovado: AgX, céu HDRI, sol com sombra, contraste) ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.AgXToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+main.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 8000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = false;
+
+const hdr = await new HDRLoader().loadAsync('../tex/sky_4k.hdr').catch(() => null);
+const pmrem = new THREE.PMREMGenerator(renderer);
+if (hdr) { hdr.mapping = THREE.EquirectangularReflectionMapping; scene.environment = pmrem.fromEquirectangular(hdr).texture; }
+scene.environmentIntensity = 0.55; scene.backgroundIntensity = 0.9;
+const corFundo = new THREE.Color('#8fa7bf');
+function aplicarCeu() { scene.background = ($('opCeu').checked && hdr) ? hdr : corFundo; }
+
+const cenaPadrao = await fetch(BASE + 'cena.json').then(r => r.json()).catch(() => null);
+const solDir = new THREE.Vector3(...(cenaPadrao?.sol?.dir || [0.45, -0.67, 0.6])).normalize();
+const sun = new THREE.DirectionalLight(0xfff1df, (cenaPadrao?.sol?.energia || 4) * 2.0);
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 2;
+scene.add(sun, sun.target);
+
+// piso neutro e bloco de escala (avatar = 5,3)
+const piso = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.MeshStandardMaterial({ color: 0x6b6b66, roughness: 0.85 }));
+piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; scene.add(piso);
+const escala = new THREE.Group();
+{
+  const m = new THREE.MeshStandardMaterial({ color: 0xf2b84b, roughness: 0.6, transparent: true, opacity: 0.85 });
+  const add = (w, h, d, x, y) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, 0); b.castShadow = true; escala.add(b); };
+  add(0.98, 2, 0.98, -0.5, 1); add(0.98, 2, 0.98, 0.5, 1);   // pernas
+  add(2, 2, 1, 0, 3); add(0.98, 2, 0.98, -1.5, 3); add(0.98, 2, 0.98, 1.5, 3);   // tronco e braços
+  const cab = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.74, 1.24, 32), m); cab.position.set(0, 4.62, 0); cab.castShadow = true; escala.add(cab);
+}
+scene.add(escala);
+
+// pós-processamento
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.05, 0.4, 0.98));
+composer.addPass(new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, sat: { value: 1.15 }, con: { value: 1.06 } },
+  vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat; uniform float con; varying vec2 vUv; void main(){vec4 c=texture2D(tDiffuse,vUv); float l=dot(c.rgb,vec3(0.2126,0.7152,0.0722)); vec3 o=mix(vec3(l),c.rgb,sat); o=(o-0.5)*con+0.5; gl_FragColor=vec4(clamp(o,0.0,1.0),c.a);}'
+}));
+composer.addPass(new OutputPass());
+
+function redimensionar() {
+  const w = main.clientWidth, h = main.clientHeight;
+  renderer.setSize(w, h, false); composer.setSize(w, h);
+  renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', redimensionar); redimensionar();
+
+// ---------- catálogo e menu ----------
+const catalogo = await fetch(BASE + 'catalogo.json').then(r => r.json()).catch(() => ({ itens: [] }));
+const TIPOS = [['cenario', 'Cenários'], ['avatar', 'Avatares'], ['objeto', 'Objetos']];
+let abaAtual = 'cenario', itemAtual = null, atual = null, cenaAtual = null, raio = 10;
+
+function desenharAbas() {
+  $('abas').innerHTML = '';
+  for (const [t, rot] of TIPOS) {
+    const n = catalogo.itens.filter(i => i.tipo === t).length;
+    const b = document.createElement('button');
+    b.innerHTML = `${rot} <small>${n}</small>`; b.className = t === abaAtual ? 'ativa' : '';
+    b.onclick = () => { abaAtual = t; desenharAbas(); desenharLista(); };
+    $('abas').appendChild(b);
+  }
+}
+function desenharLista() {
+  const L = $('lista'); L.innerHTML = '';
+  const itens = catalogo.itens.filter(i => i.tipo === abaAtual).sort((a, b) => (a.catalogo || '').localeCompare(b.catalogo || '') || a.nome.localeCompare(b.nome));
+  if (!itens.length) {
+    L.innerHTML = `<div class="vazio">Nada aqui ainda.<br>Use a skill <b>modelar-neste-mundo</b> para criar e depois exporte com <code>export_gltf.py</code>.</div>`;
+    return;
+  }
+  let grupo = null;
+  for (const it of itens) {
+    const g = it.catalogo || '';
+    if (abaAtual === 'objeto' && g !== grupo) { grupo = g; const d = document.createElement('div'); d.className = 'grupo'; d.textContent = g.replace('/', ' · ') || 'Outros'; L.appendChild(d); }
+    const b = document.createElement('button'); b.className = 'item' + (itemAtual === it.nome ? ' ativo' : '');
+    b.innerHTML = `<b>${it.nome}</b><span>${it.descricao || ''}</span>`;
+    b.onclick = () => carregar(it);
+    L.appendChild(b);
+  }
+}
+
+// ---------- carregar um item ----------
+const loader = new GLTFLoader();
+function juntarPorMaterial(root) {
+  root.updateMatrixWorld(true);
+  const grupos = new Map(); let tris = 0;
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const g = o.geometry.clone().applyMatrix4(o.matrixWorld);
+    if (!grupos.has(o.material.uuid)) grupos.set(o.material.uuid, { mat: o.material, geos: [] });
+    grupos.get(o.material.uuid).geos.push(g);
+  });
+  const out = new THREE.Group();
+  for (const { mat, geos } of grupos.values()) {
+    const temUV = geos.some(g => g.attributes.uv), temCor = geos.some(g => g.attributes.color);
+    for (const g of geos) {
+      for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k);
+      const n = g.attributes.position.count;
+      if (temUV && !g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+      if (!temUV && g.attributes.uv) g.deleteAttribute('uv');
+      if (temCor && !g.attributes.color) g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 4).fill(1), 4));
+      if (temCor && g.attributes.color.itemSize === 3) {
+        const a = g.attributes.color.array, b = new Float32Array(n * 4);
+        for (let i = 0; i < n; i++) { b[i * 4] = a[i * 3]; b[i * 4 + 1] = a[i * 3 + 1]; b[i * 4 + 2] = a[i * 3 + 2]; b[i * 4 + 3] = 1; }
+        g.setAttribute('color', new THREE.BufferAttribute(b, 4));
+      }
+      if (!g.index) g.setIndex([...Array(n).keys()]);
+    }
+    const m = mergeGeometries(geos, false); if (!m) continue;
+    tris += m.index.count / 3;
+    const mesh = new THREE.Mesh(m, mat); prepararMalha(mesh); out.add(mesh);
+  }
+  return { grupo: out, tris };
+}
+function prepararMalha(o) {
+  const grama = o.material.name === 'folha_grama';
+  o.castShadow = !grama; o.receiveShadow = true;
+  if (grama) { o.material.side = THREE.DoubleSide; o.material.roughness = 0.9; o.material.envMapIntensity = 0.5; }
+  if (o.material.map) o.material.map.anisotropy = 8;
+}
+
+async function carregar(it) {
+  itemAtual = it.nome; desenharLista();
+  $('carregando').style.display = 'block'; $('carregando').textContent = `Carregando ${it.nome}…`;
+  const t0 = performance.now();
+  const gltf = await loader.loadAsync(BASE + it.glb);
+  if (atual) { scene.remove(atual); atual.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); }
+  let tris = 0;
+  if (it.tipo === 'cenario') {
+    const r = juntarPorMaterial(gltf.scene); atual = r.grupo; tris = r.tris;
+    cenaAtual = it.cena ? await fetch(BASE + it.cena).then(r => r.json()).catch(() => null) : null;
+  } else {
+    atual = gltf.scene; cenaAtual = null;
+    atual.traverse(o => { if (o.isMesh) { prepararMalha(o); tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
+  }
+  scene.add(atual);
+  const caixa = new THREE.Box3().setFromObject(atual), tam = caixa.getSize(new THREE.Vector3()), centro = caixa.getCenter(new THREE.Vector3());
+  raio = Math.max(tam.length() / 2, 2);
+  const cenario = it.tipo === 'cenario';
+  $('opPiso').checked = !cenario; $('opEscala').checked = !cenario;
+  piso.scale.setScalar(Math.max(raio * 4, 20));
+  escala.position.set(caixa.max.x + 3, 0, centro.z);
+  aplicarOpcoes();
+  // câmeras
+  const C = $('cams'); C.innerHTML = '';
+  const livre = document.createElement('button'); livre.textContent = 'Vista livre'; livre.onclick = () => enquadrar(centro, raio, cenario); C.appendChild(livre);
+  if (cenaAtual?.cameras) for (const [nome, c] of Object.entries(cenaAtual.cameras)) {
+    const b = document.createElement('button'); b.textContent = nome.replace('cam_', ''); b.onclick = () => irCamera(c); C.appendChild(b);
+  }
+  if (cenaAtual?.cameras?.cam_rua) irCamera(cenaAtual.cameras.cam_rua); else enquadrar(centro, raio, cenario);
+  $('info').innerHTML = `<b style="color:var(--texto)">${it.nome}</b> · ${Math.round(tris).toLocaleString('pt-BR')} triângulos<br>` +
+    `Tamanho (x · altura · profundidade): ${tam.x.toFixed(1)} · ${tam.y.toFixed(1)} · ${tam.z.toFixed(1)} un.<br>` +
+    `Carregou em ${((performance.now() - t0) / 1000).toFixed(1)} s`;
+  $('carregando').style.display = 'none';
+}
+
+function enquadrar(centro, r, cenario) {
+  camera.fov = 45; camera.updateProjectionMatrix();
+  const d = cenario ? r * 0.9 : r * 2.6;
+  camera.position.copy(centro).add(new THREE.Vector3(0.6, cenario ? 0.55 : 0.35, 1).normalize().multiplyScalar(d));
+  controls.target.copy(centro); controls.update(); atualizarSombra(true);
+}
+function irCamera(c) {
+  camera.fov = c.fov_v_graus; camera.updateProjectionMatrix();
+  camera.position.set(...c.pos);
+  const alvo = new THREE.Vector3(...c.pos).add(new THREE.Vector3(...c.fwd).multiplyScalar(40));
+  controls.target.copy(alvo); controls.update(); atualizarSombra(true);
+}
+
+// sombra do sol segue o ponto que você está olhando
+let ultimoAlvo = new THREE.Vector3(1e9, 0, 0);
+function atualizarSombra(forcar = false) {
+  const alvo = controls.target.clone(); alvo.y = 0;
+  const dist = camera.position.distanceTo(controls.target);
+  const span = THREE.MathUtils.clamp(dist * 1.2, 20, 320);
+  if (!forcar && alvo.distanceTo(ultimoAlvo) < span * 0.15) return;
+  ultimoAlvo.copy(alvo);
+  sun.position.copy(alvo).addScaledVector(solDir, -600); sun.target.position.copy(alvo);
+  const sc = sun.shadow.camera; sc.left = -span; sc.right = span; sc.top = span; sc.bottom = -span; sc.near = 1; sc.far = 1400; sc.updateProjectionMatrix();
+}
+controls.addEventListener('change', () => atualizarSombra());
+
+// ---------- opções ----------
+function aplicarOpcoes() {
+  aplicarCeu();
+  sun.castShadow = $('opSombra').checked;
+  piso.visible = $('opPiso').checked; escala.visible = $('opEscala').checked;
+  $('guia').style.display = $('opGuia').checked ? 'block' : 'none';
+  renderer.toneMappingExposure = parseFloat($('opExp').value); $('expVal').textContent = (+$('opExp').value).toFixed(2);
+  if (atual) atual.traverse(o => { if (o.isMesh) o.material.wireframe = $('opArame').checked; });
+}
+for (const id of ['opSombra', 'opCeu', 'opPiso', 'opEscala', 'opGuia', 'opArame', 'opExp']) $(id).addEventListener('input', aplicarOpcoes);
+
+desenharAbas(); desenharLista();
+const primeiro = catalogo.itens.find(i => i.tipo === 'cenario');
+if (primeiro) carregar(primeiro); else aplicarOpcoes();
+window.__viewer = { carregar, catalogo };
+
+renderer.setAnimationLoop(() => { controls.update(); composer.render(); });
+</script>
+</body>
+</html>
