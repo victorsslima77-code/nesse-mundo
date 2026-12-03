@@ -7,7 +7,8 @@ Conversões feitas (o glTF não tem os truques de nó do Blender):
 - matiz/saturação/brilho e tingimento -> gravados numa cópia da textura;
 - relevo (bump) -> normal map (_nor);
 - variação de tom por ruído -> cor média chapada;
-- textos e tubos (curvas) -> malha."""
+- textos e tubos (curvas) -> malha;
+- rosto em camadas (scripts/rosto.py) -> uma imagem PNG da expressão atual (com transparência)."""
 import bpy, os, sys, json, math, traceback
 import numpy as np
 from mathutils import Vector
@@ -205,11 +206,57 @@ def convert_flat(m):
         nt.links.new(vc.outputs["Color"], b.inputs["Base Color"])
 
 
+def convert_rosto(m):
+    """rosto em camadas (scripts/rosto.py) -> uma imagem PNG com a expressão atual (alpha preservado)"""
+    nt = m.node_tree
+    camadas = sorted((n for n in nt.nodes if n.type == "TEX_IMAGE" and n.name.startswith("camada_")),
+                     key=lambda n: -n.location.y)            # mesma ordem de empilhamento do material
+    acc = None
+    for n in camadas:
+        im = n.image
+        if im is None or im.name == "rosto_vazio":
+            continue
+        w, h = im.size
+        if w == 0:
+            continue
+        px = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(px); px = px.reshape(h, w, 4)
+        if acc is None:
+            acc = np.zeros((h, w, 4), np.float32); W0, H0 = w, h
+        if (w, h) != (W0, H0):
+            continue
+        a, la = acc[..., 3:4], px[..., 3:4]
+        na = a + la * (1 - a)
+        acc[..., :3] = np.where(na > 1e-4, (px[..., :3] * la + acc[..., :3] * a * (1 - la)) / np.maximum(na, 1e-4), 0)
+        acc[..., 3:4] = na
+    rough = 0.62
+    b = next((x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"), None)
+    if b is not None:
+        rough = b.inputs["Roughness"].default_value
+    nt.nodes.clear()
+    o = nt.nodes.new("ShaderNodeOutputMaterial"); b = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    nt.links.new(b.outputs[0], o.inputs[0]); b.inputs["Roughness"].default_value = rough
+    if acc is None:
+        b.inputs["Alpha"].default_value = 0.0
+        return
+    img = bpy.data.images.new(m.name + "_expr", W0, H0, alpha=True)
+    img.pixels.foreach_set(acc.ravel())
+    img.filepath_raw = os.path.join(TEXOUT, m.name + "_expr.png"); img.file_format = "PNG"; img.save()
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; t.extension = "CLIP"
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"])
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        m.blend_method = "BLEND"
+    print("[gltf] rosto em camadas achatado:", m.name, m.get("expressao", ""))
+
+
 for m in list(bpy.data.materials):
     if not m.use_nodes or m.users == 0:
         continue
     try:
-        if any(n.type == "TEX_IMAGE" and n.projection == "BOX" for n in m.node_tree.nodes):
+        if any(n.name.startswith("camada_") for n in m.node_tree.nodes):
+            convert_rosto(m)
+        elif any(n.type == "TEX_IMAGE" and n.projection == "BOX" for n in m.node_tree.nodes):
             convert_pbr(m)
         else:
             convert_flat(m)
@@ -280,7 +327,7 @@ with open(os.path.join(OUT, "cena.json" if NOME == "escola" else f"{NOME}.json")
 # ---------- exportação ----------
 fp = os.path.join(OUT, f"{NOME}.glb")
 bpy.ops.export_scene.gltf(filepath=fp, export_format="GLB", export_apply=True, export_cameras=False,
-                          export_lights=False, export_image_format="JPEG", export_jpeg_quality=88,
+                          export_lights=False, export_image_format="AUTO", export_jpeg_quality=88,
                           export_yup=True, use_visible=True)
 print(f"[gltf] salvo {fp} ({os.path.getsize(fp) / 1e6:.1f} MB)")
 
@@ -342,7 +389,7 @@ if not ARGS.sem_props:
         vl.active_layer_collection = lc
         arq = os.path.join(OUT, "props", f"{c.name}.glb")
         bpy.ops.export_scene.gltf(filepath=arq, export_format="GLB", export_apply=True, export_cameras=False,
-                                  export_lights=False, export_image_format="JPEG", export_jpeg_quality=88,
+                                  export_lights=False, export_image_format="AUTO", export_jpeg_quality=88,
                                   export_yup=True, use_active_collection=True, use_active_collection_with_nested=True)
         registrar({"nome": c.name, "tipo": t, "glb": f"props/{c.name}.glb",
                    "catalogo": cat_paths.get(c.asset_data.catalog_id, ""), "descricao": c.asset_data.description})

@@ -157,7 +157,7 @@ function redimensionar() {
 addEventListener('resize', redimensionar); redimensionar();
 
 // ---------- catálogo e menu ----------
-const catalogo = await fetch(BASE + 'catalogo.json').then(r => r.json()).catch(() => ({ itens: [] }));
+const catalogo = await fetch(BASE + 'catalogo.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => ({ itens: [] }));
 const TIPOS = [['cenario', 'Cenários'], ['avatar', 'Avatares'], ['objeto', 'Objetos']];
 let abaAtual = 'cenario', itemAtual = null, atual = null, cenaAtual = null, raio = 10;
 
@@ -233,7 +233,7 @@ async function carregar(it) {
   itemAtual = it.nome; desenharLista();
   $('carregando').style.display = 'block'; $('carregando').textContent = `Carregando ${it.nome}…`;
   const t0 = performance.now();
-  const gltf = await loader.loadAsync(BASE + it.glb);
+  const gltf = await loader.loadAsync(BASE + it.glb + '?v=' + Date.now());
   if (atual) { scene.remove(atual); atual.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); }
   let tris = 0;
   if (it.tipo === 'cenario') {
