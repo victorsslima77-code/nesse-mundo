@@ -1,0 +1,469 @@
+{
+ "formato": "faixa de rosto 1024x520 (150° do cilindro da cabeça, frente no centro), PNG transparente",
+ "ordem_camadas": [
+  "pronto",
+  "olhos",
+  "olhos_e",
+  "olhos_d",
+  "cilios",
+  "sobrancelhas",
+  "sobrancelhas_e",
+  "sobrancelhas_d",
+  "boca",
+  "extras",
+  "marcas"
+ ],
+ "credito": "Camadas: RbxFacePanelRig v0.1 por MrXen0 (convertidas para a faixa de rosto Neste Mundo)",
+ "presets": {
+  "neutro": {
+   "olhos": "camadas/olhos/0011.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/boca/0065.png"
+  },
+  "sorriso": {
+   "olhos": "camadas/olhos/0011.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/boca/0061.png"
+  },
+  "feliz": {
+   "olhos": "camadas/olhos/0030.png",
+   "sobrancelhas": "camadas/sobrancelhas/0004.png",
+   "boca": "camadas/boca/0063.png",
+   "extras": [
+    "camadas/extras/0023.png"
+   ]
+  },
+  "gargalhada": {
+   "olhos": "camadas/olhos/0010.png",
+   "sobrancelhas": "camadas/sobrancelhas/0004.png",
+   "boca": "camadas/boca/0068.png",
+   "extras": [
+    "camadas/extras/0021.png"
+   ]
+  },
+  "sorriso_malandro": {
+   "olhos": "camadas/olhos/0017.png",
+   "sobrancelhas": "camadas/sobrancelhas/0005.png",
+   "boca": "camadas/boca/0070.png"
+  },
+  "confiante": {
+   "olhos": "camadas/olhos/0016.png",
+   "sobrancelhas": "camadas/sobrancelhas/0005.png",
+   "boca": "camadas/boca/0054.png"
+  },
+  "durao": {
+   "olhos": "camadas/olhos/0016.png",
+   "cilios": "camadas/cilios/0009.png",
+   "boca": "camadas/boca/0065.png"
+  },
+  "desconfiado": {
+   "olhos": "camadas/olhos/0013.png",
+   "sobrancelhas": "camadas/sobrancelhas/0005.png",
+   "boca": "camadas/boca/0057.png"
+  },
+  "bravo": {
+   "olhos": "camadas/olhos/0019.png",
+   "boca": "camadas/boca/0066.png",
+   "extras": [
+    "camadas/extras/0005.png"
+   ]
+  },
+  "furioso": {
+   "olhos": "camadas/olhos/0029.png",
+   "boca": "camadas/boca/0072.png",
+   "extras": [
+    "camadas/extras/0005.png",
+    "camadas/extras/0006.png"
+   ]
+  },
+  "triste": {
+   "olhos": "camadas/olhos/0022.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0046.png"
+  },
+  "choro": {
+   "olhos": "camadas/olhos/0020.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0046.png",
+   "extras": [
+    "camadas/extras/lagrimas.png"
+   ]
+  },
+  "espanto": {
+   "olhos": "camadas/olhos/0015.png",
+   "sobrancelhas": "camadas/sobrancelhas/0004.png",
+   "boca": "camadas/boca/0033.png"
+  },
+  "medo": {
+   "olhos": "camadas/olhos/0005.png",
+   "sobrancelhas": "camadas/sobrancelhas/0004.png",
+   "boca": "camadas/boca/0062.png",
+   "extras": [
+    "camadas/extras/0006.png"
+   ]
+  },
+  "nervoso": {
+   "olhos": "camadas/olhos/0012.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0036.png",
+   "extras": [
+    "camadas/extras/0006.png"
+   ]
+  },
+  "entediado": {
+   "olhos": "camadas/olhos/0018.png",
+   "sobrancelhas": "camadas/sobrancelhas/0006.png",
+   "boca": "camadas/boca/0053.png"
+  },
+  "pensativo": {
+   "olhos": "camadas/olhos/0031.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0057.png"
+  },
+  "olhando_esq": {
+   "olhos": "camadas/olhos/0041.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/boca/0065.png"
+  },
+  "olhando_dir": {
+   "olhos": "camadas/olhos/0031.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/boca/0065.png"
+  },
+  "piscadinha": {
+   "olhos_e": "camadas/olhos_e/0011.png",
+   "olhos_d": "camadas/olhos_d/0020.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/boca/0052.png"
+  },
+  "envergonhado": {
+   "olhos": "camadas/olhos/0021.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0056.png",
+   "extras": [
+    "camadas/extras/0021.png"
+   ]
+  },
+  "lingua": {
+   "olhos": "camadas/olhos/0010.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/boca/0039.png"
+  },
+  "olhos_fechados": {
+   "olhos": "camadas/olhos/0020.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/boca/0065.png"
+  },
+  "meme_sorriso_amarelo": {
+   "pronto": "camadas/prontos/0010.png"
+  },
+  "meme_malvado": {
+   "pronto": "camadas/prontos/0012.png"
+  },
+  "meme_desconfiado": {
+   "pronto": "camadas/prontos/0013.png"
+  },
+  "meme_arregalado": {
+   "pronto": "camadas/prontos/0019.png"
+  },
+  "meme_pavor": {
+   "pronto": "camadas/prontos/0028.png"
+  },
+  "meme_emburrado": {
+   "pronto": "camadas/prontos/0030.png"
+  },
+  "meme_olhos_vazios": {
+   "pronto": "camadas/prontos/0045.png"
+  },
+  "meme_raiva": {
+   "pronto": "camadas/prontos/0062.png"
+  },
+  "meme_pidao": {
+   "pronto": "camadas/prontos/0077.png"
+  },
+  "meme_emocionado": {
+   "pronto": "camadas/prontos/0078.png"
+  },
+  "meme_grito": {
+   "pronto": "camadas/prontos/0087.png"
+  },
+  "meme_tonto": {
+   "pronto": "camadas/prontos/0054.png"
+  },
+  "meme_nocaute": {
+   "pronto": "camadas/prontos/0031.png"
+  },
+  "surpreso_feliz": {
+   "olhos": "camadas/olhos/0015.png",
+   "sobrancelhas": "camadas/sobrancelhas/0004.png",
+   "boca": "camadas/boca/0063.png"
+  },
+  "chocado": {
+   "olhos": "camadas/olhos/0005.png",
+   "sobrancelhas": "camadas/sobrancelhas/0004.png",
+   "boca": "camadas/fala/0030.png"
+  },
+  "horrorizado": {
+   "olhos": "camadas/olhos/0025.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/fala/0008.png",
+   "extras": [
+    "camadas/extras/0006.png"
+   ]
+  },
+  "gritando": {
+   "olhos": "camadas/olhos/0019.png",
+   "boca": "camadas/fala/0017.png",
+   "extras": [
+    "camadas/extras/0005.png"
+   ]
+  },
+  "chorando_alto": {
+   "olhos": "camadas/olhos/0010.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/fala/0008.png",
+   "extras": [
+    "camadas/extras/lagrimas.png"
+   ]
+  },
+  "desesperado": {
+   "olhos": "camadas/olhos/0025.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0031.png",
+   "extras": [
+    "camadas/extras/0006.png"
+   ]
+  },
+  "nervoso_sorrindo": {
+   "olhos": "camadas/olhos/0015.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0067.png",
+   "extras": [
+    "camadas/extras/0006.png"
+   ]
+  },
+  "assustado_lado": {
+   "olhos": "camadas/olhos/0035.png",
+   "sobrancelhas": "camadas/sobrancelhas/0004.png",
+   "boca": "camadas/boca/0062.png"
+  },
+  "determinado": {
+   "olhos": "camadas/olhos/0019.png",
+   "sobrancelhas": "camadas/sobrancelhas/0005.png",
+   "boca": "camadas/boca/0053.png"
+  },
+  "raiva_contida": {
+   "olhos": "camadas/olhos/0019.png",
+   "boca": "camadas/boca/0073.png",
+   "extras": [
+    "camadas/extras/0006.png"
+   ]
+  },
+  "mal_humorado": {
+   "olhos": "camadas/olhos/0016.png",
+   "sobrancelhas": "camadas/sobrancelhas/0005.png",
+   "boca": "camadas/boca/0046.png"
+  },
+  "concentrado": {
+   "olhos": "camadas/olhos/0023.png",
+   "sobrancelhas": "camadas/sobrancelhas/0005.png",
+   "boca": "camadas/boca/0048.png"
+  },
+  "de_olho": {
+   "olhos": "camadas/olhos/0037.png",
+   "sobrancelhas": "camadas/sobrancelhas/0005.png",
+   "boca": "camadas/boca/0057.png"
+  },
+  "sarcastico": {
+   "olhos": "camadas/olhos/0018.png",
+   "sobrancelhas_e": "camadas/sobrancelhas_e/0004.png",
+   "sobrancelhas_d": "camadas/sobrancelhas_d/0006.png",
+   "boca": "camadas/boca/0054.png"
+  },
+  "confuso": {
+   "olhos": "camadas/olhos/0013.png",
+   "sobrancelhas_e": "camadas/sobrancelhas_e/0004.png",
+   "sobrancelhas_d": "camadas/sobrancelhas_d/0005.png",
+   "boca": "camadas/boca/0049.png"
+  },
+  "travesso": {
+   "olhos": "camadas/olhos/0017.png",
+   "sobrancelhas": "camadas/sobrancelhas/0005.png",
+   "boca": "camadas/boca/0052.png"
+  },
+  "orgulhoso": {
+   "olhos": "camadas/olhos/0030.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/boca/0060.png"
+  },
+  "vitorioso": {
+   "olhos": "camadas/olhos/0010.png",
+   "sobrancelhas": "camadas/sobrancelhas/0004.png",
+   "boca": "camadas/boca/0064.png"
+  },
+  "aliviado": {
+   "olhos": "camadas/olhos/0020.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/boca/0056.png"
+  },
+  "timido": {
+   "olhos": "camadas/olhos/0021.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0056.png",
+   "extras": [
+    "camadas/extras/0021.png"
+   ]
+  },
+  "beijo": {
+   "olhos": "camadas/olhos/0020.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/boca/0041.png",
+   "extras": [
+    "camadas/extras/0021.png"
+   ]
+  },
+  "assobiando": {
+   "olhos": "camadas/olhos/0021.png",
+   "sobrancelhas": "camadas/sobrancelhas/0002.png",
+   "boca": "camadas/fala/0021.png"
+  },
+  "decepcionado": {
+   "olhos": "camadas/olhos/0026.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0055.png"
+  },
+  "cansado": {
+   "olhos": "camadas/olhos/0018.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0057.png",
+   "extras": [
+    "camadas/extras/0007.png"
+   ]
+  },
+  "exausto": {
+   "olhos": "camadas/olhos/0028.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/fala/0025.png",
+   "extras": [
+    "camadas/extras/0007.png"
+   ]
+  },
+  "sonolento": {
+   "olhos": "camadas/olhos/0008.png",
+   "sobrancelhas": "camadas/sobrancelhas/0006.png",
+   "boca": "camadas/boca/0048.png"
+  },
+  "com_frio": {
+   "olhos": "camadas/olhos/0012.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0062.png"
+  },
+  "nojo": {
+   "olhos": "camadas/olhos/0013.png",
+   "sobrancelhas": "camadas/sobrancelhas/0005.png",
+   "boca": "camadas/boca/0050.png"
+  },
+  "dor": {
+   "olhos": "camadas/olhos/0010.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0066.png",
+   "extras": [
+    "camadas/extras/0006.png"
+   ]
+  },
+  "machucado": {
+   "olhos": "camadas/olhos/0026.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0057.png",
+   "extras": [
+    "camadas/extras/0008.png",
+    "camadas/extras/0019.png"
+   ]
+  },
+  "protagonista_durao": {
+   "olhos": "camadas/olhos/0016.png",
+   "cilios": "camadas/cilios/0009.png",
+   "boca": "camadas/boca/0054.png"
+  },
+  "protagonista_confiante": {
+   "olhos": "camadas/olhos/0017.png",
+   "sobrancelhas_e": "camadas/sobrancelhas_e/0004.png",
+   "sobrancelhas_d": "camadas/sobrancelhas_d/0005.png",
+   "boca": "camadas/boca/0070.png"
+  },
+  "protagonista_bravo": {
+   "olhos": "camadas/olhos/0019.png",
+   "sobrancelhas": "camadas/sobrancelhas/0005.png",
+   "boca": "camadas/boca/0072.png",
+   "extras": [
+    "camadas/extras/0005.png"
+   ]
+  },
+  "protagonista_espanto": {
+   "olhos": "camadas/olhos/0015.png",
+   "sobrancelhas": "camadas/sobrancelhas/0004.png",
+   "boca": "camadas/fala/0030.png"
+  },
+  "protagonista_medo": {
+   "olhos": "camadas/olhos/0025.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/boca/0062.png",
+   "extras": [
+    "camadas/extras/0006.png"
+   ]
+  },
+  "protagonista_choro": {
+   "olhos": "camadas/olhos/0010.png",
+   "sobrancelhas": "camadas/sobrancelhas/0001.png",
+   "boca": "camadas/fala/0008.png",
+   "extras": [
+    "camadas/extras/lagrimas.png"
+   ]
+  },
+  "protagonista_gargalhada": {
+   "olhos": "camadas/olhos/0010.png",
+   "sobrancelhas": "camadas/sobrancelhas/0004.png",
+   "boca": "camadas/boca/0069.png",
+   "extras": [
+    "camadas/extras/0021.png"
+   ]
+  }
+ },
+ "visemas": {
+  "X": "camadas/boca/0065.png",
+  "A": "camadas/boca/0053.png",
+  "B": "camadas/fala/0014.png",
+  "C": "camadas/fala/0019.png",
+  "D": "camadas/fala/0026.png",
+  "E": "camadas/fala/0018.png",
+  "F": "camadas/fala/0021.png",
+  "G": "camadas/fala/0013.png",
+  "H": "camadas/fala/0025.png"
+ },
+ "extras_por_nome": {
+  "arranhao": "camadas/extras/0001.png",
+  "arranhao_2": "camadas/extras/0002.png",
+  "arranhao_3": "camadas/extras/0003.png",
+  "bochecha_riscos": "camadas/extras/0004.png",
+  "veia_raiva": "camadas/extras/0005.png",
+  "tensao": "camadas/extras/0006.png",
+  "olheira": "camadas/extras/0007.png",
+  "cicatriz": "camadas/extras/0008.png",
+  "cicatriz_2": "camadas/extras/0009.png",
+  "cicatriz_3": "camadas/extras/0010.png",
+  "cicatriz_4": "camadas/extras/0011.png",
+  "x_testa": "camadas/extras/0012.png",
+  "sangue": "camadas/extras/0013.png",
+  "sangue_2": "camadas/extras/0014.png",
+  "sangue_3": "camadas/extras/0015.png",
+  "corte": "camadas/extras/0016.png",
+  "corte_2": "camadas/extras/0017.png",
+  "respingo": "camadas/extras/0018.png",
+  "hematoma": "camadas/extras/0019.png",
+  "hematoma_2": "camadas/extras/0020.png",
+  "corado": "camadas/extras/0021.png",
+  "sardas": "camadas/extras/0022.png",
+  "corado_2": "camadas/extras/0023.png",
+  "lagrimas": "camadas/extras/lagrimas.png"
+ }
+}

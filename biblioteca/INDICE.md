@@ -4,7 +4,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 
 - **Onde está:** PC do Victor `C:\Users\User\Documents\neste_mundo` · GitHub `victorsslima77-code/nesse-mundo` · VM `~/neste_mundo`.
 - **Fonte da verdade:** os scripts Python do Blender. Os `.blend`, o GLB e as texturas são gerados e não vão para o Git.
-- **Atualizado em:** 03/12/2026.
+- **Atualizado em:** 03/12/2026 (protagonista + kit de expressões).
 
 ## Gerar os arquivos (se não existirem na máquina)
 
@@ -21,7 +21,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 - **Eixos no Blender:** Z para cima. No GLB e no three.js: Y para cima, com conversão `(x, y, z)_blender → (x, z, −y)_three`. Todas as coordenadas abaixo estão no sistema do **Blender**.
 - **Céu e luz (dia):** HDRI `kloofendal_48d_partly_cloudy_puresky` (força 0,9) e sol com energia 4, elevação ~48°, vindo da frente-esquerda (do lado da rua, −Y e −X). No three.js: rotação do HDRI = 0 e parâmetros `tm=agx&sun=2.0&env=0.55&rot=0&sat=1.15&con=1.06` (o `cena.json` traz a direção do sol já em Y-up).
 - **Render aprovado no Blender:** EEVEE, 1080×1920, 60 fps, 8 amostras, ray tracing desligado, AgX Punchy.
-- **Personagens:** ainda não existem na biblioteca (próximo item a modelar).
+- **Personagens:** `protagonista` (seção própria abaixo). Rostos de qualquer avatar: kit de expressões em `biblioteca/rosto/` (seção "Kit de expressões").
 
 ## Cenário: ESCOLA VALE VERDE (coleção `CENARIO_ESCOLA`)
 
@@ -94,4 +94,40 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 
 | Nome | Coleção | Catálogo | O que é | Tamanho (x, y, z) | Script |
 | --- | --- | --- | --- | --- | --- |
-| (nenhum ainda) | | | | | |
+| `protagonista` | `PERSONAGEM_PROTAGONISTA` | Personagens | Protagonista do canal: avatar de blocos durão, jaqueta laranja aberta com gola abaixada desenhada, camiseta preta, jeans grafite rasgado no joelho, luvas pretas sem dedos, botas pretas, cabelo preto espetado para cima, curativo na bochecha | 3,98 × 1,53 × 5,68 (corpo 5,3; cabelo até 5,68) | `scripts/modelos/protagonista.py` (+ `protagonista_texturas.py`) |
+
+## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
+
+Avatar R6 no padrão da bíblia de estilo: blocos de cantos arredondados, cabeça cilíndrica (raio 0,74, altura 1,24, bordas 0,2), plástico liso e fosco. Roupa com traços à mão pintados nas próprias peças (atlas 3x2 em `biblioteca/texturas/protagonista/`). De pé na origem, frente para −Y; esquerda do personagem (`_e`) = +X.
+
+| Peça (nome do objeto) | Onde fica (z) | Osso |
+| --- | --- | --- |
+| `sola_e/d`, `sapato_e/d` (botas pretas) | 0 a 0,56 | `perna_e/d` |
+| `perna_e/d` (jeans, rasgo no joelho) | 0,45 a 2,0 | `perna_e/d` |
+| `tronco` (jaqueta aberta, gola abaixada desenhada) | 2,0 a 4,0 | `tronco` |
+| `braco_e/d` (manga com faixa preta) | 2,42 a 4,0 | `braco_e/d` |
+| `mao_e/d` (luva sem dedos + dedos de pele) | 1,96 a 2,46 | `braco_e/d` |
+| `pescoco` | 3,96 a 4,12 | `cabeca` |
+| `cabeca` | 4,06 a 5,30 | `cabeca` |
+| `rosto` (faixa de 150° com UV padrão do kit) | 4,20 a 5,16 | `cabeca` |
+| `cabelo` (calota + nuca + mechas, rente à cabeça) | 4,56 a 5,68 | `cabeca` |
+
+- **Esqueleto** `rig_protagonista`: `raiz` → `quadril` → `tronco` → `cabeca` (pivô no pescoço, z 4,0); `braco_e/d` (pivô no ombro, z 3,78); `perna_e/d` (pivô no quadril, z 2,0).
+- **Rosto:** material `prot_rosto` em camadas (`scripts/rosto.py`). Camada fixa `marcas` = curativo na bochecha (vale para qualquer expressão). Rosto padrão `protagonista_durao`. Expressões próprias: `protagonista_durao`, `_confiante`, `_bravo`, `_espanto`, `_medo`, `_choro`, `_gargalhada`; ele também aceita qualquer preset do kit.
+- **Colisão:** a cabeça passa 0,24 da espessura do tronco; de costas para uma parede, centro a ≥ 0,8 dela.
+
+## Kit de expressões (qualquer avatar): `biblioteca/rosto/`
+
+Rostos em camadas no formato da **faixa de rosto padrão** (PNG 1024×520 transparente = 150° na frente da cabeça cilíndrica, altura reta + 0,12). Qualquer combinação é só sobrepor PNGs, no Blender ou no three.js. Camadas convertidas do pacote **RbxFacePanelRig v0.1 (MrXen0)**; confira os termos de uso do pacote antes de monetizar.
+
+- **Lista numerada de todas as expressões:** `biblioteca/rosto/previa_numerada.jpg` (82: presets 1–73 e visemas 74–82). Peça ajustes pelo número.
+- **Presets** (`expressoes.json` → `presets`): básicas (neutro, sorriso, feliz, gargalhada, sorriso_malandro, confiante, durao, desconfiado, bravo, furioso, triste, choro, espanto, medo, nervoso, entediado, pensativo, olhando_esq, olhando_dir, piscadinha, envergonhado, lingua, olhos_fechados), memes (`meme_*`: sorriso_amarelo, malvado, desconfiado, arregalado, pavor, emburrado, olhos_vazios, raiva, pidao, emocionado, grito, tonto, nocaute), variações (surpreso_feliz, chocado, horrorizado, gritando, chorando_alto, desesperado, nervoso_sorrindo, assustado_lado, determinado, raiva_contida, mal_humorado, concentrado, de_olho, sarcastico, confuso, travesso, orgulhoso, vitorioso, aliviado, timido, beijo, assobiando, decepcionado, cansado, exausto, sonolento, com_frio, nojo, dor, machucado) e as do protagonista (`protagonista_*`).
+- **Visemas para fala** (`visemas`, padrão Rhubarb Lip Sync): X repouso, A M/B/P, B K/S/T, C E, D A, E O, F U/W, G F/V, H L.
+- **Camadas avulsas** (`camadas/`): `olhos` (58; 10 formatos × pupila: 1–10 sem, 11–20 centro, 21–30 baixo, 31–40 esquerda da imagem, 41–49 direita), `olhos_e`, `olhos_d` (um olho só, para piscar), `sobrancelhas` (6, e `_e`/`_d`), `cilios` (10), `boca` (paradas 31–74), `fala` (74), `extras` (veia_raiva 5, tensao 6, olheira 7, cicatrizes 8–11, corado 21/23, sardas 22, hematoma 19–20, lagrimas…; nomes em `extras_por_nome`), `prontos` (140 rostos inteiros; os 13 `meme_*` vêm daqui).
+- **No Blender** (depois do `lib.py`: `exec(open(os.path.join(SCRIPTS, "rosto.py")).read())`):
+  - `faixa_rosto("rosto", colecao, z_meio, raio=0.74)` cria a faixa com o UV padrão em qualquer cabeça;
+  - `mat = material_rosto("x_rosto", marcas=png_opcional)` cria o material em camadas;
+  - `aplicar_expressao(mat, "bravo")` troca o preset (ou recebe um dict de camadas); `falar(mat, "D")` troca só a boca;
+  - `animar_rosto(mat, [(quadro, "bravo"), (quadro, "fala:C"), ...])` troca por quadro; `visemas_rhubarb(tsv, fps)` converte a saída do Rhubarb. Chame `registrar_handler_rosto()` ao abrir o `.blend` do vídeo antes de renderizar.
+- **No three.js:** o GLB traz a malha `rosto` com o UV padrão, mas não traz as camadas (o exportador não leva a mistura de nós). Monte a textura do rosto num canvas 1024×520 desenhando os PNGs da expressão em ordem (pronto, olhos, cílios, sobrancelhas, boca, extras, marcas) e use-a como `map` da malha `rosto`.
+- **Gerar de novo:** `python3 scripts/rosto_kit.py --pacote <pasta do pacote>/textures` (Pillow). Ele refaz `camadas/`, `expressoes.json` e `previa_numerada.jpg`; presets novos entram no dicionário `PRESETS` do script.
