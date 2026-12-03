@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Escola Vale Verde - three.js</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"http://app.local/three/build/three.module.js","three/addons/":"http://app.local/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const W = 540, H = 960;
+const params = new URLSearchParams(location.search);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = ({agx:THREE.AgXToneMapping, aces:THREE.ACESFilmicToneMapping, neutral:THREE.NeutralToneMapping})[params.get('tm')||'agx'];
+renderer.toneMappingExposure = parseFloat(params.get('exp') || '1.0');
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const cena = await (await fetch('http://app.local/cena.json')).json();
+
+// céu HDRI: fundo + luz ambiente (Blender: força 0.9; equiretangular girado 180° para casar com o Blender)
+const hdr = await new HDRLoader().loadAsync('http://app.local/sky_4k.hdr');
+hdr.mapping = THREE.EquirectangularReflectionMapping;
+scene.background = hdr;
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromEquirectangular(hdr).texture;
+scene.backgroundIntensity = parseFloat(params.get('bg')||'0.9'); scene.environmentIntensity = parseFloat(params.get('env')||'0.9');
+const ROT = parseFloat(params.get('rot') ?? '3.14159265');
+scene.backgroundRotation.y = ROT; scene.environmentRotation.y = ROT;
+window.setRot = (r) => { scene.backgroundRotation.y = r; scene.environmentRotation.y = r; };
+
+// sol
+const s = cena.sol;
+const sun = new THREE.DirectionalLight(new THREE.Color(...s.cor), s.energia * parseFloat(params.get('sun') || '1.0'));
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 2;
+scene.add(sun, sun.target);
+
+// cenário: carrega e junta as malhas por material (milhares de peças -> poucas chamadas de desenho)
+const gltf = await new GLTFLoader().loadAsync('http://app.local/escola.glb');
+gltf.scene.updateMatrixWorld(true);
+const groups = new Map();
+gltf.scene.traverse(o => {
+  if (!o.isMesh) return;
+  const g = o.geometry.clone().applyMatrix4(o.matrixWorld);
+  const key = o.material.uuid;
+  if (!groups.has(key)) groups.set(key, { mat: o.material, geos: [] });
+  groups.get(key).geos.push(g);
+});
+let tris = 0;
+for (const { mat, geos } of groups.values()) {
+  const needUV = geos.some(g => g.attributes.uv), needCol = geos.some(g => g.attributes.color);
+  for (const g of geos) {
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k);
+    const n = g.attributes.position.count;
+    if (needUV && !g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+    if (!needUV && g.attributes.uv) g.deleteAttribute('uv');
+    if (needCol && !g.attributes.color) g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 4).fill(1), 4));
+    if (needCol && g.attributes.color && g.attributes.color.itemSize === 3) {
+      const c3 = g.attributes.color.array, c4 = new Float32Array(n * 4);
+      for (let i = 0; i < n; i++) { c4[i * 4] = c3[i * 3]; c4[i * 4 + 1] = c3[i * 3 + 1]; c4[i * 4 + 2] = c3[i * 3 + 2]; c4[i * 4 + 3] = 1; }
+      g.setAttribute('color', new THREE.BufferAttribute(c4, 4));
+    }
+    if (!g.index) g.setIndex([...Array(n).keys()]);
+  }
+  const merged = mergeGeometries(geos, false);
+  if (!merged) { console.log('falhou merge', mat.name); continue; }
+  tris += merged.index.count / 3;
+  const m = new THREE.Mesh(merged, mat);
+  const isGrass = mat.name === 'folha_grama';
+  m.castShadow = !isGrass; m.receiveShadow = true;
+  if (isGrass) { mat.side = THREE.DoubleSide; mat.roughness = 0.9; mat.envMapIntensity = 0.5; }
+  if (mat.map) { mat.map.anisotropy = 8; }
+  scene.add(m);
+}
+window.INFO = { groups: groups.size, tris: Math.round(tris) };
+
+// pós: bloom leve como no Blender
+const composer = new EffectComposer(renderer);
+const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 6000);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), parseFloat(params.get('bloom')||'0.05'), 0.4, 0.98));
+composer.addPass(new OutputPass());
+
+window.renderCam = (name) => {
+  const c = cena.cameras[name];
+  camera.fov = c.fov_v_graus; camera.updateProjectionMatrix();
+  camera.position.set(...c.pos);
+  camera.up.set(...c.up);
+  const tgt = new THREE.Vector3(...c.pos).add(new THREE.Vector3(...c.fwd).multiplyScalar(60));
+  camera.lookAt(tgt);
+  // sombra do sol centrada no que a câmera vê
+  const span = name === 'cam_aereo' ? 260 : 130;
+  const center = new THREE.Vector3(...c.pos).add(new THREE.Vector3(...c.fwd).multiplyScalar(name === 'cam_aereo' ? 120 : 45));
+  center.y = 0;
+  const d = new THREE.Vector3(...s.dir).normalize();
+  sun.position.copy(center).addScaledVector(d, -400);
+  sun.target.position.copy(center);
+  const sc = sun.shadow.camera;
+  sc.left = -span; sc.right = span; sc.top = span; sc.bottom = -span; sc.near = 1; sc.far = 900;
+  sc.updateProjectionMatrix();
+  sun.shadow.needsUpdate = true;
+  const t0 = performance.now();
+  composer.render();
+  return Math.round(performance.now() - t0);
+};
+// contraste/saturação final (equivalente ao look 'Punchy' do AgX no Blender)
+import('three/addons/postprocessing/ShaderPass.js').then(({ShaderPass}) => {
+  const sat = parseFloat(params.get('sat')||'1.0'), con = parseFloat(params.get('con')||'1.0');
+  if (sat !== 1 || con !== 1) {
+    const p = new ShaderPass({uniforms:{tDiffuse:{value:null}, sat:{value:sat}, con:{value:con}},
+      vertexShader:'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+      fragmentShader:'uniform sampler2D tDiffuse; uniform float sat; uniform float con; varying vec2 vUv; void main(){vec4 c=texture2D(tDiffuse,vUv); float l=dot(c.rgb,vec3(0.2126,0.7152,0.0722)); vec3 o=mix(vec3(l),c.rgb,sat); o=(o-0.5)*con+0.5; gl_FragColor=vec4(clamp(o,0.0,1.0),c.a);}'});
+    composer.addPass(p);
+  }
+  window.READY = true;
+});
+</script></body></html>

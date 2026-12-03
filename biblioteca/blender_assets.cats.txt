@@ -1,0 +1,12 @@
+# Catálogos da biblioteca Neste Mundo (gerado por build_library.py)
+VERSION 1
+
+2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0001:Cenarios:Cenarios
+2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0002:Cenarios/Cameras:Cenarios-Cameras
+2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0003:Ambiente:Ambiente
+2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0004:Props/Natureza:Props-Natureza
+2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0005:Props/Mobiliario:Props-Mobiliario
+2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0006:Props/Veiculos:Props-Veiculos
+2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0007:Construcoes/Casas:Construcoes-Casas
+2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0008:Construcoes/Detalhes:Construcoes-Detalhes
+2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0009:Personagens:Personagens

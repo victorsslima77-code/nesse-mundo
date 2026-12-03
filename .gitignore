@@ -1,0 +1,17 @@
+# gerados pelos scripts (recrie com scripts/build_library.py e scripts/fetch_tex.py)
+tex/
+renders/
+frames/
+biblioteca/*.blend
+*.blend
+*.blend1
+*.blend@
+# saídas de vídeo e áudio
+videos/**/frames/
+videos/**/work/
+*.mp4
+*.wav
+*.mp3
+__pycache__/
+node_modules/
+biblioteca/gltf/

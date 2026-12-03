@@ -1,0 +1,267 @@
+"""Exporta o cenário da escola para glTF (GLB) para uso no three.js.
+Uso: blender -b --factory-startup --python scripts/export_gltf.py
+Saída: biblioteca/gltf/escola.glb + biblioteca/gltf/cena.json (câmeras e sol, já em Y-up)
+Conversões feitas (o glTF não tem os truques de nó do Blender):
+- projeção em caixa  -> UVs em caixa gravados na malha (mesma escala de repetição);
+- matiz/saturação/brilho e tingimento -> gravados numa cópia da textura;
+- relevo (bump) -> normal map (_nor);
+- variação de tom por ruído -> cor média chapada;
+- textos e tubos (curvas) -> malha."""
+import bpy, os, sys, json, math, traceback
+import numpy as np
+from mathutils import Vector
+
+D = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(D)
+OUT = os.path.join(ROOT, "biblioteca", "gltf")
+TEXOUT = os.path.join(OUT, "tex")
+os.makedirs(TEXOUT, exist_ok=True)
+MAXRES = 1024
+
+bpy.ops.wm.read_factory_settings(use_empty=False)
+for s in ["setup.py", "street.py", "assets.py", "school.py", "houses.py", "vehicles.py", "grass.py", "cams.py"]:
+    g = {"LIB": os.path.join(D, "lib.py"), "SKY_ROT": 0, "__name__": "nm"}
+    try:
+        exec(open(os.path.join(D, s), encoding="utf-8").read(), g)
+    except Exception:
+        traceback.print_exc(); sys.exit(1)
+print("[gltf] cena construída")
+
+
+# ---------- utilidades de cor ----------
+def srgb2lin(c):
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def lin2srgb(c):
+    c = np.clip(c, 0, 1)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
+
+
+def hsv_adjust(rgb, hue, sat, val):
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    mx = np.max(rgb, -1); mn = np.min(rgb, -1); df = mx - mn
+    h = np.zeros_like(mx)
+    m = df > 1e-6
+    rc = np.where(m, (mx - r) / np.where(m, df, 1), 0)
+    gc = np.where(m, (mx - g) / np.where(m, df, 1), 0)
+    bc = np.where(m, (mx - b) / np.where(m, df, 1), 0)
+    h = np.where(r == mx, bc - gc, np.where(g == mx, 2.0 + rc - bc, 4.0 + gc - rc))
+    h = (h / 6.0) % 1.0
+    s = np.where(mx > 1e-6, df / np.where(mx > 1e-6, mx, 1), 0)
+    v = mx
+    h = (h + (hue - 0.5)) % 1.0
+    s = np.clip(s * sat, 0, 1)
+    v = v * val
+    i = np.floor(h * 6).astype(int) % 6
+    f = h * 6 - np.floor(h * 6)
+    p, q, t = v * (1 - s), v * (1 - f * s), v * (1 - (1 - f) * s)
+    out = np.stack([np.choose(i, [v, q, p, p, t, v]), np.choose(i, [t, v, v, q, p, p]),
+                    np.choose(i, [p, p, t, v, v, q])], -1)
+    return out
+
+
+def load_px(path, noncolor=False):
+    img = bpy.data.images.load(path, check_existing=False)
+    if noncolor:
+        img.colorspace_settings.name = "Non-Color"
+    if max(img.size) > MAXRES:
+        img.scale(MAXRES, MAXRES)
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    bpy.data.images.remove(img)
+    return px.reshape(h, w, 4), w, h
+
+
+def save_px(name, px, w, h, noncolor=False):
+    img = bpy.data.images.new(name, w, h)
+    if noncolor:
+        img.colorspace_settings.name = "Non-Color"
+    img.pixels.foreach_set(px.ravel())
+    img.filepath_raw = os.path.join(TEXOUT, name + ".jpg")
+    img.file_format = "JPEG"
+    img.save()
+    return img
+
+
+def find(nt, typ):
+    return [n for n in nt.nodes if n.type == typ]
+
+
+def sock_val(sock):
+    v = sock.default_value
+    try:
+        return tuple(v)
+    except TypeError:
+        return v
+
+
+# ---------- conversão de materiais ----------
+INFO = {}   # material -> {"tile": t, "rot": r} para gerar UVs
+
+
+def convert_pbr(m):
+    nt = m.node_tree
+    texs = [n for n in find(nt, "TEX_IMAGE") if n.projection == "BOX"]
+    diff = next(n for n in texs if n.image and "_diff" in n.image.filepath)
+    mp = find(nt, "MAPPING")[0]
+    tile = 1.0 / mp.inputs["Scale"].default_value[0]
+    rot = mp.inputs["Rotation"].default_value[2]
+    hs = find(nt, "HUE_SAT")
+    hue, sat, val = (hs[0].inputs["Hue"].default_value, hs[0].inputs["Saturation"].default_value,
+                     hs[0].inputs["Value"].default_value) if hs else (0.5, 1, 1)
+    tint, fac = None, 0
+    for mx in find(nt, "MIX"):
+        if mx.data_type == "RGBA":
+            fac = mx.inputs["Factor"].default_value
+            tint = [s for s in mx.inputs if s.name == "B" and s.type == "RGBA"][0].default_value[:3]
+    radd = 0.0
+    for ma in find(nt, "MATH"):
+        radd = ma.inputs[1].default_value
+    bump = 0.5
+    for bp in find(nt, "BUMP"):
+        bump = bp.inputs["Strength"].default_value
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    spec = b.inputs["Specular IOR Level"].default_value
+    base = bpy.path.abspath(diff.image.filepath)
+    # cor: matiz/saturação/brilho e tingimento em espaço linear, gravados na textura
+    px, w, h = load_px(base)
+    lin = srgb2lin(px[..., :3])
+    lin = hsv_adjust(lin, hue, sat, val)
+    if tint is not None:
+        lin = lin * (np.array(tint) * fac + (1 - fac))
+    px[..., :3] = lin2srgb(lin); px[..., 3] = 1
+    dimg = save_px(f"{m.name}_cor", px, w, h)
+    rough = 0.7
+    rp = base.replace("_diff", "_rough")
+    if os.path.exists(rp):
+        rpx, _, _ = load_px(rp, True)
+        rough = float(np.clip(rpx[..., 0].mean() + radd, 0, 1))
+    nimg = None
+    np_ = base.replace("_diff", "_nor")
+    if os.path.exists(np_):
+        npx, nw, nh = load_px(np_, True)
+        nimg = save_px(f"{m.name}_nor", npx, nw, nh, True)
+    # novo node tree simples (UV + imagem)
+    nt.nodes.clear()
+    o = nt.nodes.new("ShaderNodeOutputMaterial")
+    b = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    nt.links.new(b.outputs[0], o.inputs[0])
+    ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = dimg
+    nt.links.new(ti.outputs[0], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Specular IOR Level"].default_value = spec
+    if nimg:
+        tn = nt.nodes.new("ShaderNodeTexImage"); tn.image = nimg
+        nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = min(1.0, bump * 1.2)
+        nt.links.new(tn.outputs[0], nm.inputs["Color"]); nt.links.new(nm.outputs[0], b.inputs["Normal"])
+    INFO[m.name] = {"tile": tile, "rot": rot}
+
+
+def convert_flat(m):
+    nt = m.node_tree
+    b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if b is None:
+        return
+    col = list(b.inputs["Base Color"].default_value)
+    attr = [n for n in nt.nodes if n.type == "ATTRIBUTE"]
+    mixes = [n for n in find(nt, "MIX") if n.data_type == "RGBA"]
+    if mixes:   # variação por ruído -> média de A e B
+        A = [s for s in mixes[0].inputs if s.name == "A" and s.type == "RGBA"][0].default_value
+        Bc = [s for s in mixes[0].inputs if s.name == "B" and s.type == "RGBA"][0].default_value
+        col = [(A[i] + Bc[i]) / 2 for i in range(3)] + [1]
+    keep = {k: sock_val(b.inputs[k]) for k in ["Roughness", "Metallic", "Specular IOR Level", "Emission Color",
+                                                "Emission Strength", "Alpha", "Coat Weight"]}
+    img_nodes = [n for n in find(nt, "TEX_IMAGE") if n.projection == "FLAT"]
+    if img_nodes:   # bandeira: já tem UV
+        return
+    nt.nodes.clear()
+    o = nt.nodes.new("ShaderNodeOutputMaterial")
+    b = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    nt.links.new(b.outputs[0], o.inputs[0])
+    b.inputs["Base Color"].default_value = col
+    for k, v in keep.items():
+        b.inputs[k].default_value = v
+    if attr:   # grama 3D: cor por vértice
+        vc = nt.nodes.new("ShaderNodeVertexColor"); vc.layer_name = "Col"
+        nt.links.new(vc.outputs["Color"], b.inputs["Base Color"])
+
+
+for m in list(bpy.data.materials):
+    if not m.use_nodes or m.users == 0:
+        continue
+    try:
+        if any(n.type == "TEX_IMAGE" and n.projection == "BOX" for n in m.node_tree.nodes):
+            convert_pbr(m)
+        else:
+            convert_flat(m)
+    except Exception:
+        print("[gltf] falha no material", m.name); traceback.print_exc()
+print(f"[gltf] materiais convertidos: {len(INFO)} com textura")
+
+# ---------- curvas e textos -> malha ----------
+dg = bpy.context.evaluated_depsgraph_get()
+for ob in list(bpy.data.objects):
+    if ob.type in ("CURVE", "FONT"):
+        ev = ob.evaluated_get(dg)
+        me = bpy.data.meshes.new_from_object(ev)
+        nob = bpy.data.objects.new(ob.name + "_m", me)
+        nob.matrix_world = ob.matrix_world.copy()
+        for c in ob.users_collection:
+            c.objects.link(nob)
+        bpy.data.objects.remove(ob, do_unlink=True)
+
+# ---------- UVs em caixa nas malhas com textura ----------
+done = set()
+for ob in bpy.data.objects:
+    if ob.type != "MESH" or ob.data.name in done:
+        continue
+    me = ob.data
+    mats = [mm.name if mm else None for mm in me.materials]
+    if not any(n in INFO for n in mats if n):
+        continue
+    done.add(me.name)
+    uv = me.uv_layers.get("UVMap") or me.uv_layers.new(name="UVMap")
+    co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+    for poly in me.polygons:
+        name = mats[poly.material_index] if poly.material_index < len(mats) else None
+        if name not in INFO:
+            continue
+        t, r = INFO[name]["tile"], INFO[name]["rot"]
+        n = poly.normal
+        ax = max(range(3), key=lambda i: abs(n[i]))
+        a, b_ = [(1, 2), (0, 2), (0, 1)][ax]
+        cr, sr = math.cos(r), math.sin(r)
+        for li in poly.loop_indices:
+            p = co[me.loops[li].vertex_index]
+            u, v = p[a] / t, p[b_] / t
+            uv.data[li].uv = (u * cr - v * sr, u * sr + v * cr)
+print(f"[gltf] UVs gerados em {len(done)} malhas")
+
+# ---------- câmeras e sol (Z-up -> Y-up: x, z, -y) ----------
+def yup(v):
+    return [v[0], v[2], -v[1]]
+
+sc = bpy.context.scene
+cena = {"cameras": {}, "sol": {}}
+for ob in bpy.data.objects:
+    if ob.type == "CAMERA":
+        mw = ob.matrix_world
+        fwd = (mw.to_3x3() @ Vector((0, 0, -1))).normalized()
+        up = (mw.to_3x3() @ Vector((0, 1, 0))).normalized()
+        cena["cameras"][ob.name] = {"pos": yup(mw.translation), "fwd": yup(fwd), "up": yup(up),
+                                     "fov_v_graus": math.degrees(ob.data.angle)}
+sun = bpy.data.objects["Sol"]
+d = (sun.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized()
+cena["sol"] = {"dir": yup(d), "energia": sun.data.energy, "cor": list(sun.data.color), "angulo_graus": math.degrees(sun.data.angle)}
+cena["exposicao"] = sc.view_settings.exposure
+with open(os.path.join(OUT, "cena.json"), "w", encoding="utf-8") as f:
+    json.dump(cena, f, indent=1)
+
+# ---------- exportação ----------
+fp = os.path.join(OUT, "escola.glb")
+bpy.ops.export_scene.gltf(filepath=fp, export_format="GLB", export_apply=True, export_cameras=False,
+                          export_lights=False, export_image_format="JPEG", export_jpeg_quality=88,
+                          export_yup=True, use_visible=True)
+print(f"[gltf] salvo {fp} ({os.path.getsize(fp) / 1e6:.1f} MB)")
