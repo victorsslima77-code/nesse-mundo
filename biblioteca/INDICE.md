@@ -106,6 +106,9 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `esportes` | `CENARIO_ESPORTES` | Cenarios | Pista de atletismo + piscina da escola (seção própria abaixo; câmeras em `gltf/esportes.json`: pista, piscina) | 560 × 440 | `scripts/modelos/esportes.py` |
 | `dois_reinos` | `CENARIO_DOIS_REINOS` | Cenarios | Vale dos dois reinos cortado por uma linha (noite x<0, dia x>0): plantações, vilas, castelos, poço seco, lago, forja, placas da regra, montanha nevada (seção própria abaixo) | 2000 × 1360 (+ montanha até y 2600) | `scripts/modelos/dois_reinos.py` |
 | `estatuas_pedra` | `PROP_ESTATUAS_PEDRA` | Props/Cenario | 10 estátuas de pedra cinza com veios brancos (avatares de blocos em poses congeladas) sobre pedestal de rocha com marcas de cinzel e musgo + versão partida ao meio (seção própria abaixo) | ~4,6 × 4,6 × 6,6 cada | `scripts/modelos/estatuas_pedra.py` |
+| `estilingues` | `PROP_ESTILINGUES` | Props/Personagem | Estilingues de forquilha natural (dia, noite, puxado em mira), 8 pedras de munição e saco de pedras (seção própria abaixo) | estilingue ~0,8 × 0,4 × 1,9 | `scripts/modelos/estilingues.py` |
+| `velha_pedreira` | `CENARIO_VELHA_PEDREIRA` | Cenarios | Pedreira em bancadas da pedra das estátuas, estátuas inacabadas, guindaste, andaime, ferramentas, cancela (seção própria abaixo) | 90 × 70, paredes até 32 | `scripts/modelos/velha_pedreira.py` |
+| `ferreiro` | `PERSONAGEM_FERREIRO` | Personagens | Ferreiro grandalhão: careca grisalho, barba castanha, avental de couro, martelo na mão direita (seção própria abaixo) | 4,64 × 1,98 × 5,3 | `scripts/modelos/ferreiro.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -283,3 +286,29 @@ Objetos `estatua_<pose>`, cada um com origem no centro do pedestal (frente para 
 - Corpo no padrão R6 (cabeça cilíndrica raio 0,74), rosto esculpido em relevo (sem faixa de rosto: não recebe expressões). Altura ~6,6 com pedestal (topo do pedestal z ≈ 0,65).
 - No cenário `dois_reinos`, coloque uma estátua em cada `estatua_slot_NN` (varie a pose e a rotação). Sólido para colisão: o objeto inteiro.
 - Revisão de assets com várias peças: `blender -b <arquivo> --python scripts/revisao_grade.py -- --colecao <COLECAO>`.
+
+## Prop: ESTILINGUES E PEDRAS (coleção `PROP_ESTILINGUES`)
+
+- `estilingue_dia` (madeira clara) e `estilingue_noite` (madeira escura): forquilha natural com nós e casca na junção, empunhadura de tira de couro em espiral, amarrações de couro nas pontas, elásticos e bolsa de couro costurada. Altura ~1,9. **Origem no centro da empunhadura** (onde a mão segura), forquilha para +Z, bolsa para −Y. No three.js prenda ao osso `braco_d` ou `braco_e` na altura da mão (z ≈ 2,1 no espaço do avatar).
+- `estilingue_puxado`: elásticos esticados para trás (+Y) com uma pedra na bolsa (pose de mira).
+- `pedra_municao_0`–`7`: seixos de rio (raio 0,18–0,32) para os projéteis da batalha. `saco_pedras`: saco de couro com cordão, cheio de pedras (pendure na cintura).
+
+## Cenário: VELHA PEDREIRA (coleção `CENARIO_VELHA_PEDREIRA`)
+
+Origem no centro do piso (z 0), paredes para +Y, entrada para −Y. Piso 90 × 70; fora dele o terreno sobe (barranco de entulho).
+| Parte | Onde fica | Detalhes |
+| --- | --- | --- |
+| Paredes de corte | bancadas com face em y 22 (z 0–11), 30 (11–21), 38 (21–32); laterais em x ±44/41/38 | Blocos serrados da mesma pedra das estátuas (`vp_corte` = `marble_rock_01`), linhas de serra, fundo `quarry_wall` |
+| Estátuas inacabadas | `estatua_inacabada_0` (−16, 6) e `_1` (−10, 9) | Avatar saindo do bloco (cabeça e ombros esculpidos, base bruta com sulcos de ponteiro) |
+| Guindaste | (18, 16) | Mastro, lança com roldana, bloco pendurado por cintas, sarilho com manivela |
+| Andaime + rampa | x −34 a −18, y 18,5–21,5, plataforma em z 11 | Rampa desce para +X |
+| Bancada de ferramentas | (6, −6) | Picareta, marreta, maço, 5 cinzéis, balde, trapo |
+| Carrinho de mão | (14, −12) | Com entulho |
+| Cancela | y −40, vão x ±7 | Corrente com cadeado; placa com face `placa_pedreira_face` (UV 0..1) para o texto |
+
+Câmeras (`CAM_VELHA_PEDREIRA`): `cam_pedreira_entrada`, `cam_pedreira_aerea`, `cam_estatuas_inacabadas`, `cam_parede_corte`. Sólidos: `bloco_*`, `estatua_inacabada_*`, `guindaste`, `andaime`, `bancada_ferramentas`, `carrinho_mao`, `cancela`, `corte_*`. No cenário `dois_reinos`, a vaga é o empty `pedreira_slot`. Revisão: `blender -b <arquivo> --python scripts/revisao_cams.py -- --colecao CAM_VELHA_PEDREIRA`.
+
+## Personagem: FERREIRO (coleção `PERSONAGEM_FERREIRO`)
+
+Mesmos ossos (`rig_ferreiro`: `raiz`, `quadril`, `tronco`, `cabeca`, `braco_e/d`, `perna_e/d`) e faixa de rosto do protagonista (malha `rosto`, kit de expressões). Peças: `tronco` (camisa de linho), `braco_e/d` (manga arregaçada + antebraço + braçadeira de couro com tiras), `perna_e/d`, `sapato_e/d` (bota com bico de ferro), `pescoco`, `cabeca`, `cabelo_barba` (coroa grisalha nas laterais, barba castanha cheia com mechas grisalhas, bigode e sobrancelhas de bloco), `avental` (couro com bolso, rebites, costura e marca de queimado), `cinto` (fivela, tenaz e bolsinha), `martelo` (osso `braco_d`, cabeça para baixo).
+- Rostos sugeridos: `sorriso_malandro`, `meme_malvado`, `raiva_contida`, `bravo`; desmascarado: `meme_sorriso_amarelo`, `chocado`.
