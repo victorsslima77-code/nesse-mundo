@@ -105,6 +105,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `rei` | `PERSONAGEM_REI` | Personagens | Rei rabugento: barba e cabelo pretos com pontas verdes, sobrancelhas de bloco em V, coroa de ouro com esmeraldas, túnica/manto verdes com pele branca, cetro (objeto `cetro`, osso `braco_d`) | 3,98 × 2,6 × 6,6 | `scripts/modelos/rei.py` |
 | `esportes` | `CENARIO_ESPORTES` | Cenarios | Pista de atletismo + piscina da escola (seção própria abaixo; câmeras em `gltf/esportes.json`: pista, piscina) | 560 × 440 | `scripts/modelos/esportes.py` |
 | `dois_reinos` | `CENARIO_DOIS_REINOS` | Cenarios | Vale dos dois reinos cortado por uma linha (noite x<0, dia x>0): plantações, vilas, castelos, poço seco, lago, forja, placas da regra, montanha nevada (seção própria abaixo) | 2000 × 1360 (+ montanha até y 2600) | `scripts/modelos/dois_reinos.py` |
+| `estatuas_pedra` | `PROP_ESTATUAS_PEDRA` | Props/Cenario | 10 estátuas de pedra cinza com veios brancos (avatares de blocos em poses congeladas) sobre pedestal de rocha com marcas de cinzel e musgo + versão partida ao meio (seção própria abaixo) | ~4,6 × 4,6 × 6,6 cada | `scripts/modelos/estatuas_pedra.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -274,3 +275,11 @@ Vale contínuo cortado por uma linha reta em **x = 0**: lado da **noite em x < 0
 Câmeras (`CAM_DOIS_REINOS`): `cam_aereo_reinos` (0, −980, 330) → (0, 650, 40), 56° (vista da referência); `cam_linha_chao` (0, −150, 6,5) → (0, 200, 14); `cam_vila_dia`; `cam_vila_noite`; `cam_encontro` (−60, −190, 30) → (0, −50, 6).
 Sólidos para colisão: `casa_*`, `poco_seco`, `chafariz_noite`, `forja_ferreiro`, `cerca_linha*`, `placa_regra_*`, `carroca_*`, `castelo_*`. Use raycast no `terreno_vale` para pôr personagens no chão (relevo suave; perto das praças e do encontro é quase plano, z ≈ 0,4).
 Revisão com o dia e a noite divididos: `blender -b biblioteca/dois_reinos.blend --python scripts/revisao_reinos.py`.
+
+## Prop: ESTÁTUAS DE PEDRA (coleção `PROP_ESTATUAS_PEDRA`)
+
+Objetos `estatua_<pose>`, cada um com origem no centro do pedestal (frente para −Y), enfileirados em X a cada 9 no arquivo: `soldado` (elmo, lança, escudo, capa), `mae_bebe`, `velho_bengala`, `menino_correndo`, `bracos_erguidos`, `mulher_cesto`, `ajoelhado` (capuz), `apontando`, `leitor` (livro), `ferreiro_martelo`. Versão quebrada: `estatua_partida_base` (pedestal + pernas + fratura clara, com o entulho como filhos) e `estatua_partida_cima` (metade de cima caída ao lado).
+- Pedra = `marble_rock_01` escurecida (material `est_pedra`, "pedra cinza com riscos brancos da velha pedreira"); fratura mais clara (`est_fratura`); pedestal `quarry_wall` (`est_pedestal`) com sulcos de cinzel na frente.
+- Corpo no padrão R6 (cabeça cilíndrica raio 0,74), rosto esculpido em relevo (sem faixa de rosto: não recebe expressões). Altura ~6,6 com pedestal (topo do pedestal z ≈ 0,65).
+- No cenário `dois_reinos`, coloque uma estátua em cada `estatua_slot_NN` (varie a pose e a rotação). Sólido para colisão: o objeto inteiro.
+- Revisão de assets com várias peças: `blender -b <arquivo> --python scripts/revisao_grade.py -- --colecao <COLECAO>`.
