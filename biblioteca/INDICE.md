@@ -4,7 +4,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 
 - **Onde está:** PC do Victor `C:\Users\User\Documents\neste_mundo` · GitHub `victorsslima77-code/nesse-mundo` · VM `~/neste_mundo`.
 - **Fonte da verdade:** os scripts Python do Blender. Os `.blend`, o GLB e as texturas são gerados e não vão para o Git.
-- **Atualizado em:** 03/12/2026 (protagonista + kit de expressões).
+- **Atualizado em:** 04/12/2026 (dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
 
 ## Gerar os arquivos (se não existirem na máquina)
 
@@ -95,6 +95,16 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | Nome | Coleção | Catálogo | O que é | Tamanho (x, y, z) | Script |
 | --- | --- | --- | --- | --- | --- |
 | `protagonista` | `PERSONAGEM_PROTAGONISTA` | Personagens | Protagonista do canal: avatar de blocos durão, jaqueta laranja aberta com gola abaixada desenhada, camiseta preta, jeans grafite rasgado no joelho, luvas pretas sem dedos, botas pretas, cabelo preto espetado para cima, curativo na bochecha | 3,98 × 1,53 × 5,68 (corpo 5,3; cabelo até 5,68) | `scripts/modelos/protagonista.py` (+ `protagonista_texturas.py`) |
+| `figurante` | `PERSONAGEM_FIGURANTE` | Personagens | Aluno/adulto genérico de blocos: camiseta de manga curta e calça de uma cor só, tênis, 3 cabelos trocáveis (`cabelo_curto`, `cabelo_longo`, `cabelo_cacheado`). Mesmos ossos e faixa de rosto do protagonista | 3,98 × 1,24 × 5,37 | `scripts/modelos/figurante.py` |
+| `casco_tartaruga` | `PROP_CASCO_TARTARUGA` | Props/Personagem | Casco de tartaruga para as costas (escudos hexagonais desenhados, borda escura). Origem no encaixe das costas | 2,4 × 0,9 × 2,7 | `scripts/modelos/casco_tartaruga.py` |
+| `praia` | `CENARIO_PRAIA` | Cenarios | Praia em enseada (seção própria abaixo; câmeras prontas em `gltf/praia.json`: areia, aéreo, mar) | 640 × 490 | `scripts/modelos/praia.py` (+ `praia_detalhes.py`) |
+| `vila_neve` | `CENARIO_VILA_NEVE` | Cenarios | Vila medieval na neve (seção própria abaixo) | 420 × 420 | `scripts/modelos/vila_neve.py` |
+| `castelo_rei` | `CENARIO_CASTELO_REI` | Cenarios | Castelo de pedra nevado sobre morro (seção própria abaixo) | 120 × 110, menagem 66 de altura | `scripts/modelos/castelo_rei.py` |
+| `montanha_neve` | `CENARIO_MONTANHA_NEVE` | Cenarios | Montanha alpina ao norte da vila, planalto do gigante, cordilheira (seção própria abaixo) | 1240 × 660 (+ cordilheira) | `scripts/modelos/montanha_neve.py` |
+| `gigante_neve` | `PERSONAGEM_GIGANTE_NEVE` | Personagens | Gigante de pedra e neve, ~118 de altura, olhos de gelo e pálpebras móveis (seção própria abaixo) | 92 × 40 × 122 | `scripts/modelos/gigante_neve.py` |
+| `rei` | `PERSONAGEM_REI` | Personagens | Rei rabugento: barba e cabelo pretos com pontas verdes, sobrancelhas de bloco em V, coroa de ouro com esmeraldas, túnica/manto verdes com pele branca, cetro (objeto `cetro`, osso `braco_d`) | 3,98 × 2,6 × 6,6 | `scripts/modelos/rei.py` |
+| `esportes` | `CENARIO_ESPORTES` | Cenarios | Pista de atletismo + piscina da escola (seção própria abaixo; câmeras em `gltf/esportes.json`: pista, piscina) | 560 × 440 | `scripts/modelos/esportes.py` |
+| `dois_reinos` | `CENARIO_DOIS_REINOS` | Cenarios | Vale dos dois reinos cortado por uma linha (noite x<0, dia x>0): plantações, vilas, castelos, poço seco, lago, forja, placas da regra, montanha nevada (seção própria abaixo) | 2000 × 1360 (+ montanha até y 2600) | `scripts/modelos/dois_reinos.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -131,3 +141,136 @@ Rostos em camadas no formato da **faixa de rosto padrão** (PNG 1024×520 transp
   - `animar_rosto(mat, [(quadro, "bravo"), (quadro, "fala:C"), ...])` troca por quadro; `visemas_rhubarb(tsv, fps)` converte a saída do Rhubarb. Chame `registrar_handler_rosto()` ao abrir o `.blend` do vídeo antes de renderizar.
 - **No three.js:** o GLB traz a malha `rosto` com o UV padrão, mas não traz as camadas (o exportador não leva a mistura de nós). Monte a textura do rosto num canvas 1024×520 desenhando os PNGs da expressão em ordem (pronto, olhos, cílios, sobrancelhas, boca, extras, marcas) e use-a como `map` da malha `rosto`.
 - **Gerar de novo:** `python3 scripts/rosto_kit.py --pacote <pasta do pacote>/textures` (Pillow). Ele refaz `camadas/`, `expressoes.json` e `previa_numerada.jpg`; presets novos entram no dicionário `PRESETS` do script.
+
+## Personagem: FIGURANTE (coleção `PERSONAGEM_FIGURANTE`)
+
+Mesmo R6 do protagonista (tronco 2×1×2, cabeça cilíndrica raio 0,74, faixa de rosto padrão), com roupa lisa de uma cor. Os poderes dos alunos aparecem **nas ações** (voar, esticar o pescoço, correr), nunca pintados no corpo.
+
+- **Cores por material** (troque no three.js clonando o material): `fig_pele`, `fig_camiseta` (manga curta, braço em `fig_pele`), `fig_calca`, `fig_cabelo`, `fig_sapato`. Sem camisa (banhista) = `fig_camiseta` na cor da pele.
+- **Cabelos:** malhas `cabelo_curto`, `cabelo_longo` (rabo de cavalo), `cabelo_cacheado`, todas presas ao osso `cabeca`; deixe só uma visível.
+- **No visualizador:** aparece como 3 avatares (`PERSONAGEM_FIGURANTE_curto/longo/cacheado`, em `gltf/props/`, com o rosto `sorriso`), gerados por `blender -b biblioteca/figurante.blend --python scripts/exportar_figurante_variantes.py`. Para os vídeos, use o `gltf/figurante.glb` completo (os 3 cabelos juntos).
+- **Esqueleto** `rig_figurante`: mesmos nomes e pivôs do protagonista (`raiz`, `quadril`, `tronco`, `cabeca`, `braco_e/d`, `perna_e/d`).
+- **Eixos das poses no three.js** (valem para os dois): perna x < 0 = para a frente; braço x < 0 = para a frente/cima (−π = para cima); abrir braço: `braco_e` +z, `braco_d` −z; `tronco` x > 0 = inclina para a frente; `cabeca` x > 0 = olha para baixo, y > 0 = vira para a esquerda do personagem. Frente do avatar = +Z no three.js.
+- **Rosto no three.js:** a textura do canvas precisa de `flipY = false` (UV do glTF), senão o rosto sai de cabeça para baixo.
+- **Pescoço de girafa:** cilindro extra preso ao osso `tronco` + `cabeca.position.y += n` (ver `videos/poder_tartaruga/renderizador/cast.js`).
+
+## Prop: CASCO DE TARTARUGA (coleção `PROP_CASCO_TARTARUGA`)
+
+No visualizador: `PROP_CASCO_TARTARUGA` (aba Objetos, `gltf/props/`). No three.js: posicione o casco em (0; 3,0; −0,47) no espaço do avatar (Y para cima, costas = −Z) e use `ossoTronco.attach(casco)` para ele acompanhar o tronco.
+
+## Cenário: PRAIA (coleção `CENARIO_PRAIA`)
+
+Enseada brasileira. Sistema do Blender: areia em y < 0, mar em y > 0; a linha d'água é orgânica: `y = costa(x) = 7·sen(0,018x+0,4) + 3·sen(0,061x+1,3) + 1,2·sen(0,17x)`.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Areia seca / molhada | y −95 a −7 / faixa de ~13 junto à linha d'água | Ondulações do vento desenhadas; dunas com restinga (tufos de capim, PNG recortado) em y −95 a −48 |
+| Fundo do mar | y > 6 (relativo à costa); z = 0,2 − 0,32·y até y 40, depois −0,04/unidade | Pedras e algas a partir de y ≈ 34. **Embaixo d'água use y ≥ 40 (fundo ≈ −12)**; perto da beira o fundo é raso |
+| Água (referência) | plano `agua` em z 0,6 | No three.js é trocado pela água animada (cor por profundidade, raso turquesa → fundo azul) + mar distante |
+| Morros com mata | centros (−235, 40) e (245, 60) | Copas arredondadas |
+| Coqueiros | fileira em y ≈ −90 (x −200 a 200, a cada 22) e 7 soltos na areia | Folhas recortadas (PNG com transparência: `alphaTest` + `DoubleSide`) |
+| Guarda-sóis, toalhas, cadeiras, isopores | 9–11 grupos em y −12 a −40 | |
+| Quiosque "COCO GELADO" + 3 mesas | (−25, −62) | |
+| Torre do salva-vidas | (150, −18) | Bandeiras vermelhas e amarela na beira |
+| Barcos de pescador | (−150, −12) e (−168, −20) | |
+| Rede de vôlei | (60, −58) | |
+| Castelos de areia | (12, −6) e (−64, −9) | Cuidado com a câmera passando por eles |
+| Calçadão de ondas (pedra portuguesa) + mureta | y −112 a −96, topo z 4,9 | Lixeiras e chuveiros na borda |
+| Avenida | y −150 a −112, z 4,7 | Ônibus da biblioteca estacionado em (−20, −124) no three.js |
+
+Banhistas, espuma da beira, onda gigante, bolhas e raios de luz embaixo d'água são do renderizador do vídeo (`videos/poder_tartaruga/renderizador/sets.js` e `cast.js`), reaproveitáveis.
+
+## Cenário: ESPORTES (coleção `CENARIO_ESPORTES`)
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Pista de atletismo | retas em x −50 a 50, raio interno 36, 6 raias de 3,6 (y = ±36 a ±58,6) | Linha de chegada em x 20; meio-fio branco; gramado no meio |
+| Arquibancada | y 66,6 a 90, x −60 a 60 | 9 degraus com cadeiras coloridas |
+| Refletores | (±75, −70) e (±75, 75), altura 46 | |
+| Piscina 50×25 | x 95 a 145, y −12,5 a 12,5; fundo z −6; água (plano `agua`) z −0,6 | Azulejo, faixas no fundo, raias de boias, blocos de saída em x ≈ 93, escada |
+| Deck de concreto | 10 em volta da piscina, topo z 0,25 | O gramado tem um vão nessa área |
+| Banco de fora | x 110 a 126, y −21 a −18,8; assento z 2,2 | De frente para a piscina (+Y) |
+| Placa "PISCINA" | (100, −23) | |
+| Árvores | anel em volta | |
+
+Sólidos para colisão: `banco_piscina_*`, `placa_piscina_poste`, `bloco_saida*`, `refletor_poste*`, `arquibancada_degrau*`.
+
+## Texturas novas: `biblioteca/texturas/{praia,esportes,casco}/`
+
+Geradas por `scripts/texturas_praia_esportes.py` (Pillow + NumPy, estruturadas, sem granulado): areia seca/molhada, fundo do mar, tronco de coqueiro, tábua, folha de coqueiro e capim (PNG recortado), calçadão de ondas, toalhas, borracha da pista, azulejo, concreto, escudos do casco. Materiais com imagem e UV explícito ficam em `scripts/mat_textura.py` (`mat_tex`, `mat_tex_alpha`, `uv_mundo`, `exportar_glb`); exportam direto para glTF. **Não use `noise` do `mat_flat` em modelos que vão para o three.js**: o nó de ruído não exporta e o material sai branco.
+
+## Compatibilidade
+
+- `scripts/setup.py` aceita Blender 4.2 (`BLENDER_EEVEE_NEXT`) além do 5.x.
+- Na VM/nuvem sem Blender instalado: `pip download bpy==4.2.0 --python-version 3.11 --only-binary=:all:` e `python3.11 -m pip install` do arquivo; depois rode os scripts com `python3.11 scripts/modelos/<nome>.py`.
+
+- **Ao exportar um modelo à mão** (sem `promover.py`), registre-o também em `biblioteca/gltf/catalogo.json` (e crie `<cenario>.json` com sol e câmeras), senão ele não aparece no visualizador.
+
+## Inverno: texturas e utilitários (`scripts/inverno_lib.py`)
+
+Texturas fotográficas Poly Haven (CC0) em `tex/` (originais) e `tex/web/` (reduzidas para o GLB): `snow_02`, `snow_03`, `snow_field_aerial`, `rock_face_03` (e `rocha_cinza` = dessaturada e fria), `cliff_side`, `castle_brick_01`, `castle_wall_slates`, `medieval_wood`, `roof_slates_02`, `white_plaster_rough_01`, `wood_planks`, `dark_wooden_planks`, `cobblestone_floor_04`; HDRIs `snowy_field_1k`, `snowy_park_01_1k`, `winter_evening_1k`. O `tex/web/` é gerado reduzindo os originais (Pillow, 1024; 2048 para rocha/neve aérea).
+- `mat_foto(nome, prefixo, ...)`: cor + normal map, exporta para glTF. `uv_caixa(ob, tam)`: UV por projeção de caixa em escala real.
+- `bola(...)`: pedra/monte orgânico; `tampa_neve(...)`: camada de neve arredondada; `pingentes(...)`; `telhado_duas_aguas(...)`.
+- **No three.js:** terrenos de montanha usam `threejs/neve_shader.js` (`aplicarNeve(material, {neve, rocha, cascalho, limiar, suave})`): mistura neve/rocha pela inclinação com projeção triplanar (sem emendas). O material `mon_neve` da montanha é trocado por ele no renderizador.
+
+## Cenário: VILA NA NEVE (coleção `CENARIO_VILA_NEVE`)
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Praça de pedra | centro (0, 0), raio ~22 | Calçamento com manchas de neve; `pinheiro_praca` (34 de altura) no centro, anel de pedras r 7 |
+| Rua principal | x −8 a 8, y 18 a 210 (para o norte, rumo à montanha) | Calçamento; lampiões em x ±11 a cada 28 |
+| Casas `casa_0`–`casa_7` | anel em volta da praça (raio ~40–50), viradas para o centro | Enxaimel (reboco branco/ocre/rosa + vigas), ardósia com neve, chaminé, janelas com venezianas verdes, pingentes |
+| Casas `casa_8`–`casa_25` | rua norte, x ±(22–25), y 40 a 192 a cada 19; frente para a rua | Porta na face voltada para a rua (x ≈ ±16) |
+| Placa da regra | (12, −20), rot 0,25, frente −Y | Face `placa_regra_face` (UV 0..1) recebe o texto no three.js; postes e moldura de madeira com neve |
+| Pinheiros | ~90 espalhados fora da rua e da praça | Galhos em leque com neve |
+| Terreno | 420 × 420; neve mais alta fora da rua e da praça; sobe nas bordas | No three.js, um anel de neve (y 4,2, raio 150–5000) fecha o horizonte |
+
+Materiais que o renderizador controla por cena: `vidro_janela` (emissivo das janelas: dia 0,25, noite 1,0) e `vn_lampiao_luz`. Sólidos para colisão: os nós `casa_N`.
+
+## Cenário: CASTELO DO REI (coleção `CENARIO_CASTELO_REI`)
+
+Origem no centro do pátio, topo do morro (z 0; o morro desce até z ≈ −26). Portão para −Y. No vídeo do rei: posição three.js (−150, 25, −30), rotação Y 1,37 (portão virado para a vila).
+- Muralha 84 × 70, altura 22, ameias com neve; 4 torres de canto (r 8,5) com telhado cônico de ardósia nevado e bandeira verde; torres do portão.
+- Portão em (0, −35): porta dupla + `portao_grade` (grade levadiça, suba no eixo Z/Y para abrir).
+- Torre de menagem x −15 a 15, y −6 a 20, até z 52 + telhado; **sacada do rei** em (0, −9, 29,2) (no three.js local: (0, 29,2, 9)), com balaústres e estandartes verdes com coroa.
+
+## Cenário: MONTANHA NEVADA (coleção `CENARIO_MONTANHA_NEVE`)
+
+Maciço ao norte da vila: pico ~300 em (20, 600), ombros em x ±300, contraforte atrás do gigante em (0, 420). A frente (y < 330) é um **planalto liso** em volta de (0, 300) (altura ≈ 10), onde o gigante fica preso; ela emenda com o chão da vila em y ≈ 200. `cristais_gelo` (material `mon_gelo`) em anel em volta do planalto. `cordilheira` ao fundo (y 820–1300). Use raycast para pôr personagens no chão.
+
+## Personagem: GIGANTE DE NEVE (coleção `PERSONAGEM_GIGANTE_NEVE`)
+
+Blocos orgânicos (superelipsoides com ruído) de rocha cinza com neve em cima. Esqueleto `rig_gigante`: `raiz`, `quadril` (z 50), `tronco`, `cabeca` (pescoço z 96), `braco_e/d` (ombro z 86), `antebraco_e/d` (cotovelo z 62), `mao_e/d` (pulso z 36), `perna_e/d`, `palpebra_e/d`.
+- **Olhos:** material `gig_olho` (emissivo; 0 = apagado, ~1,6 = aceso). **Pálpebras:** osso `palpebra_e/d`, rotação X −1,25 abre.
+- **Preso na montanha (vídeo do rei):** raiz em (planalto) + (0, −46, 0), monte de neve na cintura, tronco 0,18 para a frente; os braços seguem os mesmos eixos do avatar.
+- No ombro cabem personagens: ombro direito no espaço local three.js (−25, 96, 2), esquerdo (25, 96, 2).
+- A prisão de gelo (cristais que crescem, casca no rosto e explosão) é do renderizador do vídeo (`videos/rei_natal/renderizador/engine.js`, `criarPrisao`/`prisao`), reaproveitável.
+
+## Personagem: REI (coleção `PERSONAGEM_REI`)
+
+Mesmos ossos e faixa de rosto do protagonista. Barba e cabelo pretos (`rei_barba`) com pontas verdes (`rei_barba_ponta`), sobrancelhas de bloco em V, coroa (`rei_ouro` + `rei_esmeralda`), túnica `rei_tunica`, saia `rei_saia`, manto `rei_manto` com forro vermelho e gola de pele, `cetro` preso ao osso `braco_d` (vara de ouro, garras, esfera de esmeralda).
+- **Luz:** no three.js o ouro estoura com facilidade; use `roughness` ~0,58, `metalness` 0,5, `envMapIntensity` 0,45 e cor × 0,82; esmeralda com emissivo ~0,3. Rostos sugeridos: `mal_humorado`, `raiva_contida`, `meme_emburrado`, `meme_malvado`.
+
+## Cenário: DOIS REINOS (coleção `CENARIO_DOIS_REINOS`)
+
+Vale contínuo cortado por uma linha reta em **x = 0**: lado da **noite em x < 0**, lado do **dia em x > 0**. A geometria é uma só; a divisão dia/noite é de luz, feita no renderizador (renderizar a cena com luz de dia e de noite e misturar pela máscara x < 0; o céu também se divide: lua de um lado, sol do outro). Texturas novas: `scripts/fetch_tex_reinos.py`. Script: `scripts/modelos/dois_reinos.py`. Vale 2000 × 1360 (x −1000 a 1000, y −800 a 560) + montanha.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Linha da fronteira | x −0,8 a 0,8, y −800 a 620 | Faixa `linha_fronteira` (material `linha_fronteira`, troque pelo brilho) + `linha_lajes` (lajes talhadas dos dois lados, y −340 a 340) |
+| Vagas das estátuas | empties `estatua_slot_00`–`44`, sobre a linha, y −380 a 420 (a cada 15–20) | Rotação alterna 0/180°. Posicione ali o asset `estatuas_pedra` |
+| Ponto de encontro (batalha) | (0, −60), raio ~120, plano | Noite: pasto; dia: capim e terra rachada perto da linha; cercas `cerca_linha0–3` em x ±12; placas `placa_regra_dia` (9, −62) e `placa_regra_noite` (−9, −62) com faces `placa_regra_face_dia/_noite` (UV 0..1) para o texto |
+| Vila do dia | praça (175, −40), raio 30 | 22 casas `casa_dia_N` (taipa + enxaimel + palha), `poco_seco` no centro, `forja_ferreiro` em (209, −6), `carroca_frutas` |
+| Vila da noite | praça (−175, −40), raio 30 | 27 casas `casa_noite_N` (pedra + ardósia, janelas acesas `vidro_janela`), `chafariz_noite` no centro, `carroca_vazia` |
+| Castelos | dia (330, 300) e noite (−330, 300), sobre morros (~26) | Muralha 80 × 68, 4 torres cônicas, menagem com estandartes (sol laranja / lua azul), portão para −Y |
+| Lago da noite | centro (−300, −260), 95 × 58 | `agua_lago` (material `agua`) em z −2 |
+| Lagoa seca do dia | centro (300, −260), 85 × 52 | Terra rachada |
+| Estradas | das praças até a linha (param em x ±8), até os castelos, para o sul e para a pedreira | Cascalho |
+| Plantações | todo o vale | Retalhos girados (trigo, arado, pasto, palhada, solo, terra seca), sebes `sebes`, `montes_feno` |
+| Florestas | `floresta_dia`, `floresta_noite` (~4.800 árvores brócolis; perto da ação com mais polígonos) | Copas mais amarelas no dia |
+| Montanha | `montanha` (pico ~700 em (0, 1420), na linha) + `montanha_fundo` (cordilheira e morros laterais) | Neve acima de ~370, rocha nas encostas |
+| Velha pedreira | vaga `pedreira_slot` em (360, 600), ao pé da montanha, lado do dia | Asset próprio |
+
+Câmeras (`CAM_DOIS_REINOS`): `cam_aereo_reinos` (0, −980, 330) → (0, 650, 40), 56° (vista da referência); `cam_linha_chao` (0, −150, 6,5) → (0, 200, 14); `cam_vila_dia`; `cam_vila_noite`; `cam_encontro` (−60, −190, 30) → (0, −50, 6).
+Sólidos para colisão: `casa_*`, `poco_seco`, `chafariz_noite`, `forja_ferreiro`, `cerca_linha*`, `placa_regra_*`, `carroca_*`, `castelo_*`. Use raycast no `terreno_vale` para pôr personagens no chão (relevo suave; perto das praças e do encontro é quase plano, z ≈ 0,4).
+Revisão com o dia e a noite divididos: `blender -b biblioteca/dois_reinos.blend --python scripts/revisao_reinos.py`.
