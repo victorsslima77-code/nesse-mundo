@@ -121,6 +121,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `bandeira_chegada` | `PROP_BANDEIRA_CHEGADA` | Props/Jogo | Bandeira de chegada de fase: base de pedra, mastro branco com anéis e bola dourados, pano quadriculado `bandeira_pano` (UV 0..1, ondulável no three.js), bandeira para +X | 3,6 × 3,6 × 17 | `scripts/modelos/bandeira_chegada.py` |
 | `fase_lava` | `CENARIO_FASE_LAVA` | Cenarios | Fase de lava de videogame (seção própria abaixo) | 520 × 610 | `scripts/modelos/fase_lava.py` |
 | `fase_castelo` | `CENARIO_FASE_CASTELO` | Cenarios | Fase do castelo sobre as nuvens (seção própria abaixo) | 320 × 340 | `scripts/modelos/fase_castelo.py` |
+| `trem_espacial` | `PROP_TREM_ESPACIAL` | Props/Veiculos | Trem de passageiros retrô-futurista "EXPRESSO CÍRCULO" (design próprio): locomotiva de bico aerodinâmico + 2 vagões; azul-marinho, faixa creme, frisos dourados, teto cinza (seção própria abaixo) | locomotiva 12 × 72 × 20; vagão 12 × 59,2 (com foles) × 19,7 | `scripts/modelos/trem_espacial.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -406,3 +407,20 @@ Ilhas flutuantes acima das nuvens (sem canos, blocos de "?" nem cogumelos). Orig
 | Bandeira | `bandeira_slot` (8, 104, 6) | Use o asset `bandeira_chegada`; `slot_chegada_primo` (0, 96, 6) |
 | Nuvens | `nuvem_*` abaixo (z −45 a −20) e algumas acima | |
 Câmeras (`CAM_FASE_CASTELO`): `cam_castelo_inicio`, `cam_castelo_portao`, `cam_castelo_aereo`. Sólidos: `ilha_*`, `bloco_*`, `plataforma_madeira`, `castelo_*`, `torre_*`.
+
+
+## Prop: TREM ESPACIAL (coleção `PROP_TREM_ESPACIAL`)
+
+Origem no topo do trilho (z = 0), no centro da bitola; frente para −Y. Rodas em x = ±4,5 (bitola 9, raio 1,6). Três vazios-pai, cada um com as suas peças: `locomotiva` (0, 0, 0), `vagao_1` (0, 61,2, 0), `vagao_2` (0, 120,4, 0). Para um trem mais longo, clone `vagao_1` com passo de 59,2 (centro a centro); para curvas, gire cada vazio em torno do centro do anel.
+
+| Parte | Onde fica / nome | Detalhes |
+| --- | --- | --- |
+| Carroceria | `<carro>_carroceria`, z 4,5 a 19 (largura ±6) | Um material por faixa: azul (`trem_azul`), friso dourado, faixa creme das janelas (z 8,3 a 13,3), teto cinza; no bico da locomotiva, para-brisa contínuo (`trem_vidro`) |
+| Janelas (vagão) | 7 por lado, centro z 10,95, y = centro do carro + (0, ±5,15, ±10,3, ±15,5) | `<carro>_tampas` (aço rebitado, visíveis) cobrem `<carro>_vidros`: esconda as tampas para mostrar vidro; `<carro>_molduras` cromadas; `<carro>_rebites` |
+| Portas de correr | `<carro>_porta_<d\|e>_<1\|2>`; vagão: y = centro ± 23; locomotiva: só `_1`, y = −18 | Vão de 4,4 × 9,4 (z 5,2 a 14,6), com janelinha e puxador; deslize em Y. Estribo em z 3,4 a 3,9 e corrimãos |
+| Locomotiva | bico de y −26 a −40,4; cabine com janela lateral em y −23 | Faróis `locomotiva_farois` (emissivos), farol alto no topo, friso dourado no eixo do bico, limpa-trilhos, crista dorsal, buzinas, 3 venezianas por lado, emblema dourado e letreiro "EXPRESSO CÍRCULO" |
+| Vagões | letreiro "VAGÃO 1/2" dourado na saia, ventiladores no teto, calhas | Paredes das pontas com porta de intercomunicação (`_porta_inter`) |
+| Truques | `<carro>_truque<n>_*`: vagão em y = centro ± 19,5; locomotiva em y −23,5 e 23,5 | Rodas, frisos, cubos, eixos, molas, caixas de mancal |
+| Foles | `<carro>_fole` nas pontas (1,6 cada) | Borracha preta; encostam no fole do carro vizinho |
+
+Materiais para variar no three.js: `trem_azul`, `trem_creme`, `trem_dourado`, `trem_teto`, `trem_tampa`, `trem_vidro`, `trem_farol` (emissivo 6). Sólidos para colisão: `<carro>_carroceria`, `_porta_*` (fechada), `_estribo`, `_truque*_estrutura`, `_limpa_trilhos`.
