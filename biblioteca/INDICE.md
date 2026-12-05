@@ -123,6 +123,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `fase_castelo` | `CENARIO_FASE_CASTELO` | Cenarios | Fase do castelo sobre as nuvens (seção própria abaixo) | 320 × 340 | `scripts/modelos/fase_castelo.py` |
 | `trem_espacial` | `PROP_TREM_ESPACIAL` | Props/Veiculos | Trem de passageiros retrô-futurista "EXPRESSO CÍRCULO" (design próprio): locomotiva de bico aerodinâmico + 2 vagões; azul-marinho, faixa creme, frisos dourados, teto cinza (seção própria abaixo) | locomotiva 12 × 72 × 20; vagão 12 × 59,2 (com foles) × 19,7 | `scripts/modelos/trem_espacial.py` |
 | `trilho_anel` | `PROP_TRILHO_ANEL` | Props/Veiculos | Ferrovia circular para o `trem_espacial` (bitola 9), versão espaço (treliça + balizas) e versão planeta (lastro de brita) (seção própria abaixo) | Ø ~342 (raio do eixo 160) × z −7,8 a 0 | `scripts/modelos/trilho_anel.py` |
+| `fundo_espacial` | `CENARIO_FUNDO_ESPACIAL` | Cenarios | Domo de céu espacial: esfera invertida emissiva com estrelas, Via Láctea, nebulosas roxa/azul/rosa e sol distante (textura `biblioteca/texturas/espaco/ceu_espacial.jpg`, 8192×4096, gerada por `scripts/fundo_espacial_tex.py`). A mesma textura é o céu falso atrás das janelas dos vagões | raio 4000 | `scripts/modelos/fundo_espacial.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -441,3 +442,10 @@ Origem no centro do anel; topo dos trilhos em z = 0 (o mesmo zero do `trem_espac
 - **Pôr o trem no anel (three.js):** para um carro de centro no ângulo θ (radianos), posição `(R cos θ, 0, −R sin θ)` em three.js e rotação `y = θ` (com a frente −Y do Blender, o trem anda no sentido horário visto de cima: θ diminui com o tempo). Passo angular entre carros: 59,2 / 160 = 0,37 rad (locomotiva→vagão: 61,2 / 160).
 - **Espaço:** esconda `anel_lastro`. **Planeta:** esconda `anel_trelica`, `anel_chapa` e `anel_luzes`.
 - Sólidos para colisão: `anel_lastro` (planeta) e `anel_trelica` (espaço); dormentes e trilhos só se um personagem andar sobre a via.
+
+## Cenário: FUNDO ESPACIAL (coleção `CENARIO_FUNDO_ESPACIAL`)
+
+- `ceu_espacial_domo`: esfera invertida (raio 4000, centro na origem), material emissivo `ceu_espacial` (não recebe luz nem projeta sombra). No three.js, use `MeshBasicMaterial` com a textura (`colorSpace = SRGB`), `side: BackSide`, `fog: false` e `depthWrite: false`; ou use a imagem como `scene.background` equirretangular.
+- Gire o domo em Z (three.js: Y) para pôr o brilho do sol distante atrás do trem no enquadramento e alinhe a luz direcional com ele. Luz de ambiente fraca e roxa-azulada combina com as nebulosas.
+- **Janelas dos vagões:** o painel atrás do vidro usa a mesma `ceu_espacial.jpg` (não há textura pintada à parte).
+- Gerar de novo: `python3 scripts/fundo_espacial_tex.py [--w 8192]` (numpy, scipy, Pillow; ~30 s).
