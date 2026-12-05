@@ -10,3 +10,5 @@ VERSION 1
 2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0007:Construcoes/Casas:Construcoes-Casas
 2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0008:Construcoes/Detalhes:Construcoes-Detalhes
 2b6f0d4e-6d0a-4c51-9a3e-0e5c7a1f0009:Personagens:Personagens
+7339b55b-3dab-5734-ba92-c6df3c0b0c56:Props/Cenario:Props-Cenario
+bf76f412-2547-5d94-899e-d417621397a0:Props/Personagem:Props-Personagem

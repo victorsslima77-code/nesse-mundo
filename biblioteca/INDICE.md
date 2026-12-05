@@ -4,7 +4,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 
 - **Onde está:** PC do Victor `C:\Users\User\Documents\neste_mundo` · GitHub `victorsslima77-code/nesse-mundo` · VM `~/neste_mundo`.
 - **Fonte da verdade:** os scripts Python do Blender. Os `.blend`, o GLB e as texturas são gerados e não vão para o Git.
-- **Atualizado em:** 04/12/2026 (dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
+- **Atualizado em:** 05/12/2026 (cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
 
 ## Gerar os arquivos (se não existirem na máquina)
 
@@ -109,6 +109,14 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `estilingues` | `PROP_ESTILINGUES` | Props/Personagem | Estilingues de forquilha natural (dia, noite, puxado em mira), 8 pedras de munição e saco de pedras (seção própria abaixo) | estilingue ~0,8 × 0,4 × 1,9 | `scripts/modelos/estilingues.py` |
 | `velha_pedreira` | `CENARIO_VELHA_PEDREIRA` | Cenarios | Pedreira em bancadas da pedra das estátuas, estátuas inacabadas, guindaste, andaime, ferramentas, cancela (seção própria abaixo) | 90 × 70, paredes até 32 | `scripts/modelos/velha_pedreira.py` |
 | `ferreiro` | `PERSONAGEM_FERREIRO` | Personagens | Ferreiro grandalhão: careca grisalho, barba castanha, avental de couro, martelo na mão direita (seção própria abaixo) | 4,64 × 1,98 × 5,3 | `scripts/modelos/ferreiro.py` |
+| `pai` | `PERSONAGEM_PAI` | Personagens | Pai de blocos, SEM bigode: cabelo castanho curto, camisa xadrez azul/vinho (bolso, botões e gola pintados na peça), jeans escuro, sapato marrom, relógio. Mesmos ossos e faixa de rosto do protagonista. Use em escala 1,1 | 4,0 × 1,8 × 5,6 | `scripts/modelos/pai.py` (+ `scripts/pai_texturas.py`) |
+| `botao_avancar` | `PROP_BOTAO_AVANCAR` | Props/Personagem | Botão de avançar do antebraço (design próprio): aro grafite com ranhuras, anel prateado, mostrador escuro com ⏩ ciano emissivo. Peças `botao_aro`, `botao_anel`, `botao_luz`, `botao_tampa`, `botao_icone`. Origem atrás, frente −Y; prenda na face de fora do antebraço, por cima da manga | Ø 0,96 × 0,3 | `scripts/modelos/botao_avancar.py` |
+| `carrinho_bate_bate` | `PROP_CARRINHO_BATE_BATE` | Props/Veiculos | Carrinho de bate-bate: base oval de borracha, lataria (`bb_lataria`, troque a cor) com faixas amarelas, cockpit preto, volante, chifres no encosto, antena de contato até z 10,9 | 6,2 × 8,8 × 10,9 | `scripts/modelos/carrinho_bate_bate.py` |
+| `pista_bate_bate` | `CENARIO_PISTA_BATE_BATE` | Cenarios | Pavilhão de bate-bate num parque (seção própria abaixo) | 64 × 44 (+ entorno 520 × 520) | `scripts/modelos/pista_bate_bate.py` |
+| `sala_estar` | `CENARIO_SALA_ESTAR` | Cenarios | Sala de estar (seção própria abaixo) | 44 × 32 × 14 | `scripts/modelos/sala_estar.py` |
+| `sala_aula` | `CENARIO_SALA_AULA` | Cenarios | Sala de aula (seção própria abaixo) | 48 × 40 × 14 | `scripts/modelos/sala_aula.py` |
+| `cadeira_dentista` | `CENARIO_CONSULTORIO_DENTISTA` | Cenarios | Canto de consultório de dentista: cadeira azul-clara reclinada (assento z 3, cabeceira em (0, 5,2, 5,3)), refletor, bandeja, cuspideira, armário com pia, azulejo, quadro de dente. Paredes em +Y e +X | 32 × 28 × 14 | `scripts/modelos/cadeira_dentista.py` |
+| `cabelos_destaque` | `PROP_CABELOS_DESTAQUE` | Props/Personagem | 8 cabelos de mechas pontudas para antagonistas e coadjuvantes (diferenciam dos figurantes): `cabelo_repicado`, `cabelo_maria_chiquinha`, `cabelo_espetado`, `cabelo_ondulado_flor`, `cabelo_longo_camadas`, `cabelo_topete`, `cabelo_franja_lateral`, `cabelo_coque`. Já no espaço do avatar; nunca cobrem olhos nem sobrancelhas (seção própria abaixo) | ~2,4 × 1,9 × 3,0 (todos juntos; z 2,85 a 5,85) | `scripts/modelos/cabelos_destaque.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -129,6 +137,16 @@ Avatar R6 no padrão da bíblia de estilo: blocos de cantos arredondados, cabeç
 - **Esqueleto** `rig_protagonista`: `raiz` → `quadril` → `tronco` → `cabeca` (pivô no pescoço, z 4,0); `braco_e/d` (pivô no ombro, z 3,78); `perna_e/d` (pivô no quadril, z 2,0).
 - **Rosto:** material `prot_rosto` em camadas (`scripts/rosto.py`). Camada fixa `marcas` = curativo na bochecha (vale para qualquer expressão). Rosto padrão `protagonista_durao`. Expressões próprias: `protagonista_durao`, `_confiante`, `_bravo`, `_espanto`, `_medo`, `_choro`, `_gargalhada`; ele também aceita qualquer preset do kit.
 - **Colisão:** a cabeça passa 0,24 da espessura do tronco; de costas para uma parede, centro a ≥ 0,8 dela.
+
+## Prop: CABELOS DE DESTAQUE (coleção `PROP_CABELOS_DESTAQUE`)
+
+Cabelos de mechas pontudas (estilo anime, plástico liso) para a cabeça cilíndrica padrão (raio 0,74, altura 1,24, base z 4,06), a mesma de figurante, protagonista, pai, rei e ferreiro. Use em **antagonistas e coadjuvantes**; os figurantes ficam com os cabelos simples (`cabelo_curto/longo/cacheado`).
+
+- **Uso:** cada cabelo é uma malha já posicionada no espaço do avatar (de pé na origem, frente −Y). No Blender: append/link e parent ao osso `cabeca` mantendo a posição (esconda o cabelo original do personagem). No three.js: ponha o cabelo na raiz do avatar e use `ossoCabeca.attach(cabelo)`.
+- **Cores:** um material por estilo (`cab_<estilo>`), troque clonando o material. Padrões: repicado castanho claro, maria-chiquinha loiro, espetado prateado, ondulado loiro-morango (+ `cab_flor` laranja e `cab_flor_miolo`), longo em camadas preto, topete ruivo, franja lateral azul-marinho, coque castanho.
+- **Sugestão de papel:** antagonistas → `topete`, `franja_lateral`, `espetado`, `longo_camadas`; coadjuvantes → `repicado`, `maria_chiquinha`, `ondulado_flor`, `coque`.
+- **Olhos livres:** a zona dos olhos e sobrancelhas (z 4,66 a 5,04, ±34° da frente, medida nas camadas de `biblioteca/rosto/`) é protegida no script: mechas que entrariam nela terminam acima, e a base do cabelo sobe na testa. Qualquer expressão do kit fica visível.
+- **Ombros:** cabelos longos (`ondulado_flor`, `longo_camadas`) e as maria-chiquinhas passam por trás dos ombros (y ≥ 0,6) ou pela frente do peito (y ≤ −0,6), sem atravessar tronco e braços parados; em poses com braço para trás, confira.
 
 ## Kit de expressões (qualquer avatar): `biblioteca/rosto/`
 
@@ -312,3 +330,41 @@ Câmeras (`CAM_VELHA_PEDREIRA`): `cam_pedreira_entrada`, `cam_pedreira_aerea`, `
 
 Mesmos ossos (`rig_ferreiro`: `raiz`, `quadril`, `tronco`, `cabeca`, `braco_e/d`, `perna_e/d`) e faixa de rosto do protagonista (malha `rosto`, kit de expressões). Peças: `tronco` (camisa de linho), `braco_e/d` (manga arregaçada + antebraço + braçadeira de couro com tiras), `perna_e/d`, `sapato_e/d` (bota com bico de ferro), `pescoco`, `cabeca`, `cabelo_barba` (coroa grisalha nas laterais, barba castanha cheia com mechas grisalhas, bigode e sobrancelhas de bloco), `avental` (couro com bolso, rebites, costura e marca de queimado), `cinto` (fivela, tenaz e bolsinha), `martelo` (osso `braco_d`, cabeça para baixo).
 - Rostos sugeridos: `sorriso_malandro`, `meme_malvado`, `raiva_contida`, `bravo`; desmascarado: `meme_sorriso_amarelo`, `chocado`.
+
+## Cenário: PISTA DE BATE-BATE (coleção `CENARIO_PISTA_BATE_BATE`)
+
+Origem no centro da pista, entrada para −Y. Texturas em `biblioteca/texturas/bate_bate/` (chapa, listras, letreiro, regras).
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Piso de chapa | x ±32, y ±22, z 0,3 | Base de concreto até ±33,5 |
+| Mureta | contorno, z 0,3 a 2,6; vão de entrada x ±6 em y −22 | Tábua amarela + faixa de borracha (z 0,8–1,8); pneus empilhados nos 4 cantos |
+| Pilares | cantos (±32,7, ±22,7) e meios (0, ±22,7), (±32,7, 0) | Vermelhos/amarelos, até z 13 |
+| Teto de grade | z 12,5–13 sobre toda a pista | As antenas dos carrinhos (z 10,9 + piso 0,3) ficam logo abaixo |
+| Toldo listrado | pirâmide de z 13 a 20, beiral ±35 × ±25 | Franja vermelha/branca e lâmpadas coloridas (`pbb_lampada_*`, emissivas) |
+| Letreiro "BATE-BATE" | x ±12, y −25, z 13,6–19,6 | Emissivo |
+| Entrada | portal em arco x ±6, y −26; catraca (0, −24); placa de regras (−9,5, −24) | |
+| Vagas dos carrinhos | empties `car_slot_0`–`5` sobre o piso | Instancie `carrinho_bate_bate` em cada uma (cores por `bb_lataria`) |
+| Entorno | grama ±260; caminhos; cabine (36, −6); barracas (−34, −52), (30, −54), (−70, −40); bancos, postes e lixeiras em y −34/−40; roda-gigante centro (60, 150, 52) raio 42; ~40 árvores | |
+Sólidos: `mureta_*`, `pilar_*`, `pneu_*`, `catraca_base`, `cabine`, `barraca_*`.
+
+## Cenário: SALA DE ESTAR (coleção `CENARIO_SALA_ESTAR`)
+
+Origem no centro do piso; paredes em x ±22, y ±16, pé-direito 14. Paredes de reboco pintado (`biblioteca/texturas/reboco/bege.png`), piso de tábuas.
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Sofá 3 lugares | centro (0, 12,6), olha para −Y; assento z 3,2 | Almofadas, manta no braço +X; mesinhas laterais em x ±11,8 |
+| Poltrona | (15, 4), virada para −X | |
+| Mesa de centro + tapete | mesa x ±5, y 0,5–5,5, tampo z 2,6; tapete x ±10, y −4 a 10 | Livros, caneca, controle |
+| Rack + TV | rack x ±9, y −16 a −12,8; TV x ±7,5, z 4,4–12,6 | Tela emissiva |
+| Estante | x −21,4 a −18,8, y −15 a −7 | Livros |
+| Janela | parede −X, y ±9, z 3,5–11,5 | Cortinas, quintal com cerca e árvores, céu emissivo |
+| Porta | parede +X, y −2 a 4,5 | Corredor atrás |
+| Luzes práticas | pendente (0, 4, z 10), abajur (11, 13, z 7,2) | Use PointLight nesses pontos |
+Sólidos: `se_sofa_*`, `se_poltrona_*`, `se_mesa_*`, `se_rack`, `se_estante_*`, `se_mesinha_*`, paredes.
+
+## Cenário: SALA DE AULA (coleção `CENARIO_SALA_AULA`)
+
+Origem no centro; paredes x ±24, y ±20, pé-direito 14. Lousa na parede −Y (alunos olham para −Y), janelas na parede −X, porta na +X (y 8 a 13).
+- Carteiras 4 × 4: centro do tampo (x = −13,5 + 8c, y = −6 + 6,2r), tampo z 3,55; vagas `desk_slot_r_c` no assento (z 2,0), 2,8 atrás da carteira.
+- Mesa do professor x −12 a −3, y −16 a −12; lousa x ±14, z 4–11,5; relógio na parede +Y (0, 20, 10,5); armário x 8–20 na parede +Y.
+Sólidos: `sa_carteira_*`, `sa_cadeira_*`, `sa_mesa_prof`, `sa_armario`, paredes.
