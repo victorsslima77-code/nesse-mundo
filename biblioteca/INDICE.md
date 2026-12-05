@@ -126,6 +126,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `fundo_espacial` | `CENARIO_FUNDO_ESPACIAL` | Cenarios | Domo de céu espacial: esfera invertida emissiva com estrelas, Via Láctea, nebulosas roxa/azul/rosa e sol distante (textura `biblioteca/texturas/espaco/ceu_espacial.jpg`, 8192×4096, gerada por `scripts/fundo_espacial_tex.py`). A mesma textura é o céu falso atrás das janelas dos vagões | raio 4000 | `scripts/modelos/fundo_espacial.py` |
 | `vagao_residencial` | `CENARIO_VAGAO_RESIDENCIAL` | Cenarios | Vagão de passageiros por dentro, onde as famílias moram (episódio do trem): cabines com bancos estofados, céu falso atrás das janelas, bagageiros com malas, teto abobadado, 2 sirenes; janela `d_4` com estados inteira/rachada/quebrada (seção própria abaixo) | 12 × 56,8 × 14,6 | `scripts/modelos/vagao_residencial.py` |
 | `vaca` | `PERSONAGEM_VACA` | Personagens | Vaca de blocos malhada (manchas pintadas na superfície, textura `texturas/trem/vaca_manchas.png` sem emenda), olhos grandes, focinho rosa, chifres, sino de latão. Pivôs (vazios): `vaca` (raiz), `vaca_cabeca` (0, −2,4, 3,6), `vaca_perna_de/dd/te/td` (topo das pernas, z 2,3), `vaca_rabo` (0, 2,6, 3,95), `vaca_sino`. Frente −Y, pés em z 0 | 3,3 × 7,6 × 4,9 (costas a 4,25) | `scripts/modelos/vaca.py` |
+| `vagao_fazenda` | `CENARIO_VAGAO_FAZENDA` | Cenarios | Vagão fazenda por dentro (episódio do trem): canteiros com alface, cenoura, tomate e milho, luzes de cultivo, curral com feno, fardos, cocho e bebedouro, ferramentas, sacos e carrinho de mão (seção própria abaixo) | 12 × 56,8 × 14,6 | `scripts/modelos/vagao_fazenda.py` (casca: `_vagao.py`) |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -472,3 +473,21 @@ Origem no centro do piso (z = 0; no `trem_espacial` o piso fica em z 4,5). Pared
 
 Câmeras prontas (coleção `CAM_VAGAO_RESIDENCIAL`): `cam_corredor` (0, −26,5, 7,5) → (0, 10, 5,5), 18 mm; `cam_janela_d4` (0,8, −1,8, 6) → janela d_4, 22 mm; `cam_cabine` (−1,2, 6, 7) → (4,6, −1, 4), 22 mm; `cam_contra` (0,3, −3,6, 1) → (5, 0,6, 7,5), 16 mm; `cam_sirene` (0, 18, 6,5) → sirene de trás, 26 mm.
 Sólidos para colisão: `vr_parede_*`, `vr_banco_*`, `vr_mesa_*`, `vr_porta_inter_*`, `porta_*`, `vr_extintor_*`, `vr_vaso_chao_*`, `janela_*_moldura`, `janela_*_peitoril`, `janela_*_cortina*`.
+
+## Casca comum dos vagões: `scripts/modelos/_vagao.py`
+
+`casca(pre, M_PISO, M_BAIXO, M_PAREDE, M_TETO, M_NERV, M_MOLD, M_PORTA, M_METAL, z_baixo=4.0, semente=3)` monta, com prefixo `pre`, a mesma estrutura do `vagao_residencial`: piso (z = 0), paredes com vãos (face interna em x = ±5,6), 7 janelas por lado com vidro e céu falso (`<pre>_ceu_<l>_<i>`), portas laterais `<pre>_porta_<l>_<k>` (y ∓23) e de intercomunicação `<pre>_porta_inter_frente/tras`, teto abobadado e nervuras. Também `cameras(colecao, lista)` e `luzes_revisao(pontos)`. Use em todo vagão novo (exec depois do `_cab.py`).
+
+## Cenário: VAGÃO FAZENDA (coleção `CENARIO_VAGAO_FAZENDA`)
+
+Casca de `_vagao.py` (prefixo `vf`), paredes verde-água, lambri até z 3. Origem no centro do piso.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Passarela | x ±2,2, y −17 a 12,5, topo z 0,22 | Tábuas soltas |
+| Canteiros | x ±2,6 a ±5,4, y −16 a 12; terra z 1,5, borda z 1,85 | `vf_plantas_<tipo>_<d\|e>`: alface, cenoura, tomate (estacas até z 5,2), milho (até z 7,2) |
+| Luzes de cultivo | x ±4, y −11 e 1 (±5,5), z 11 | Barras emissivas rosadas; globos brancos no centro do teto |
+| Curral | y 14 a 28 (cerca em y 14, porteira aberta em x −1,9 a 1,9) | Chão de feno, fardos (canto +X do fundo), cocho (−4,4, 21,5), bebedouro (−4,4, 26,2), balde, forcado. Vagas para vacas: (1, 20,5) e (−1,2, 25) |
+| Frente (−Y) | y −28 a −17 | Painel com pá, rastelo e enxada na parede −X; sacos de semente (x 2,6 a 4,9, y ≈ −26); carrinho de mão (2,9, −21,8); regador e mangueira no começo da passarela |
+
+Câmeras (`CAM_VAGAO_FAZENDA`): `cam_fz_corredor`, `cam_fz_canteiro`, `cam_fz_curral`, `cam_fz_ferramentas`. Sólidos: `vf_canteiro_*`, `vf_terra_*`, `vf_cerca_*`, `vf_porteira`, `vf_fardo_*`, `vf_cocho`, `vf_bebedouro`, `vf_saco_*`, `vf_carrinho`, paredes e portas da casca.
