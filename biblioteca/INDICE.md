@@ -124,6 +124,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `trem_espacial` | `PROP_TREM_ESPACIAL` | Props/Veiculos | Trem de passageiros retrô-futurista "EXPRESSO CÍRCULO" (design próprio): locomotiva de bico aerodinâmico + 2 vagões; azul-marinho, faixa creme, frisos dourados, teto cinza (seção própria abaixo) | locomotiva 12 × 72 × 20; vagão 12 × 59,2 (com foles) × 19,7 | `scripts/modelos/trem_espacial.py` |
 | `trilho_anel` | `PROP_TRILHO_ANEL` | Props/Veiculos | Ferrovia circular para o `trem_espacial` (bitola 9), versão espaço (treliça + balizas) e versão planeta (lastro de brita) (seção própria abaixo) | Ø ~342 (raio do eixo 160) × z −7,8 a 0 | `scripts/modelos/trilho_anel.py` |
 | `fundo_espacial` | `CENARIO_FUNDO_ESPACIAL` | Cenarios | Domo de céu espacial: esfera invertida emissiva com estrelas, Via Láctea, nebulosas roxa/azul/rosa e sol distante (textura `biblioteca/texturas/espaco/ceu_espacial.jpg`, 8192×4096, gerada por `scripts/fundo_espacial_tex.py`). A mesma textura é o céu falso atrás das janelas dos vagões | raio 4000 | `scripts/modelos/fundo_espacial.py` |
+| `vagao_residencial` | `CENARIO_VAGAO_RESIDENCIAL` | Cenarios | Vagão de passageiros por dentro, onde as famílias moram (episódio do trem): cabines com bancos estofados, céu falso atrás das janelas, bagageiros com malas, teto abobadado, 2 sirenes; janela `d_4` com estados inteira/rachada/quebrada (seção própria abaixo) | 12 × 56,8 × 14,6 | `scripts/modelos/vagao_residencial.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -449,3 +450,24 @@ Origem no centro do anel; topo dos trilhos em z = 0 (o mesmo zero do `trem_espac
 - Gire o domo em Z (three.js: Y) para pôr o brilho do sol distante atrás do trem no enquadramento e alinhe a luz direcional com ele. Luz de ambiente fraca e roxa-azulada combina com as nebulosas.
 - **Janelas dos vagões:** o painel atrás do vidro usa a mesma `ceu_espacial.jpg` (não há textura pintada à parte).
 - Gerar de novo: `python3 scripts/fundo_espacial_tex.py [--w 8192]` (numpy, scipy, Pillow; ~30 s).
+
+## Cenário: VAGÃO RESIDENCIAL (coleção `CENARIO_VAGAO_RESIDENCIAL`)
+
+Origem no centro do piso (z = 0; no `trem_espacial` o piso fica em z 4,5). Paredes laterais com a face interna em x = ±5,6; pontas em y = ±28; teto abobadado de z 11 (paredes) a z 14 (centro). A câmera "de frente" olha para −Y.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Corredor + tapete | x ±2,1, y ±27 | Livre entre os bancos: x de −2,45 a 2,45 (cabe avatar andando de frente) |
+| Janelas | 7 por lado em y = 0, ±5,15, ±10,3, ±15,5; vão y ±1,65, z 4,6 a 8,3 | `janela_<d\|e>_<i>_vidro` (i = 1…7 de −Y para +Y; d = lado +X), moldura, peitoril (z 4,3–4,6), cortinas presas, varão |
+| Céu falso | `ceu_<d\|e>_<i>` em x = ±6,35 (atrás de cada vidro); `ceu_porta_<l>_<k>` atrás das janelinhas das portas | Recorte da `ceu_espacial.jpg`, emissivo (2,0). Para a revelação, troque ou esconda o painel e mostre o campo do planeta lá fora |
+| Janela que quebra | `janela_d_4` (x 5,8, y 0, centro z 6,45) | Estados: `janela_d_4_vidro` (inteira), `janela_d_4_rachado` (rachaduras com transparência), `janela_d_4_cacos` + `cacos_chao` (quebrada: bordas de vidro e cacos no chão, na mesa e nos bancos). Mostre só um estado por vez |
+| Cabines | para cada janela: mesa sob a janela (tampo z 3,45–3,62, x de 3,5 a 5,6), bancos em y = janela ± (1,12 a 2,27) | Assento z 2,0 (vaga de sentado), encosto até z 5,85, x de 2,45 a 5,6. Na mesa: livros, caneca e abajur, ou vaso |
+| Bagageiros | z 10,1, x de ±3,9 a ±5,3, y ±18 | Tubos de latão, malas coloridas com cintas, 2 vasos pendurados por lado |
+| Portas laterais | `porta_<d\|e>_<1\|2>` em y = ∓23, vão 4,4 × 9,4 | Deslize em Y; janelinha com céu falso atrás |
+| Portas das pontas | `vr_porta_inter_frente` (y −27,8) e `_tras` (y 27,8), vão 3,8 × 10 | Bom lugar para a placa "NUNCA ABRA" do vídeo |
+| Sirenes | `sirene_frente_*` / `sirene_tras_*` sobre as portas das pontas (centro z 11,95) | Cúpula vermelha translúcida, `sirene_<x>_refletor` (gire em Z no three.js), `sirene_<x>_lampada` emissiva (suba a emissão no alarme), caixa de som |
+| Luminárias | globos no centro do teto (z 13,5) em cada y de janela e em y ±22 | No three.js, ponha PointLight em (0, y, 12,6) |
+| Vestíbulos | y de ±18 a ±28 | Extintor (−4,9, ±26), cabideiro com casaco (x 5,6, y ±26,6), vaso de planta (−4,3, ±22,5) |
+
+Câmeras prontas (coleção `CAM_VAGAO_RESIDENCIAL`): `cam_corredor` (0, −26,5, 7,5) → (0, 10, 5,5), 18 mm; `cam_janela_d4` (0,8, −1,8, 6) → janela d_4, 22 mm; `cam_cabine` (−1,2, 6, 7) → (4,6, −1, 4), 22 mm; `cam_contra` (0,3, −3,6, 1) → (5, 0,6, 7,5), 16 mm; `cam_sirene` (0, 18, 6,5) → sirene de trás, 26 mm.
+Sólidos para colisão: `vr_parede_*`, `vr_banco_*`, `vr_mesa_*`, `vr_porta_inter_*`, `porta_*`, `vr_extintor_*`, `vr_vaso_chao_*`, `janela_*_moldura`, `janela_*_peitoril`, `janela_*_cortina*`.
