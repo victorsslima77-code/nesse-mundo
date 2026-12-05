@@ -121,6 +121,10 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `bandeira_chegada` | `PROP_BANDEIRA_CHEGADA` | Props/Jogo | Bandeira de chegada de fase: base de pedra, mastro branco com anéis e bola dourados, pano quadriculado `bandeira_pano` (UV 0..1, ondulável no three.js), bandeira para +X | 3,6 × 3,6 × 17 | `scripts/modelos/bandeira_chegada.py` |
 | `fase_lava` | `CENARIO_FASE_LAVA` | Cenarios | Fase de lava de videogame (seção própria abaixo) | 520 × 610 | `scripts/modelos/fase_lava.py` |
 | `fase_castelo` | `CENARIO_FASE_CASTELO` | Cenarios | Fase do castelo sobre as nuvens (seção própria abaixo) | 320 × 340 | `scripts/modelos/fase_castelo.py` |
+| `vagao_sala_aula` | `CENARIO_VAGAO_SALA_AULA` | Cenarios | Vagão sala de aula por dentro (casca `_vagao.py`, seção própria abaixo) | 12 × 56,8 × 14,6 | `scripts/modelos/vagao_sala_aula.py` |
+| `vagao_cinema` | `CENARIO_VAGAO_CINEMA` | Cenarios | Vagão cinema por dentro (casca `_vagao.py`, seção própria abaixo) | 12 × 56,8 × 14,6 | `scripts/modelos/vagao_cinema.py` |
+| `campo_planeta` | `CENARIO_CAMPO_PLANETA` | Cenarios | Vale verde ensolarado ao redor do `trilho_anel` (R = 160, z = −3): clareira florida, carvalho com balanço, casinhas, lago com píer e barco, moinho, celeiro, bosques e colinas 360° (seção própria abaixo) | 1840 × 1840 | `scripts/modelos/campo_planeta.py` |
+| `desenho_vulto` | `PROP_DESENHO_VULTO` | Props/Personagem | Caderno de desenho com espiral e lápis na lateral, arte a lápis de cor do vulto na janela com estrelas ("O VULTO NA JANELA"). Origem na borda inferior central, desenho para −Y | 1,9 × 0,2 × 2,2 | `scripts/modelos/desenho_vulto.py` |
 | `trem_espacial` | `PROP_TREM_ESPACIAL` | Props/Veiculos | Trem de passageiros retrô-futurista "EXPRESSO CÍRCULO" (design próprio): locomotiva de bico aerodinâmico + 2 vagões; azul-marinho, faixa creme, frisos dourados, teto cinza (seção própria abaixo) | locomotiva 12 × 72 × 20; vagão 12 × 59,2 (com foles) × 19,7 | `scripts/modelos/trem_espacial.py` |
 | `trilho_anel` | `PROP_TRILHO_ANEL` | Props/Veiculos | Ferrovia circular para o `trem_espacial` (bitola 9), versão espaço (treliça + balizas) e versão planeta (lastro de brita) (seção própria abaixo) | Ø ~342 (raio do eixo 160) × z −7,8 a 0 | `scripts/modelos/trilho_anel.py` |
 | `fundo_espacial` | `CENARIO_FUNDO_ESPACIAL` | Cenarios | Domo de céu espacial: esfera invertida emissiva com estrelas, Via Láctea, nebulosas roxa/azul/rosa e sol distante (textura `biblioteca/texturas/espaco/ceu_espacial.jpg`, 8192×4096, gerada por `scripts/fundo_espacial_tex.py`). A mesma textura é o céu falso atrás das janelas dos vagões | raio 4000 | `scripts/modelos/fundo_espacial.py` |
@@ -491,3 +495,40 @@ Casca de `_vagao.py` (prefixo `vf`), paredes verde-água, lambri até z 3. Orige
 | Frente (−Y) | y −28 a −17 | Painel com pá, rastelo e enxada na parede −X; sacos de semente (x 2,6 a 4,9, y ≈ −26); carrinho de mão (2,9, −21,8); regador e mangueira no começo da passarela |
 
 Câmeras (`CAM_VAGAO_FAZENDA`): `cam_fz_corredor`, `cam_fz_canteiro`, `cam_fz_curral`, `cam_fz_ferramentas`. Sólidos: `vf_canteiro_*`, `vf_terra_*`, `vf_cerca_*`, `vf_porteira`, `vf_fardo_*`, `vf_cocho`, `vf_bebedouro`, `vf_saco_*`, `vf_carrinho`, paredes e portas da casca.
+
+## Cenário: VAGÃO SALA DE AULA (coleção `CENARIO_VAGAO_SALA_AULA`)
+
+Casca de `_vagao.py` (prefixo `vs`), piso de ladrilho escolar, barra verde-água até z 4 e parede creme. Origem no centro do piso; alunos olham para −Y.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Lousa frontal | y −19,2, x ±4,6, z 3,6–9,8 | Textura `biblioteca/texturas/trem/lousa_trem.png` (órbita do Expresso Círculo + regra), calha com giz e apagador |
+| Mesa do professor | x −5,2 a −1,8, y −16,8 a −14,2, tampo z 3,65 | Globo, pilha de livros, maçã, cadeira atrás (`y −18,5`), mochila em `(−4,8, −13,2)` |
+| 10 carteiras e cadeiras | 2 colunas `x = ±3,85` × 5 fileiras `y = −10,5, −4,3, 1,9, 8,1, 14,3` | Corredor central livre `x ±2,4`; tampo z 3,55, assento z 2,0; vagas `vs_desk_slot_<r>_<c>`; cadernos, lápis e estojos |
+| Fundo (+Y) | estante `x −5,4 a −2,3, y 25,8–27,6`, mural `x 2,3–5,3`, relógio `(0, 27,6, 11,4)` | Cartazes escolares entre janelas; 5 luminárias fluorescentes no teto (`z 12,7`) |
+
+Câmeras (`CAM_VAGAO_SALA_AULA`): `cam_sa_corredor`, `cam_sa_frente`, `cam_sa_lousa`, `cam_sa_carteiras`. Sólidos: `vs_lousa_*`, `vs_mesa_prof_*`, `vs_carteira_*`, `vs_cadeira_*`, `vs_estante`, `vs_lixo`, `vs_vaso_frente`, `vs_mochila`, paredes e portas da casca.
+
+## Cenário: VAGÃO CINEMA (coleção `CENARIO_VAGAO_CINEMA`)
+
+Casca de `_vagao.py` (prefixo `vc`), carpete bordô com losangos dourados, paredes acústicas escuras, cortinas de veludo entreabertas sobre as janelas espaciais e arandelas douradas. Origem no centro do piso; plateia olha para −Y.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Palco e tela | y −19,2, tela x ±4,5, z 3,1–9,5 | Textura `biblioteca/texturas/trem/tela_cinema.png` (emissivo 1,55), cortinas vermelhas, sanefa dourada, caixas de som |
+| 12 poltronas em degraus | 6 fileiras `y = −11,8, −6,4, −1,0, 4,4, 9,8, 15,2` (`z_riser = 0..1,68`), 2 colunas `x = ±3,85` | Corredor central livre `x ±2,35` com frisos iluminados; vagas `vc_seat_slot_<r>_<c>`; copos e baldes de pipoca listrados |
+| Fundo (+Y) | projetor `(0, 20,5, 10,9)` no teto, máquina de pipoca `(−3,9, 26,0)`, cartaz `(3,8, 27,4)` | Degraus de descida `y 18,2–20,2` |
+
+Câmeras (`CAM_VAGAO_CINEMA`): `cam_cn_corredor`, `cam_cn_frente`, `cam_cn_poltronas`, `cam_cn_pipoca`. Sólidos: `vc_palco`, `vc_som_*`, `vc_polt_*`, `vc_maq_*`, paredes e portas da casca.
+
+## Cenário: CAMPO DO PLANETA (coleção `CENARIO_CAMPO_PLANETA`)
+
+Vale verde ensolarado ao redor do `trilho_anel` (`R = 160`, base do lastro em `z = −3,2`). Origem no centro do anel; `z = −3,0` na faixa do trilho (`r = 138..184`, limpa de árvores e obstáculos).
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Clareira da revelação (θ = 0) | x 172–225, y −45 a 45, z −3 | Logo fora de `janela_d_4`; flores silvestres, tufos de capim, trilha de terra, grande carvalho com balanço `(208, 25)`, banco `(198, −16)`, cerca rústica (`r = 216`) e casinha de campo `(276, 40)` |
+| Lago interno | centro `(−36, 28)`, água z −4,35 | Píer de madeira `(4 a −13, 26)`, barco a remo `(−10,5, 19,2)`, vitórias-régias, taboas/juncos e pedras na margem |
+| Marcos nas colinas | moinho `(−115, 225)`, celeiro `(268, −132)`, vilarejo nas colinas (`r ≈ 250–330`) | ~330 árvores (frondosas, floridas e pinheiros) e colinas contínuas fechando 360° o horizonte |
+
+Câmeras (`CAM_CAMPO_PLANETA`): `cam_cp_aereo`, `cam_cp_janela`, `cam_cp_trilho`, `cam_cp_vale`. Sólidos: `cp_arvores_troncos`, `cp_cerca_campo`, `cp_banco_clareira`, `cp_balanco_arvore`, `cp_casa_*`, `cp_celeiro`, `cp_moinho`, `cp_pier_lago`, `cp_fardos_feno`.
