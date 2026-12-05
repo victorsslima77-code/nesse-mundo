@@ -1,6 +1,6 @@
 """Gera a textura do fundo espacial (episódio do trem), sem fotos de terceiros:
 - biblioteca/texturas/espaco/ceu_espacial.jpg (equirretangular 8192x4096, emendável e sem distorção nos polos):
-  estrelas de várias cores e tamanhos (as mais fortes com raios de difração), Via Láctea com nuvens de estrelas,
+  estrelas de várias cores e tamanhos (poucas pequenas, para não parecer chiado) (as mais fortes com raios de difração), Via Láctea com nuvens de estrelas,
   faixas de poeira escura, nebulosas filamentosas roxa/azul-petróleo/rosa/laranja e o brilho de um sol distante.
   A MESMA textura vai no painel atrás das janelas dos vagões (o céu falso é idêntico ao "real").
 Todo o ruído é amostrado em 3D sobre a esfera (direção de cada pixel), por isso não há costura nem polo esticado.
@@ -115,8 +115,8 @@ def colocar(qtd, sigma, brilho, peso_faixa, pot=3.0):
     for k in range(3): np.add.at(acc[..., k], (ys, xs), b * cor[:, k])
     return ndimage.gaussian_filter(acc, (sigma, sigma, 0)), ys, xs, b, cor
 
-st, *_ = colocar(700000, 0.55, 0.9, 0.7); img += st * 2.2
-st, *_ = colocar(90000, 0.8, 1.6, 0.5); img += st * 3.0
+st, *_ = colocar(120000, 0.6, 0.8, 0.8); img += st * 1.8
+st, *_ = colocar(35000, 0.85, 1.5, 0.5); img += st * 2.8
 st, ys, xs, b, cor = colocar(4000, 1.1, 4.0, 0.3, pot=4.0); img += st * 4.0
 img += ndimage.gaussian_filter(st, (6, 6, 0)) * 6.0          # halo das maiores
 del st
