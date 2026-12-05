@@ -4,7 +4,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 
 - **Onde está:** PC do Victor `C:\Users\User\Documents\neste_mundo` · GitHub `victorsslima77-code/nesse-mundo` · VM `~/neste_mundo`.
 - **Fonte da verdade:** os scripts Python do Blender. Os `.blend`, o GLB e as texturas são gerados e não vão para o Git.
-- **Atualizado em:** 05/12/2026 (cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
+- **Atualizado em:** 05/12/2026 (jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
 
 ## Gerar os arquivos (se não existirem na máquina)
 
@@ -117,6 +117,10 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `sala_aula` | `CENARIO_SALA_AULA` | Cenarios | Sala de aula (seção própria abaixo) | 48 × 40 × 14 | `scripts/modelos/sala_aula.py` |
 | `cadeira_dentista` | `CENARIO_CONSULTORIO_DENTISTA` | Cenarios | Canto de consultório de dentista: cadeira azul-clara reclinada (assento z 3, cabeceira em (0, 5,2, 5,3)), refletor, bandeja, cuspideira, armário com pia, azulejo, quadro de dente. Paredes em +Y e +X | 32 × 28 × 14 | `scripts/modelos/cadeira_dentista.py` |
 | `cabelos_destaque` | `PROP_CABELOS_DESTAQUE` | Props/Personagem | 8 cabelos de mechas pontudas para antagonistas e coadjuvantes (diferenciam dos figurantes): `cabelo_repicado`, `cabelo_maria_chiquinha`, `cabelo_espetado`, `cabelo_ondulado_flor`, `cabelo_longo_camadas`, `cabelo_topete`, `cabelo_franja_lateral`, `cabelo_coque`. Já no espaço do avatar; nunca cobrem olhos nem sobrancelhas (seção própria abaixo) | ~2,4 × 1,9 × 3,0 (todos juntos; z 2,85 a 5,85) | `scripts/modelos/cabelos_destaque.py` |
+| `controle_videogame` | `PROP_CONTROLE_VIDEOGAME` | Props/Jogo | Controle de videogame de design próprio (sem marca): corpo `ctl_corpo` (troque a cor), direcional, 4 botões lisos, 2 analógicos, gatilhos, barra de luz `ctl_luz` (emissivo: apagada 0,3, acesa ~4) e adesivo `ctl_adesivo` "JOGADOR 2". Origem no centro, botões +Z, gatilhos −Y, pegas +Y; cabe entre as mãos do avatar | 3,1 × 1,7 × 0,6 | `scripts/modelos/controle_videogame.py` |
+| `bandeira_chegada` | `PROP_BANDEIRA_CHEGADA` | Props/Jogo | Bandeira de chegada de fase: base de pedra, mastro branco com anéis e bola dourados, pano quadriculado `bandeira_pano` (UV 0..1, ondulável no three.js), bandeira para +X | 3,6 × 3,6 × 17 | `scripts/modelos/bandeira_chegada.py` |
+| `fase_lava` | `CENARIO_FASE_LAVA` | Cenarios | Fase de lava de videogame (seção própria abaixo) | 520 × 610 | `scripts/modelos/fase_lava.py` |
+| `fase_castelo` | `CENARIO_FASE_CASTELO` | Cenarios | Fase do castelo sobre as nuvens (seção própria abaixo) | 320 × 340 | `scripts/modelos/fase_castelo.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -368,3 +372,37 @@ Origem no centro; paredes x ±24, y ±20, pé-direito 14. Lousa na parede −Y (
 - Carteiras 4 × 4: centro do tampo (x = −13,5 + 8c, y = −6 + 6,2r), tampo z 3,55; vagas `desk_slot_r_c` no assento (z 2,0), 2,8 atrás da carteira.
 - Mesa do professor x −12 a −3, y −16 a −12; lousa x ±14, z 4–11,5; relógio na parede +Y (0, 20, 10,5); armário x 8–20 na parede +Y.
 Sólidos: `sa_carteira_*`, `sa_cadeira_*`, `sa_mesa_prof`, `sa_armario`, paredes.
+
+## Fases de videogame ("Jogador dois"): cabeçalho `scripts/modelos/_jogo.py`
+
+`_jogo.py` = `_cab.py` + `inverno_lib.py` + `pedra(...)` (rocha flutuante de topo plano caminhável e fundo cônico), `empty(...)` e `camera(...)`. Texturas próprias em `biblioteca/texturas/jogo/` (bandeira quadriculada, adesivo "JOGADOR 2").
+
+### Cenário: FASE DE LAVA (coleção `CENARIO_FASE_LAVA`)
+
+Origem no centro da pedra de início; o caminho vai para +Y.
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Lava | plano `lava` x ±260, y −140 a 470, z 0 | Material `lava` (emissivo); no three.js troque por lava animada. Crostas escuras `crosta_*` boiando |
+| Pedra de início | `pedra_inicio` (0, −6), r 9, topo z 2,2 | Vaga `slot_inicio` |
+| Caminho | `pedra_00`–`21`, y 8 a 147 a cada 6,6, x = 9·sen(0,85·i), r 3–4,3, topo z ≈ 2,2 | Topo plano caminhável |
+| Campo de pedras | `pedra_campo_*` (70), x ±75, y −20 a 150; 30% no ar (topo z 5–22) | Para a multidão de jogadores |
+| Plataforma do botão | `plataforma_botao` centro (0, 164), r 15, topo z 3 | `botao_base` + `botao_pressao` em (−7, 163), topo 3,85 (afunde 0,35 ao pisar); trilha de runas `trilha_botao_*` (`runa_luz`) até a borda (0, 176); vaga `slot_pai` (0, 175,5) |
+| Vão do último pulo | y 176 a 196 | `pedra_elevadora` hexagonal em (0, 186), topo z 3 (no GLB, erguida; abaixe 17 e suba quando o botão é pisado) + `runa_elevadora` |
+| Plataforma final | `plataforma_final` (0, 210), r 15, topo z 3,5 | Portal de pedra `portal_pilar_*`/`portal_verga` em y ≈ 220, luz `portal_luz` (emissivo); `bandeira_slot` (10,5, 214, 3,5) |
+| Paredões | `paredao_e/d_*` em \|x\| 110–135; `paredao_fundo_*` em y ≈ 330 | `lava_cachoeira_*` (emissivo) |
+| Vulcão | `vulcao` centro (0, 430), topo z ≈ 160, `vulcao_cratera` | |
+Câmeras (`CAM_FASE_LAVA`): `cam_lava_inicio`, `cam_lava_aereo`, `cam_lava_fim`. Sólidos: `pedra_*`, `plataforma_*`, `botao_base`, `pedra_elevadora`, `portal_*`.
+
+### Cenário: FASE DO CASTELO (coleção `CENARIO_FASE_CASTELO`)
+
+Ilhas flutuantes acima das nuvens (sem canos, blocos de "?" nem cogumelos). Origem no centro da ilha de início (topo z 0), caminho para +Y.
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Ilha de início | `ilha_inicio_*` x ±12, y −12 a 14, topo z 0 | Grama, terra e rocha pendurada; arbustos e flores |
+| Blocos flutuantes | `bloco_0`–`4` (5 × 5): (−4, 22, 1,5), (4, 30, 3,5), (−2, 38, 5,5), (6, 46, 4), (0, 70, 5,5) (topos) | Pedra |
+| Plataforma suspensa | `plataforma_madeira` x ±5, y 52 a 62, topo z 5; correntes até z 45 | |
+| Ilha do castelo | `ilha_castelo_*` x ±32, y 80 a 152, topo z 6 | Lajes do caminho y 86 a 118 |
+| Castelo | muralhas x ±18, y 120 a 144, até z 24 + ameias; torres nos cantos (r 4,2) até z 46 + mastro | Portão em arco (0, 120,6), estandartes azuis |
+| Bandeira | `bandeira_slot` (8, 104, 6) | Use o asset `bandeira_chegada`; `slot_chegada_primo` (0, 96, 6) |
+| Nuvens | `nuvem_*` abaixo (z −45 a −20) e algumas acima | |
+Câmeras (`CAM_FASE_CASTELO`): `cam_castelo_inicio`, `cam_castelo_portao`, `cam_castelo_aereo`. Sólidos: `ilha_*`, `bloco_*`, `plataforma_madeira`, `castelo_*`, `torre_*`.
