@@ -4,7 +4,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 
 - **Onde está:** PC do Victor `C:\Users\User\Documents\neste_mundo` · GitHub `victorsslima77-code/nesse-mundo` · VM `~/neste_mundo`.
 - **Fonte da verdade:** os scripts Python do Blender. Os `.blend`, o GLB e as texturas são gerados e não vão para o Git.
-- **Atualizado em:** 05/12/2026 (jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
+- **Atualizado em:** 06/12/2026 (metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
 
 ## Gerar os arquivos (se não existirem na máquina)
 
@@ -131,6 +131,12 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `vagao_residencial` | `CENARIO_VAGAO_RESIDENCIAL` | Cenarios | Vagão de passageiros por dentro, onde as famílias moram (episódio do trem): cabines com bancos estofados, céu falso atrás das janelas, bagageiros com malas, teto abobadado, 2 sirenes; janela `d_4` com estados inteira/rachada/quebrada (seção própria abaixo) | 12 × 56,8 × 14,6 | `scripts/modelos/vagao_residencial.py` |
 | `vaca` | `PERSONAGEM_VACA` | Personagens | Vaca de blocos malhada (manchas pintadas na superfície, textura `texturas/trem/vaca_manchas.png` sem emenda), olhos grandes, focinho rosa, chifres, sino de latão. Pivôs (vazios): `vaca` (raiz), `vaca_cabeca` (0, −2,4, 3,6), `vaca_perna_de/dd/te/td` (topo das pernas, z 2,3), `vaca_rabo` (0, 2,6, 3,95), `vaca_sino`. Frente −Y, pés em z 0 | 3,3 × 7,6 × 4,9 (costas a 4,25) | `scripts/modelos/vaca.py` |
 | `vagao_fazenda` | `CENARIO_VAGAO_FAZENDA` | Cenarios | Vagão fazenda por dentro (episódio do trem): canteiros com alface, cenoura, tomate e milho, luzes de cultivo, curral com feno, fardos, cocho e bebedouro, ferramentas, sacos e carrinho de mão (seção própria abaixo) | 12 × 56,8 × 14,6 | `scripts/modelos/vagao_fazenda.py` (casca: `_vagao.py`) |
+| `prefeito` | `PERSONAGEM_PREFEITO` | Personagens | Prefeito de blocos (R6, mesmos ossos e faixa de rosto do protagonista): terno azul-marinho, camisa branca, gravata vermelha e faixa diagonal verde-dourada pintados na peça; sem cabelo fixo para usar `cabelos_destaque` (ex.: `topete` grisalho-escuro). Use em escala 1,08 | 4,04 × 1,48 × 5,30 | `scripts/modelos/prefeito.py` (+ `prefeito_texturas.py`) |
+| `balde_furado` | `PROP_BALDE_FURADO` | Props/Personagem | Balde metálico gasto e amassado com alça de arame, punho de madeira, 3 furos laterais com borda enferrujada e água baixa no fundo. Origem no centro da base (`z = 0`) | 1,56 × 1,53 × 2,21 | `scripts/modelos/balde_furado.py` |
+| `guarda_chuva` | `PROP_GUARDA_CHUVA` | Props/Personagem | Guarda-chuva aberto estilizado: cabo curvo em J, haste metálica, varetas e copa octogonal recolorível (`gc_copa`). Origem na empunhadura (`z = 0`) | 4,30 × 4,30 × 3,86 | `scripts/modelos/guarda_chuva.py` |
+| `garrafa_agua` | `PROP_GARRAFA_AGUA` | Props/Personagem | Garrafa d'água brilhante (vidro translúcido + água azul emissiva + tampa dourada) na origem + barra e pilha de moedas de ouro ao lado | 3,02 × 0,70 × 1,40 | `scripts/modelos/garrafa_agua.py` |
+| `torre_clima` | `CENARIO_TORRE_CLIMA` | Cenarios | Torre do Clima sobre a fronteira (`x = 0`): base com grade frontal e sala dos tubos gigantes + tanques, fachada escalável com escada frontal-esquerda (`x = −5,2`), plataforma de controle no topo (`z = 48`) com alavanca (`tc_alavanca`), botão do alto-falante (`tc_botao_som`), microfone, luz emissiva (`tc_luz_mic`), 4 cornetas, núcleo com engrenagens (`tc_engrenagem_0/1`, `tc_nucleo_esfera`) e antena divisora (seção própria abaixo) | 33 × 23 × 78,5 | `scripts/modelos/torre_clima.py` |
+| `cidade_chuva_sol` | `CENARIO_CIDADE_CHUVA_SOL` | Cenarios | Cidade urbana partida ao meio em `x = 0` (`x < 0` Chuva: asfalto molhado, poças, calhas, grama úmida; `x > 0` Sol: asfalto seco, terra rachada, chafariz seco, quiosque de água), fronteira energizada, placa da regra (`ccs_placa_regra_face`), vaga `torre_slot` em `(0, 58, 0)`, casas/árvores/postes/carros da biblioteca e colinas 360° (seção própria abaixo) | 1040 × 1040 | `scripts/modelos/cidade_chuva_sol.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -532,3 +538,32 @@ Vale verde ensolarado ao redor do `trilho_anel` (`R = 160`, base do lastro em `z
 | Marcos nas colinas | moinho `(−115, 225)`, celeiro `(268, −132)`, vilarejo nas colinas (`r ≈ 250–330`) | ~330 árvores (frondosas, floridas e pinheiros) e colinas contínuas fechando 360° o horizonte |
 
 Câmeras (`CAM_CAMPO_PLANETA`): `cam_cp_aereo`, `cam_cp_janela`, `cam_cp_trilho`, `cam_cp_vale`. Sólidos: `cp_arvores_troncos`, `cp_cerca_campo`, `cp_banco_clareira`, `cp_balanco_arvore`, `cp_casa_*`, `cp_celeiro`, `cp_moinho`, `cp_pier_lago`, `cp_fardos_feno`.
+
+## Cenário: CIDADE CHUVA & SOL (coleção `CENARIO_CIDADE_CHUVA_SOL`)
+
+Cidade urbana contemporânea partida ao meio em **`x = 0`**: lado da **Chuva (`x < 0`)** com asfalto escuro molhado, poças, canal de drenagem e grama úmida; lado do **Sol (`x > 0`)** com asfalto empoeirado, terra rachada (`mud_cracked_dry_03`), grama seca, chafariz seco `(32, 28)` e quiosque de venda de água `(23, −25)`. Casas (`casa_0..7`), árvores, postes, bancos e carros reaproveitados de `escola.blend`, com colinas 360° fechando o horizonte.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Avenida transversal | `y −16 a 16`, `z 0,12` | Partida em `x = 0` (`ccs_rua_x_chuva` / `_sol`) |
+| Avenida da fronteira | `x −14 a 14`, `y −180 a 180`, `z 0,14` | Faixa luminosa `ccs_linha_fronteira` em `x ±0,65` |
+| Muro + postes elétricos | `x ±0,75`, muro até `z 2,4`, vão central livre `y −12 a 12` | Postes `ccs_poste_elet_*` com isoladores `ccs_isolador_*` em `y = ±12, ±38, ±64...` |
+| Placa da regra | `(6,2, −17,5)`, `z 3,8..8,4`, frente `−Y` | Face `ccs_placa_regra_face` (UV 0..1) para o texto no three.js |
+| Quiosque de água | `(23, −25)`, balcão para `+Y` (`tampo z 3,8`) | Barris atrás, letreiro `ccs_placa_quiosque_face` (UV 0..1) |
+| Vaga da Torre | empty `torre_slot` em `(0, 58, 0)` | Praça limpa `x ±22, y 36..80, z 0,32` |
+
+Câmeras (`CAM_CIDADE_CHUVA_SOL`): `cam_ccs_aereo`, `cam_ccs_fronteira`, `cam_ccs_quiosque`, `cam_ccs_placa`. Sólidos: `ccs_muro_fronteira`, `ccs_poste_elet_*`, `ccs_placa_*`, `ccs_quiosque_*`, `ccs_barril_*`, `ccs_chafariz_*`, `ccs_casa_*`, `ccs_carro_*`, `ccs_poste_*`, `ccs_banco_*`.
+
+## Cenário: TORRE DO CLIMA (coleção `CENARIO_TORRE_CLIMA`)
+
+Origem no centro da base (`z = 0`), frente para `−Y`. No cenário `cidade_chuva_sol`, posicione em `(0, 58, 0)` (three.js: `(0, 0.32, −58)`).
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Base e sala dos tubos | `x ±13, y ±11, z 0..14` | Grade frontal `tc_grade_frontal` em `y −10,5, z 1,8..7,5`; 3 tubos `tc_tubo_chuva_*` + visores `tc_visor_agua_*` + válvulas + 2 tanques `tc_tanque_*`; porta lateral `+X` (`tc_porta_base`) |
+| Corpo e escada | `z 14..48` | Escada escalável `tc_escada` na frente-esquerda (`x −5,2, y −9,2, z 0,8..48,8`) |
+| Plataforma no topo | `x ±11,6, y ±10,6, piso z 48,0` | Guarda-corpo com vão frontal-direito (`x 1,8..6,2, y −10,3`) |
+| Console de controle | `y −6,8, tampo z 51,6` | `tc_alavanca` em `(−2,6, −6,7, 51,6)`, botão vermelho `tc_botao_som` em `(2,7, −6,8, 52,0)`, `tc_microfone` `(1,35, −6,1, 53,4)`, luz emissiva `tc_luz_mic` `(2,7, −5,85, 52,5)` |
+| Núcleo e cornetas | centro `(0, 1,8, 55,2)` | `tc_engrenagem_0` / `_1` (giram em Y), esfera `tc_nucleo_esfera` (`tc_nucleo_luz`), 4 cornetas `tc_corneta_0..3` (`z 60,5`), antena até `z 78,5` |
+
+Câmeras (`CAM_TORRE_CLIMA`): `cam_tc_frente`, `cam_tc_grade`, `cam_tc_topo`, `cam_tc_nucleo`. Sólidos: `tc_base_*`, `tc_pilar_base_*`, `tc_corpo_*`, `tc_viga_*`, `tc_painel_*`, `tc_col_topo_*`, `tc_base_nucleo`, `tc_guarda_corpo`.
