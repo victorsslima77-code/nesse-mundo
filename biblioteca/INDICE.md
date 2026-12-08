@@ -4,7 +4,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 
 - **Onde está:** PC do Victor `C:\Users\User\Documents\neste_mundo` · GitHub `victorsslima77-code/nesse-mundo` · VM `~/neste_mundo`.
 - **Fonte da verdade:** os scripts Python do Blender. Os `.blend`, o GLB e as texturas são gerados e não vão para o Git.
-- **Atualizado em:** 08/12/2026 (o ônibus que voou, correção: `onibus_fuga` (variação com 4 rodas), `onibus_remendado` agora em construção sobre cavaletes, `barreira_quebrada`; antes: `cidade_muralha`, `bunker_patio`, `rampa_skate_improvisada`, `onibus_remendado`, `skate`, `placa_contagem`, `itens_bunker`, `zumbi`, `mecanico`; antes: a escola de magia: `escola_bruxaria`, `capa_vilao`, `itens_escola_magia`; antes: o pior anjo da guarda: `anjo_guarda`, `quarto_infantil`, `diario_anjo`, `mochila`, `prato_comida`, `ponte_desabada`; antes: metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
+- **Atualizado em:** 08/12/2026 (a escotilha: `poco_planeta`; antes: o ônibus que voou, correção: `onibus_fuga` (variação com 4 rodas), `onibus_remendado` agora em construção sobre cavaletes, `barreira_quebrada`; antes: `cidade_muralha`, `bunker_patio`, `rampa_skate_improvisada`, `onibus_remendado`, `skate`, `placa_contagem`, `itens_bunker`, `zumbi`, `mecanico`; antes: a escola de magia: `escola_bruxaria`, `capa_vilao`, `itens_escola_magia`; antes: o pior anjo da guarda: `anjo_guarda`, `quarto_infantil`, `diario_anjo`, `mochila`, `prato_comida`, `ponte_desabada`; antes: metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
 
 ## Gerar os arquivos (se não existirem na máquina)
 
@@ -157,6 +157,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `itens_bunker` | `PROP_ITENS_BUNKER` | Props/Personagem | `radio_walkie` (+ `radio_walkie_luz`), `caixa_som` (+ `caixa_som_luz`, em x 4), `panela` (x 8), `chave_inglesa` (x 12) | vários | `scripts/modelos/itens_bunker.py` |
 | `zumbi` | `PERSONAGEM_ZUMBI` | Personagens | Zumbi de blocos versão família: pele verde-acinzentada, camisa e calça rasgadas pintadas na peça (texturas claras: a cor do material `zum_pele`, `zum_camisa_*`, `zum_calca`, `zum_cabelo` tinge para variar a horda), cabelo ralo. Mesmos ossos e faixa de rosto do protagonista | 3,98 × 1,3 × 5,4 | `scripts/modelos/zumbi.py` (+ `zumbi_mecanico_texturas.py`) |
 | `mecanico` | `PERSONAGEM_MECANICO` | Personagens | Seu Bento, mecânico: macacão azul com zíper, crachá BENTO e graxa pintados na peça, luvas de couro, botas, cinto de ferramentas e rádio de cinto (`mec_radio`, luz `mec_radio_luz`: 0,2 apagado / ~4 chiando). Sem cabelo fixo: no episódio, `cabelo_repicado` grisalho (#a9a9a6). Use em escala 1,06 | 4,3 × 1,5 × 5,3 | `scripts/modelos/mecanico.py` (+ `zumbi_mecanico_texturas.py`) |
+| `poco_planeta` | `CENARIO_POCO_PLANETA` | Cenarios | Poço que atravessa o planeta com a cidade nas paredes: núcleo de lava, 12 andares de barracos (pobres), zona do meio com canos e andaimes, grade de ferro com 4 portões, 7 andares de sobrados (ricos), funil com claraboias e gargalo da escotilha (seção própria abaixo) | Ø 220 × 720 (z −60 a 660) | `scripts/modelos/poco_planeta.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -649,3 +650,25 @@ Câmeras (`CAM_CIDADE_MURALHA`): `cam_cm_rua_muro`, `cam_cm_aereo`, `cam_cm_fora
 | Pátio | y −58..20 | Vaga `rampa_slot` (0, −2), mini rampas de porta, tambor de fogo (−22, −44), postes com lâmpadas, fiação com lâmpadas, bancos |
 
 Sólidos: `bp_barricada_*`, `bp_abrigo_parede_*`, `bp_garagem_*`, `bp_mesa_tampo`, `bp_banco_*`, `bp_beliche_pe_*`, `bp_tambor_fogo`, `bp_poste_*`, `bp_caixa_agua`.
+
+## Cenário: POÇO DO PLANETA (coleção `CENARIO_POCO_PLANETA`)
+
+Buraco vertical que atravessa o planeta; o eixo do poço é o eixo Z, centro (0, 0). Parede de rocha no raio 90 (`pp_parede_nucleo/pobres/ricos`). Casas, árvores e postes são cópias de malhas compartilhadas (fontes na coleção oculta `PP_FONTES`).
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Núcleo | lago `pp_lava` (emissivo) em z −6..−4, ilhas `pp_ilhas_rocha`, rachaduras `pp_racha_*` na parede até z ~60 | Luz quente vem daqui |
+| Andares dos pobres | plataformas em anel r 72..90, topo em z 30, 54, … 294 (`pp_plat_<z>`) | Barracos de chapa ondulada `pp_casa_<z>_<ang>` (frente para o centro, fundo na parede, r 79..89), lampiões, varais com roupas, guarda-corpo r 72,5 (corrimão z +3,6) |
+| Pontes de tábua | `pp_ponte_0..2` em z 78, 174, 246 (ângulos 0,35, 1,3, 2,4 rad), atravessando o poço, barriga de −3 no meio | Cordas `pp_ponte_corda_*` |
+| Zona do meio | z 294..410 | Canos em anel z 320/352/384, luminárias, andaimes `pp_andaimes` |
+| Grade de ferro | z 410 (vigas até z 408,8), cobre o poço inteiro | `pp_grade_*`; 4 portões `pp_portao_0..3` (origem na dobradiça; rotação local em Z: 0 = aberto, −π/2 = fechado) no topo das escadas, ângulos 28°, 118°, 208°, 298° |
+| Placa da regra | ângulo 225°, r 88,8, z 388..396,5, presa por correntes | Face `pp_placa_regra_face` (UV 0..1) recebe o texto no three.js |
+| Andares dos ricos | topo em z 430, 454, … 574 | Sobrados de reboco claro com telhado de ardósia, sacadas, floreiras, árvores em vaso, postes com luz |
+| Escadas | 4 lances por andar, começando nos ângulos 0°, 90°, 180°, 270° e subindo 28° de arco, degraus r 81..89 | `pp_escada_<z>_<ang>`; da última pobre (294) até a grade e da grade até 430 são lances longos e íngremes |
+| Canos verticais | ângulos 50°, 140°, 230°, 320°, r 87,4 (dois por grupo, Ø 2,4 e 1,6), z −10..648 | Abraçadeiras a cada 12: é por eles que se escala por fora dos portões |
+| Teto | funil de z 590 (r 90) a z 650 (r 13); claraboias emissivas `pp_claraboias` em r 76/z 609 e r 52/z 627 | Gargalo de aço `pp_gargalo_aro` (r 12,4..17, z 646..652) |
+| Vaga da escotilha | centro (0, 0, 660), tampa fechando o gargalo | Use o `escotilha_gigante` (quando existir) |
+
+Câmeras (`CAM_POCO_PLANETA`): `cam_pp_fundo` (do meio, olhando para cima), `cam_pp_aereo` (do gargalo para baixo), `cam_pp_andar` (caminho de um andar pobre), `cam_pp_grade` (sob a grade), `cam_pp_escotilha`, `cam_pp_nucleo`.
+Pontos bons para personagens: caminho dos andares (r 73..78, no topo da plataforma), degraus das escadas, pontes, sobre a grade (z 410). Sólidos para colisão: `pp_plat_*`, `pp_plat_borda_*`, `pp_gc_*`, `pp_casa_*`, `pp_escada_*`, `pp_cano_*`, `pp_portao_*`, `pp_portao_moldura_*`, `pp_grade_vigas`, `pp_ponte_*`, `pp_poste_*`, `pp_arvore_*`.
+No three.js não há luz: use pontos quentes no núcleo e nos andares pobres, luz fria/dia vindo das claraboias para os ricos, e bloom nos emissivos (`pp_lava_mat`, `pp_racha_lava_mat`, `pp_lampada_mat`, `pp_janela_mat`, `pp_claraboia_mat`).

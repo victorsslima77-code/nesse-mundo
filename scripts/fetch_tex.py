@@ -9,7 +9,9 @@ def get(u, p):
     open(p, "wb").write(urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=180).read())
 TEX = {"red_brick": "2k", "interlocking_concrete_pavers": "2k", "asphalt_02": "2k", "concrete_pavement": "1k",
        "leafy_grass": "2k", "grey_roof_tiles": "1k", "white_planks_clean": "1k", "concrete": "1k",
-       "plank_flooring": "1k", "red_brick_pavers": "1k", "bark_brown_01": "1k"}
+       "plank_flooring": "1k", "red_brick_pavers": "1k", "bark_brown_01": "1k",
+       # o poço (episódio da escotilha)
+       "corrugated_iron": "1k", "rusty_metal_02": "1k", "metal_plate": "1k", "green_metal_rust": "1k"}
 for name, res in TEX.items():
     f = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://api.polyhaven.com/files/{name}", headers=H), timeout=60).read())
     for m, key in [("Diffuse", "diff"), ("nor_gl", "nor"), ("Rough", "rough"), ("Displacement", "disp")]:
