@@ -116,7 +116,7 @@ S(0.0, 1.05, 'tarde', (u, lt) => { const p = leoRamp(lt); const e = easeOut(u); 
 (lt, u, d, set, T) => { const p = leoRamp(lt);
   skateAt(p.x, p.y - 0.1, p.z, 0.15, -0.35); P(CAST.leo, { x: p.x, y: p.y + 0.35, z: p.z, ry: Math.PI / 2 - 0.75, expr: 'protagonista_confiante', blink: false }, M.ollie(T), { aL: [-0.5, 1.35], aR: [-0.3, 1.2], head: [-0.3, 0.6, 0] });
   horde(T, PICO, { modo: 'reach', olha: [0, -10], y: () => 4.2, spread: 0.6, off: 22, expr: () => 'furioso' });
-  horde(T, Q0Z, { modo: 'reach', olha: [0, -17], spread: 0.7, expr: k => k % 3 ? 'meme_olhos_vazios' : 'furioso' }); }, { con: 1.75, sat: 1.2, vig: 0.5, expMul: 1.1, mov: 'travelling para trás + push', desc: 'Quadro 0: Léo de skate na rampa; muro e horda ao fundo' });
+  horde(T, Q0Z, { modo: 'reach', olha: [0, -17], spread: 0.7, expr: k => k % 3 ? 'meme_olhos_vazios' : 'furioso' }); }, { con: 2.3, sat: 1.2, vig: 0.66, expMul: 1.0, mov: 'travelling para trás + push', desc: 'Quadro 0: Léo de skate na rampa; muro e horda ao fundo' });
 // 2. (1,05–2,15) "zumbis tomaram a cidade": drone rasante sobre a rua do muro, horda andando
 S(1.05, 2.15, 'tarde', cam([[[-70, 26, -14], [-20, 2, -44], 58, 0.12], [[-38, 18, -20], [10, 3, -46], 60, 0.04]]), (lt, u, d, set, T) => {
   horde(T, STREET, { modo: 'walk', vel: [3, 0], t0: 1.05 }); }, { wide: true, mov: 'drone rasante', sfx: 'whoosh', desc: 'A horda tomando a rua do muro' });

@@ -14,7 +14,7 @@ while (L.length) {
     if (await page.evaluate(() => window.lost())) { console.log(`w${k}: contexto perdido no quadro ${f}, reabrindo`); break; }
     const fn = `frames/f${String(f).padStart(5, '0')}.jpg`; fs.writeFileSync(fn + '.tmp', Buffer.from(d.split(',')[1], 'base64')); fs.renameSync(fn + '.tmp', fn);
     if (++c % 30 === 0) console.log(`w${k}: ${c} quadros, ${((Date.now() - t0) / c / 1000).toFixed(2)} s/quadro`);
-    if (c >= 150) break;
+    if (c >= +(process.env.CHUNK || 150)) break;
   }
   } catch (e) { console.log(`w${k}: erro (${e.message.split('\n')[0]}), reabrindo`); }
   try { await browser.close(); } catch (e) { }
