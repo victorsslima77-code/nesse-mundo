@@ -44,9 +44,9 @@ function prepare(t) {
 function light(ctx) {
   const { sh, set, t } = ctx;
   applyLight(set, typeof sh.light === 'function' ? sh.light(ctx.u, ctx.lt) : (sh.light || 'dia'), camera, renderer, { dark: sh.dark ? sh.dark(ctx.u, ctx.lt, t) : 1 });
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure *= parseFloat(P.get('exp') || '0.95') * (sh.expMul || 1);
+  renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure *= parseFloat(P.get('exp') || '0.72') * (sh.expMul || 1);
   bloom.strength = sh.bloom ?? 0.1;
-  const q = sh.grade === 'quente', fl = sh.grade === 'flash'; grade.uniforms.sat.value = fl ? 0.72 : (sh.sat ?? 1.15); grade.uniforms.con.value = sh.con ?? 1.1; grade.uniforms.warm.value = q ? 0.8 : fl ? 0.9 : 0;
+  const q = sh.grade === 'quente', fl = sh.grade === 'flash'; grade.uniforms.sat.value = (fl ? 0.72 : (sh.sat ?? 1.15)) * parseFloat(P.get('satm') || '1.2'); grade.uniforms.con.value = (sh.con ?? 1.1) * parseFloat(P.get('conm') || '1.2'); grade.uniforms.warm.value = q ? 0.8 : fl ? 0.9 : 0;
 }
 const clean = w => w.replace(/["“”.,:;!?]/g, '').toLowerCase();
 function wordAt(t) { for (let i = 0; i < WORDS.length; i++) { const w = WORDS[i], nx = WORDS[i + 1]; const end = nx ? Math.min(nx.s, w.e + 0.6) : w.e + 0.6; if (t >= w.s - 0.02 && t < end) return w; } if (WORDS[0] && t < WORDS[0].s + 0.01) return WORDS[0]; return null; }

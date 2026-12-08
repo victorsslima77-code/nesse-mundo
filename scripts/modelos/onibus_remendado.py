@@ -5,7 +5,10 @@ emissivo ~3 aceso), escapamento vertical. Mesmo tamanho do original (34 × 9 × 
 Frente para −Y (convenção da biblioteca), rodas em z = 0. Carroceria OCA (casca, vidros `obr_vidro_*` transparentes, 2 fileiras de bancos,
 banco do motorista em (2,4, −9) com volante): dá para filmar e pôr personagens dentro (assento z 3,5; piso z 2,0).
 Uso: blender -b --factory-startup --python scripts/modelos/onibus_remendado.py"""
-NOME, NOME_COLECAO = "onibus_remendado", "PROP_ONIBUS_REMENDADO"
+# variação: este arquivo gera o ônibus EM CONSTRUÇÃO (sem rodas, apoiado em cavaletes); `onibus_fuga.py` reaproveita o script
+# com VARIANTE = "fuga" e gera o mesmo ônibus pronto, com as 4 rodas, para as cenas da fuga.
+VARIANTE = globals().get("VARIANTE", "construcao")
+NOME, NOME_COLECAO = ("onibus_fuga", "PROP_ONIBUS_FUGA") if VARIANTE == "fuga" else ("onibus_remendado", "PROP_ONIBUS_REMENDADO")
 import os, random
 from mathutils import Matrix
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cab.py"), encoding="utf-8").read())
@@ -13,12 +16,16 @@ ESCOLA = os.path.join(ROOT, "biblioteca", "escola.blend")
 with bpy.data.libraries.load(ESCOLA, link=False) as (df, dt):
     dt.collections = ["onibus"]
 src = dt.collections[0]
+# liga a coleção à cena e avalia: só assim a matrix_world de todos (inclusive filhos e peças posicionadas por .location) fica certa
+bpy.context.scene.collection.children.link(src); bpy.context.view_layer.update()
+MW = {o.name: o.matrix_world.copy() for o in src.all_objects}
 R = Matrix.Rotation(-math.pi / 2, 4, "Z")      # frente +X -> -Y
 M_AMAR = mat_flat("obr_amarelo", (0.86, 0.56, 0.06), rough=0.55, coat=0.1, noise=0.14, noise_scale=0.35)
 for o in list(src.all_objects):
     n = o.copy()
     if o.data: n.data = o.data.copy()
-    C.objects.link(n); n.matrix_world = R @ o.matrix_world
+    C.objects.link(n); n.parent = None
+    n.matrix_world = R @ MW[o.name]
     n.name = "obr_" + o.name
     if n.type in ("MESH", "FONT") and n.data.materials:
         for i, m in enumerate(n.data.materials):
@@ -26,6 +33,7 @@ for o in list(src.all_objects):
                 n.data.materials[i] = M_AMAR
 for o in list(src.objects):
     bpy.data.objects.remove(o, do_unlink=True)
+bpy.context.scene.collection.children.unlink(src) if src.name in bpy.context.scene.collection.children else None
 bpy.data.collections.remove(src)
 # ---- carroceria OCA (para câmeras e personagens dentro): remove os blocos maciços e monta casca, vidros e bancos ----
 for nm in ("obr_carroceria", "obr_janelas", "obr_parabrisa", "obr_porta_vid"):
@@ -133,4 +141,15 @@ for k in range(4):
     rodar(C.objects[f"obr_farol_extra_{k}"], rx=math.pi / 2, loc=(x, -12.0, 11.15))
 # escapamento vertical atrás à direita
 cyl("obr_escape", -4.3, 15.5, 2.0, 12.4, 0.25, mat=M_ACO, c=C, seg=12)
-fim("Props/Veiculos", "Ônibus escolar velho e remendado do Seu Bento (variação do onibus da escola): chapas soldadas, grades, aríete em V, bagageiro com estepe e galões, faróis extras. Frente -Y.", ("onibus", "veiculo", "remendado", "bento"))
+if VARIANTE != "fuga":
+    # em construção: tira rodas e calotas e apoia os eixos em cavaletes de aço
+    for o in [o for o in C.objects if o.name.startswith(("obr_roda", "obr_calota"))]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    for k, (sx, yy) in enumerate(((-1, -8.5), (1, -8.5), (-1, 10.5), (1, 10.5))):
+        cv = [box(f"obr_cav_{k}_b", (sx * 3.6 - 0.9, yy - 0.9, 0), (sx * 3.6 + 0.9, yy + 0.9, 0.2), M_ACO, C),
+              box(f"obr_cav_{k}_c", (sx * 3.6 - 0.25, yy - 0.25, 0.2), (sx * 3.6 + 0.25, yy + 0.25, 1.45), M_ACO, C),
+              box(f"obr_cav_{k}_t", (sx * 3.6 - 0.6, yy - 0.4, 1.45), (sx * 3.6 + 0.6, yy + 0.4, 1.6), M_ACO, C)]
+        join(cv, f"obr_cavalete_{k}")
+    fim("Props/Veiculos", "Ônibus escolar velho e remendado do Seu Bento EM CONSTRUÇÃO (variação do onibus da escola): sem rodas, sobre cavaletes; chapas soldadas, grades, aríete em V, bagageiro, faróis extras. Frente -Y.", ("onibus", "veiculo", "remendado", "bento", "construcao"))
+else:
+    fim("Props/Veiculos", "Ônibus do Seu Bento PRONTO PARA A FUGA (variação do onibus_remendado): as 4 rodas no chão (z 0), chapas soldadas, grades, aríete em V, bagageiro com estepe e galões, faróis extras. Frente -Y.", ("onibus", "veiculo", "fuga", "bento"))

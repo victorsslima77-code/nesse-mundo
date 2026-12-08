@@ -137,10 +137,19 @@ export async function buildAll() {
   ex.ramp = ramp;
   solids.push(...solidsFrom(ramp, /^rampa_(caixote|tambor|pneu)/));
   // ônibus
-  const busSrc = prep((await glb('lib/onibus_remendado.glb')).scene); const bus = new THREE.Group(); bus.add(busSrc); scene.add(bus); ex.bus = bus;
-  busSrc.traverse(n => { if (n.isMesh && /^(obr_amarelo|obr_chapa|obr_interior|obr_banco|obr_piso|obr_aco|obr_preto)/.test(n.material.name)) addGrime(n.material, /amarelo/.test(n.material.name) ? 0.34 : 0.26, 3.05, /banco|interior|preto/.test(n.material.name) ? 'grade' : 'h');
-    if (n.isMesh && /^obr_vidro/.test(n.material.name)) { n.material = n.material.clone(); n.material.transparent = true; n.material.opacity = 0.2; n.material.depthWrite = false; n.castShadow = false; }
+  // ônibus: variação da fuga (4 rodas) e variação em construção (sobre cavaletes), no mesmo grupo
+  const busFuga = prep((await glb('lib/onibus_fuga.glb')).scene), busObra = prep((await glb('lib/onibus_remendado.glb')).scene);
+  const bus = new THREE.Group(); bus.add(busFuga, busObra); scene.add(bus); ex.bus = bus; ex.busFuga = busFuga; ex.busObra = busObra;
+  for (const busSrc of [busFuga, busObra]) busSrc.traverse(n => { if (n.isMesh && /^(obr_amarelo|obr_chapa|obr_interior|obr_banco|obr_piso|obr_aco|obr_preto)/.test(n.material.name)) addGrime(n.material, /amarelo/.test(n.material.name) ? 0.34 : 0.26, 3.05, /banco|interior|preto/.test(n.material.name) ? 'grade' : 'h');
+    if (n.isMesh && /^obr_vidro/.test(n.material.name)) { n.material = n.material.clone(); n.material.transparent = true; n.material.opacity = 0.16; n.material.depthWrite = false; n.castShadow = false; }
     if (n.isMesh && /farol_luz|^farol$/.test(n.material.name)) { n.material = n.material.clone(); n.material.toneMapped = false; (ex.busLuz = ex.busLuz || []).push(n.material); } });
+  // roda dianteira que solta no fim
+  ex.rodaSolta = []; busFuga.traverse(n => { if (n.name === 'obr_roda' || n.name === 'obr_calota') { n.userData.p0 = n.position.clone(); n.userData.q0 = n.quaternion.clone(); ex.rodaSolta.push(n); } });
+  // paredes, vidros e teto do ônibus como sólidos móveis: ninguém atravessa para fora
+  busFuga.traverse(n => { if (n.isMesh && /^obr_(casca_(lado|frente|tras|teto)|vidro_)/.test(n.name)) solids.push({ name: 'onibus.' + n.name, dyn: n, on: () => bus.visible && busFuga.visible }); });
+  // barreira leste quebrada (modelo da biblioteca): peças com pivô na base tombam; sacos, entulho e estacas voam para o lugar
+  const bq = prep((await glb('lib/barreira_quebrada.glb')).scene); scene.add(bq); bq.visible = false; ex.bq = bq; ex.bqPecas = [];
+  for (const o of [...bq.children]) { o.userData.p1 = o.position.clone(); o.userData.q1 = o.quaternion.clone(); o.userData.pivo = Math.abs(o.position.x - 63) < 0.01 && Math.abs(o.position.y - 0.08) < 0.01; ex.bqPecas.push(o); }
   // placa de contagem (vaga na parede norte interna do abrigo)
   const placa = prep((await glb('lib/placa_contagem.glb')).scene); placa.position.copy(B2T(-35, -63.06, 3.0)); scene.add(placa);
   ex.numTex = { 1094: numero(1094), 1095: numero(1095), 0: numero(0) };

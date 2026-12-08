@@ -175,5 +175,7 @@ racha(82.5, -12); rangido(83.5, 84.6, -15); rangido(85.6, 86.6, -18)            
 whoosh(87.5, 4, -6, -16)                                                               # o voo
 impact(90.25, -5, 42); impact(90.28, -9, 90); racha(90.26, -9); splash(90.3, 2.0, -14)  # BUUUUUM
 pop(97.4, -15, 300); splash(97.42, 0.8, -20)                                           # PUF
+motor(82.3, 83.7, -19, 58)                                                             # acelera rumo à rampa
+impact(97.6, -22, 120); rodinhas(97.6, 99.8, -27)                                      # a roda solta rolando
 sf.write('sfx.wav', sfx.astype(np.float32), SR)
 print('ok', round(D, 2))

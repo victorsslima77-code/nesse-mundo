@@ -25,17 +25,16 @@ const RZ0 = 21, RZ1 = -17, RH = 15;
 export const rampY = z => { const t = clamp((RZ0 - z) / (RZ0 - RZ1)); return RH * Math.pow(t, 2.2) + 0.1; };
 const rampSlope = z => { const t = clamp((RZ0 - z) / (RZ0 - RZ1)); return RH * 2.2 * Math.pow(t, 1.2) / (RZ0 - RZ1); };
 // ---------- ônibus ----------
+export const FLASH = T => T >= 74.05 && T < 82.45;   // lembrança: o ônibus está na garagem
 export function busState(T) {
-  let z = 79, y = 0.3, pitch = 0, roll = 0, sh = 0, x = 0;
-  if (T < 55.4) { z = 79; sh = T > 51.3 ? 0.06 : 0; }
-  else if (T < 61.3) { const u = (T - 55.4) / 5.9; z = lerp(79, 30, u < 0.6 ? 0.6 * easeIn(u / 0.6) * 0.5 / 0.3 * 0.3 : 0.5 + 0.5 * easeOut((u - 0.6) / 0.4)); sh = 0.08; }
-  else if (T < 67.8) { z = 30; sh = 0.05; }
-  else if (T < 74) { z = lerp(30, 52, ease((T - 67.8) / 6.2)); sh = 0.05; }
-  else if (T < 82.4) { z = 52; sh = 0.06; }
-  else if (T < 83.4) { z = lerp(52, 21, easeIn((T - 82.4) / 1.0)); sh = 0.1; }
-  else if (T < 87.4) { const u = (T - 83.4) / 4.0; z = lerp(21, -17, u * 0.85 + ease(u) * 0.15); y = rampY(z) + 0.3; pitch = Math.atan(rampSlope(z)); sh = 0.12; }
-  else if (T < 90.2) { const s = (T - 87.4) / 2.8; z = lerp(-17, -128, s); y = 15.4 * (1 - s) + 4 * 48 * s * (1 - s); const dy = -15.4 + 4 * 48 * (1 - 2 * s), dz = 111; pitch = Math.atan2(dy, dz) * 0.85; roll = 0.06 * Math.sin(s * 6); }
-  else { const u = clamp((T - 90.2) / 1.6); z = lerp(-128, -152, easeOut(u)); y = 0.3 + Math.max(0, 1.6 * Math.sin(u * Math.PI * 2) * (1 - u)); pitch = -0.08 * (1 - u) * Math.sin(u * 9); roll = 0.08 * (1 - u) * Math.sin(u * 7); sh = 0; }
+  let z = 79, y = 0, pitch = 0, roll = 0, sh = 0, x = 0;
+  if (T < 55.4 || FLASH(T)) { z = 79; sh = T > 51.3 && T < 55.4 ? 0.06 : 0; }
+  else if (T < 57.6) { const u = (T - 55.4) / 2.2; z = lerp(79, 56, 1 - Math.pow(1 - u, 2.2)); sh = 0.08; }      // sai da garagem e freia no pátio
+  else if (T < 82.4) { z = 56; sh = 0.06; }                                                                    // espera, motor ligado (longe da rampa)
+  else if (T < 83.4) { const u = (T - 82.4) / 1.0; z = lerp(56, 21, u * u * 0.7 + u * 0.3); sh = 0.1; }      // acelera rumo à rampa (35 de pista)
+  else if (T < 87.4) { const u = (T - 83.4) / 4.0; z = lerp(21, -17, u * 0.85 + ease(u) * 0.15); y = rampY(z) - 0.1; pitch = Math.atan(rampSlope(z)); sh = 0.12; }
+  else if (T < 90.2) { const s = (T - 87.4) / 2.8; z = lerp(-17, -128, s); y = 15.0 * (1 - s) + 4 * 48 * s * (1 - s); const dy = -15.0 + 4 * 48 * (1 - 2 * s), dz = 111; pitch = Math.atan2(dy, dz) * 0.85; roll = 0.06 * Math.sin(s * 6); }
+  else { const u = clamp((T - 90.2) / 1.6); z = lerp(-128, -152, easeOut(u)); y = Math.max(0, 1.6 * Math.sin(u * Math.PI * 2) * (1 - u)); pitch = -0.08 * (1 - u) * Math.sin(u * 9); roll = 0.08 * (1 - u) * Math.sin(u * 7); sh = 0; }
   return { x, y, z, pitch, roll, sh };
 }
 function busAt(T) { const b = E().bus; const s = busState(T); b.visible = true; b.position.set(s.x + s.sh * noise1(T * 20, 1), s.y + s.sh * Math.abs(noise1(T * 23, 2)), s.z); b.rotation.set(s.pitch, Math.PI, s.roll, 'YXZ'); b.rotation.order = 'YXZ'; b.rotation.y = Math.PI; b.rotation.x = -s.pitch; b.rotation.z = s.roll; b.updateMatrixWorld(true); return s; }
@@ -53,6 +52,8 @@ function horde(T, pts, o = {}) { pts.forEach((p, k) => { const i = (k + (o.off |
   const base = { x, y: o.y ? o.y(x, z, k) : 0, z, ry: rr, expr: o.expr ? o.expr(k) : 'meme_olhos_vazios', blink: false };
   if (m === 'run') P(av, base, M.zrun(T * 1.1 + ph)); else if (m === 'reach') P(av, base, M.zreach(T + ph)); else if (m === 'idle') P(av, base, M.zwalk(T * 0.3 + ph, 0.4)); else P(av, base, M.zwalk(T + ph, o.f || 1.0));
 }); }
+// altura do entulho da barreira quebrada (os zumbis passam por cima dos blocos tombados)
+export const entulhoY = (x, z) => { if (z < 23.5 || z > 37) return 0; const bump = (a, b, h, r) => h * clamp((x - a + r) / r) * clamp((b + r - x) / r); return Math.max(bump(60.4, 63.2, 2.3, 0.9), bump(54.5, 60.2, 0.4, 0.6)); };
 // ---------- moradores ----------
 function moradores(T, pts, o = {}) { pts.forEach(([x, z], k) => { const i = (k + (o.off || 0)) % X().length; const av = X()[i]; const ph = hash(i * 3.7) * 6;
   const alvo = o.olha || [0, 0]; const base = { x, y: o.y ?? 0, z, ry: face([x, z], alvo) + (hash(i) - 0.5) * 0.5, expr: o.expr ? o.expr(k) : 'neutro', blink: blink(T, i) };
@@ -66,12 +67,24 @@ const EXPR_MEDO = ['medo', 'horrorizado', 'desesperado', 'meme_pavor', 'chocado'
 export function resetFx(set, T) {
   const e = set.extra; set.fx.hideAll();
   for (const k of ['caixa', 'panela', 'radioF']) e[k].visible = false; e.skate.visible = false;
-  e.bus.visible = true; busAt(T); busLights(T, T > 51.3);
+  e.bus.visible = true; const obra = T < 44.3 || (T >= 79.7 && T < 81.05); e.busObra.visible = obra; e.busFuga.visible = !obra;
+  busAt(T); busLights(T, T > 51.3 && !FLASH(T));
+  // roda dianteira solta no fim ("Só uma vez"): cai, vira e rola para longe
+  for (const n of e.rodaSolta) { n.position.copy(n.userData.p0); n.quaternion.copy(n.userData.q0);
+    const k = clamp((T - 97.42) / 0.35); if (k > 0) { const tt = T - 97.42; const d = Math.min(22, 13 * tt - 1.6 * tt * tt);
+      const qa = new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0), -d / 1.6), qy = new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), Math.PI / 2 * ease(k));
+      n.quaternion.copy(qy.multiply(qa).multiply(n.userData.q0)); n.position.x = n.userData.p0.x - 1.2 * k - d; n.position.y = 1.6 + 0.4 * Math.abs(Math.sin(tt * 9)) * Math.exp(-tt * 2); } }
   // portão da garagem: cai em 55,6
   const gu = clamp((T - 55.55) / 0.45); e.portao.rotation.x = -Math.PI / 2 * easeIn(gu); e.portao.position.copy(e.portao.userData.p0); if (gu >= 1) e.portao.position.y = 0.2;
-  // barreira leste: BAM (47,2 e 47,6), racha em 48,1
-  e.quebra.forEach((o, k) => { o.position.copy(o.userData.p0); o.rotation.copy(o.userData.r0); const b1 = Math.exp(-Math.max(0, T - 47.18) * 9) * (T > 47.18 ? 1 : 0), b2 = Math.exp(-Math.max(0, T - 47.62) * 9) * (T > 47.62 ? 1 : 0);
-    o.position.x -= (b1 + b2) * 0.6 * Math.sin(T * 60 + k); const u = clamp((T - 48.1 - k * 0.04) / 0.8); if (u > 0 && k % 2 === 0 || u > 0 && k >= 3 && k <= 5) { o.position.x -= 9 * easeOut(u) * (0.6 + 0.4 * hash(k)); o.position.y -= 3 * easeIn(u); o.rotation.z += 0.9 * easeOut(u) * (k % 2 ? -1 : 1); } });
+  // barreira leste: BAM (47,2 e 47,6); em 48,1 racha e dá lugar ao modelo quebrado (peças tombam, entulho voa para dentro)
+  const quebrou = T >= 48.1 && !FLASH(T); e.bq.visible = quebrou;
+  e.quebra.forEach((o, k) => { o.visible = !quebrou; o.position.copy(o.userData.p0); o.rotation.copy(o.userData.r0); const b1 = Math.exp(-Math.max(0, T - 47.18) * 9) * (T > 47.18 ? 1 : 0), b2 = Math.exp(-Math.max(0, T - 47.62) * 9) * (T > 47.62 ? 1 : 0);
+    o.position.x -= (b1 + b2) * 0.6 * Math.sin(T * 60 + k); });
+  if (quebrou) e.bqPecas.forEach((o, k) => { const d = o.userData; const h = hash(k * 1.37);
+    if (d.pivo) { const u = clamp((T - 48.1 - h * 0.18) / 0.75); const f = u < 0.85 ? easeIn(u / 0.85) : 1 - 0.06 * Math.sin((u - 0.85) / 0.15 * Math.PI);
+      o.position.copy(d.p1); o.quaternion.identity().slerp(d.q1, f); }
+    else { const u = clamp((T - 48.15 - h * 0.3) / 0.6); const st = V3(63 + 0.5, 4 + 3 * h, d.p1.z); o.position.lerpVectors(st, d.p1, easeOut(u)); o.position.y += 3 * Math.sin(Math.PI * u) * (1 - u * 0.5);
+      o.quaternion.copy(d.q1); o.rotateX((1 - u) * 6 * (h - 0.5)); } });
   // piscas do carro (alarme a partir de 44,3)
   const pk = T > 44.3 && T < 70 && Math.floor(T * 4) % 2 === 0; (e.piscas || []).forEach(o => o.material.emissiveIntensity = pk ? 6 : 0.2);
   // rampa: peças estalam e rangem quando o ônibus passa
@@ -80,11 +93,15 @@ export function resetFx(set, T) {
     if (i === 3 && o.name.endsWith('e') && T > 82.5) o.rotation.z += 0.05; });
   e.numFace.material.map = T < 19.55 ? e.numTex[1094] : e.numTex[1095];
   e.radioCh = 0; for (const m of CAST.bento.radioLuz) m.emissiveIntensity = 0.2;
+  // todos a bordo: do embarque até o pouso, quem não tem papel no plano fica sentado no ônibus (visível pelos vidros)
+  if (T >= 51.35 && T < 90.6 && !FLASH(T)) { drive(T, 'determinado'); leoSit(T, T < 82.4 ? 'determinado' : 'protagonista_medo');
+    SEATS.forEach(([lx, lz], k) => { const p = busPt(T, lx, 2.5, lz); P(X()[k], { x: p.x, y: p.y, z: p.z, ry: Math.PI, rx: -busState(T).pitch, rz: busState(T).roll, expr: T < 82.4 ? EXPR_MEDO[k] : EXPR_MEDO[(k + 3) % 8], blink: blink(T, k + 5), head: [0, 0.25 * Math.sin(T * 0.7 + k), 0] }, { lL: -1.5, lR: -1.5, aL: [-0.5, 0.1], aR: [-0.5, 0.1] }, T > 82.4 ? M.segura(T) : {}); }); }
 }
+const SEATS = [[-1.85, -2.2], [1.85, -5.1], [-1.85, -8], [1.85, 0.7], [1.85, 3.6], [-1.85, -5.1], [1.85, -8], [-1.85, 0.7]];
 export function radioW() { const bb = new THREE.Box3(); CAST.bento.group.updateMatrixWorld(true); for (const x of CAST.bento.meshes) if (/^mec_radio(?!_luz)/.test(x.name) || /^mec_radio(?!_luz)/.test(x.parent?.name || '')) bb.expandByObject(x); return bb.getCenter(new THREE.Vector3()); }
 function radioOn(k) { for (const m of CAST.bento.radioLuz) m.emissiveIntensity = 0.2 + 5 * k; }
-const BENTOBUS = T => busPt(T, 2.4, 2.3, 9);
-const drive = (T, ex = 'determinado', extra = {}) => { const p = BENTOBUS(T); P(CAST.bento, Object.assign({ x: p.x, y: p.y, z: p.z, ry: Math.PI, rx: -busState(T).pitch, expr: ex, blink: blink(T, 2) }, extra), M.dirige(T)); };
+const BENTOBUS = T => busPt(T, 1.7, 2.3, 9);
+const drive = (T, ex = 'determinado', extra = {}) => { const p = BENTOBUS(T); P(CAST.bento, Object.assign({ x: p.x, y: p.y, z: p.z, ry: Math.PI, rx: -busState(T).pitch, rz: busState(T).roll, expr: ex, blink: blink(T, 2) }, extra), M.dirige(T)); };
 // ---------- planos ----------
 export const SHOTS = [];
 const S = (t0, t1, light, cm, act, o = {}) => SHOTS.push(Object.assign({ t0, t1, set: 'mundo', light, cam: cm, act }, o));
@@ -235,8 +252,8 @@ S(47.15, 47.55, 'pordosol', BAMcam, bamAct, { mov: 'tremor', ono: [{ t: 47.16, d
 S(47.55, 48.1, 'pordosol', cam([[[80, 2, 44], [64, 6, 30], 64, -0.15], [[78, 2.4, 42], [64, 6, 30], 60, -0.05]], { shake: 1.2 }), bamAct, { mov: 'push', ono: [{ t: 47.6, d: 0.4, txt: 'BAM!', y: 0.32, cor: '#ff3b30' }], desc: 'BAM 2' });
 // 39. (48,10–49,30) "A barreira do bunker rachou": pedaços caem para dentro, zumbis entram (aberto, pull-out)
 S(48.1, 49.3, 'pordosol', cam([[[54, 9, 8], [62, 4, 30], 58, 0.1], [[51, 12, 3], [61, 4, 30], 62, 0.02]], { shake: 0.9 }), (lt, u, d, set, T) => {
-  horde(T, [[68, 22], [68, 30], [69, 38], [70, 26], [72, 34]], { modo: 'run', to: { t0: 48.5, d: 1.0, pts: k => [55 - k * 1.5, 24 + k * 3.5] }, off: 9, expr: () => 'furioso' });
-  moradores(T, [[48, 22], [46, 52]], { modo: () => 'corre', vel: [-9, 1], t0: 48.1, expr: k => EXPR_MEDO[k + 2] }); set.fx.dustCloud(V3(62, 0, 30), clamp((T - 48.1) / 0.8), 10, 120, 6, 4); }, { mov: 'pull-out', ono: [{ t: 48.12, d: 0.5, txt: 'CRAAACK!', y: 0.3, cor: '#ffd23f' }], desc: 'A barreira racha' });
+  horde(T, [[69, 26], [69, 31], [71, 35], [72, 28], [74, 32]], { modo: 'run', to: { t0: 48.45, d: 1.1, pts: k => [53 - k * 1.5, 26 + k * 2.4] }, off: 9, y: entulhoY, expr: () => 'furioso' });
+  moradores(T, [[48, 22], [46, 52]], { modo: () => 'corre', vel: [-9, 1], t0: 48.1, expr: k => EXPR_MEDO[k + 2] }); set.fx.dustCloud(V3(62, 0, 30), clamp((T - 48.1) / 0.8), 8, 50, 5, 4); }, { mov: 'pull-out', ono: [{ t: 48.12, d: 0.5, txt: 'CRAAACK!', y: 0.3, cor: '#ffd23f' }], desc: 'A barreira racha' });
 // 40. (49,30–50,25) "O Seu Bento gritou:": Bento na porta da garagem, gritando (médio, push rápido)
 const GRITO = (lt, u, d, set, T) => { P(CAST.bento, { x: 9, y: 0, z: 56, ry: face([9, 56], [30, 30]), expr: 'gritando', viseme: talk(T, 50.25, 51), blink: false }, M.grita(T));
   moradores(T, [[22, 40], [28, 36], [16, 44], [32, 42]], { modo: () => 'corre', vel: [-4, 5], t0: 49.3, expr: k => EXPR_MEDO[k] }); };
@@ -259,8 +276,8 @@ S(55.4, 56.45, 'pordosol', cam([[[10, 1.6, 36], [0, 6, 58], 66, -0.18], [[8, 2, 
 S(56.45, 57.6, 'pordosol', follow((u, lt) => { const s = busState(56.45 + lt); return V3(s.x, 5, s.z); }, [16, 2.5, -6], [15, 3, -10], [0, 0, -4], 60, 62, 0.08, 0.02), (lt, u, d, set, T) => {
   const s = busState(T); horde(T, [[9, Math.min(48, s.z - 14)], [-10, Math.min(46, s.z - 18)], [12, Math.min(42, s.z - 24)]], { modo: 'run', vel: k => [k % 2 ? -6 : 6, 0], t0: 56.45, off: 17, expr: () => 'meme_pavor' }); }, { mov: 'travelling', sfx: 'whoosh', desc: 'O ônibus acelera pelo pátio' });
 // 47. (57,60–58,80) "Foi aí que eu entendi": Léo na janela do ônibus, espanto (médio)
-const LEOBUS = T => busPt(T, -2.5, 2.5, 3.6);
-const leoSit = (T, ex, extra = {}, mo = {}) => { const p = LEOBUS(T); P(CAST.leo, Object.assign({ x: p.x, y: p.y, z: p.z, ry: Math.PI, rx: -busState(T).pitch, expr: ex, blink: blink(T) }, extra), { lL: -1.5, lR: -1.5, aL: [-0.4, 0.1], aR: [-0.4, 0.1] }, mo); };
+const LEOBUS = T => busPt(T, -2.05, 2.5, 3.6);
+const leoSit = (T, ex, extra = {}, mo = {}) => { const p = LEOBUS(T); P(CAST.leo, Object.assign({ x: p.x, y: p.y, z: p.z, ry: Math.PI, rx: -busState(T).pitch, rz: busState(T).roll, expr: ex, blink: blink(T) }, extra), { lL: -1.5, lR: -1.5, aL: [-0.4, 0.1], aR: [-0.4, 0.1] }, mo); };
 S(57.6, 58.8, 'pordosol', (u, lt) => { const p = LEOBUS(57.6 + lt); const c = busPt(57.6 + lt, lerp(1.2, 0.8, u), 6.0, lerp(7.6, 7.2, u)); return { p: [c.x, c.y, c.z], l: [p.x, p.y + 4.4, p.z], f: 64, r: lerp(0.08, 0.02, u), shake: 0.5 }; }, (lt, u, d, set, T) => {
   leoSit(T, 'protagonista_espanto', {}, { head: [-0.05, 0.6, 0] }); drive(T, 'determinado'); }, { mov: 'travelling', desc: 'Léo entende' });
 // 48. (58,80–60,00) "para onde ele estava mirando": pelo para-brisa, a rampa lá na frente (POV, push)
@@ -279,17 +296,21 @@ S(62.65, 64.0, 'pordosol', cam([[[12, 5, 20], [0, rampY(10) + 4, 8], 58, -0.1], 
   horde(T, RAMPZ, { modo: 'reach', olha: [0, 40], off: 2, y: (x, z) => rampY(z), expr: () => 'furioso' }); }, { mov: 'push-in', desc: 'Zumbis encaram o ônibus' });
 // 52. (64,00–65,10) "Eu liguei minha caixinha de som no máximo": Léo aperta o botão, luz acende (médio)
 S(64.0, 65.1, 'pordosol', (u, lt) => { const p = LEOBUS(64 + lt); return { p: [p.x + 1.2, p.y + 4.4, p.z - lerp(4.4, 3.6, u)], l: [p.x, p.y + 3.9, p.z], f: 56, r: -0.06, shake: 0.4 }; }, (lt, u, d, set, T) => {
-  leoSit(T, 'determinado', {}, { aR: [-1.2, -0.3], aL: [-1.1, -0.3], head: [0.35, 0, 0] });
+  leoSit(T, 'determinado', {}, { aR: [-1.2, 0.2], aL: [-1.1, -0.3], head: [0.35, 0, 0] });
   const c = E().caixa; c.visible = true; c.position.copy(handW(CAST.leo, 'd')).add(V3(0.6, -0.3, -0.6)); c.rotation.set(0, Math.PI, 0); E().caixaLuzM.emissiveIntensity = lt > 0.4 ? 6 : 0.3; }, { mov: 'push-in', desc: 'Liga a caixinha' });
 // 53. (65,10–66,40) "e joguei pela janela": a caixa voa pela janela em câmera lenta (por fora)
-const caixaVoo = T => { const u = clamp((T - 65.15) / 1.6); const a = busPt(65.15, -5, 7, 3.6); return V3(a.x + 30 * u, a.y + 8 * u - 12 * u * u, a.z - 6 * u); };
+const CAIXA_CHAO = [24, 0.5, 30];
+const caixaVoo = T => { const u = clamp((T - 65.15) / 1.25); const a = busPt(65.15, -3.9, 6.6, 3.9); const b = V3(...CAIXA_CHAO);   // sai pela janela aberta e cai no pátio, longe da rampa
+  return V3(lerp(a.x, b.x, u), lerp(a.y, b.y, u) + 9 * 4 * u * (1 - u), lerp(a.z, b.z, u)); };
 S(65.1, 66.4, 'pordosol', (u, lt) => { const c = caixaVoo(65.1 + lt); return { p: [c.x + 3, c.y + 1.5, c.z + 5], l: [c.x, c.y, c.z], f: 52, r: 0.14 * Math.sin(lt * 2), shake: 0.3 }; }, (lt, u, d, set, T) => {
   const c = E().caixa; c.visible = true; c.position.copy(caixaVoo(T)); c.rotation.set(T * 4, T * 2, 0); E().caixaLuzM.emissiveIntensity = 6;
-  leoSit(T, 'gritando', { ry: Math.PI - 1.2 }, M.joga(T, clamp(lt / 0.3))); }, { mov: 'acompanha', sfx: 'whoosh', desc: 'A caixa voa pela janela' });
+  const kj = clamp(lt / 0.3); leoSit(T, 'gritando', { head: [0, 0.5, 0] }, { aR: [lerp(-0.6, -2.3, kj), 0.05], aL: [-0.4, 0.15], lean: lerp(-0.05, 0.2, kj) }); }, { mov: 'acompanha', sfx: 'whoosh', desc: 'A caixa voa pela janela' });
 // 54. (66,40–67,85) "A horda correu atrás do som": a caixa no chão tocando, zumbis descem da rampa atrás dela (aberto)
-S(66.4, 67.85, 'pordosol', cam([[[-50, 14, 6], [-22, 2, 20], 58, 0.1], [[-44, 18, 12], [-18, 2, 18], 60, 0.02]]), (lt, u, d, set, T) => {
-  const c = E().caixa; c.visible = true; c.position.set(-28, 0.5, 22); c.rotation.set(0, 1.2, 0); E().caixaLuzM.emissiveIntensity = 6;
-  horde(T, RAMPZ, { modo: 'run', to: { t0: 66.4, d: 1.5, pts: k => [-28 + Math.cos(k) * (3 + k * 0.3), 22 + Math.sin(k) * (3 + k * 0.3)] }, off: 2, y: (x, z) => x > -9 && x < 9 && z < 21 ? rampY(z) : 0, expr: () => 'furioso' }); }, { wide: true, mov: 'drone', ono: [{ t: 66.45, d: 0.7, txt: 'TUNTS TUNTS!', y: 0.28, cor: '#3ddc6a' }], desc: 'A horda corre atrás do som' });
+S(66.4, 67.85, 'pordosol', cam([[[54, 14, 4], [22, 2, 26], 58, -0.1], [[48, 18, 10], [18, 2, 24], 60, -0.02]]), (lt, u, d, set, T) => {
+  const c = E().caixa; c.visible = true; c.position.set(...CAIXA_CHAO); c.rotation.set(0, 1.2, 0); E().caixaLuzM.emissiveIntensity = 6;
+  const pts = RAMPZ.map(([x, z], k) => { const u = clamp((T - 66.4) / 1.5) * (0.85 + 0.15 * hash(k + 2)); const w = [clamp(x, -5, 5), 25], tg = [CAIXA_CHAO[0] + Math.cos(k * 2.4) * (3 + k * 0.3), CAIXA_CHAO[2] + Math.sin(k * 2.4) * (3 + k * 0.3)];
+    return u < 0.4 ? [lerp(x, w[0], u / 0.4), lerp(z, w[1], u / 0.4)] : [lerp(w[0], tg[0], (u - 0.4) / 0.6), lerp(w[1], tg[1], (u - 0.4) / 0.6)]; });   // descem a rampa pela frente e correm até a caixa
+  horde(T, pts, { modo: 'run', olha: [CAIXA_CHAO[0], CAIXA_CHAO[2]], spread: 0.3, off: 2, y: (x, z) => x > -9 && x < 9 && z < 21 ? rampY(z) : 0, expr: () => 'furioso' }); }, { wide: true, mov: 'drone', ono: [{ t: 66.45, d: 0.7, txt: 'TUNTS TUNTS!', y: 0.28, cor: '#3ddc6a' }], desc: 'A horda corre atrás do som' });
 // 55. (67,85–69,45) "Então o rádio no cinto do Seu Bento chiou": Bento ao volante, ônibus de ré (médio)
 
 S(67.85, 69.45, 'pordosol', (u, lt) => { const p = busPt(67.85 + lt, lerp(-3.5, -2.5, u), 8.4, lerp(21, 19.5, u)); const l = BENTOBUS(67.85 + lt); return { p: [p.x, p.y, p.z], l: [l.x, l.y + 3.4, l.z], f: 50, r: 0.05, shake: 0.4 }; }, (lt, u, d, set, T) => {
@@ -327,14 +348,14 @@ S(81.05, 82.45, 'flash', cam([[[8, 6, 64], [1, 5, 72], 54, 0.03], [[16, 10, 56],
 // ===== volta ao presente =====
 // 64. (82,45–83,35) "A rampa estalou": o ônibus dispara rumo à rampa; uma peça estala (câmera no chão, whip)
 S(82.45, 83.35, 'pordosol', cam([[[-11, 1.2, 26], [0, 3, 34], 70, -0.2], [[-10, 1.4, 20], [0, 4, 10], 68, -0.06]], { shake: 0.9 }), (lt, u, d, set, T) => {
-  horde(T, [[-28, 18], [-24, 22], [-31, 25], [-30, 18]], { modo: 'reach', olha: [-28, 22], off: 2, expr: () => 'furioso' }); }, { mov: 'whip pan', sfx: 'whoosh', ono: [{ t: 82.5, d: 0.5, txt: 'CRAC!', y: 0.3, cor: '#ffd23f' }], desc: 'A rampa estala' });
+  horde(T, [[20, 26], [27, 27], [22, 33], [28, 32]], { modo: 'reach', olha: [24, 30], off: 2, expr: () => 'furioso' }); }, { mov: 'whip pan', sfx: 'whoosh', ono: [{ t: 82.5, d: 0.5, txt: 'CRAC!', y: 0.3, cor: '#ffd23f' }], desc: 'A rampa estala' });
 // 65. (83,35–85,25) "As portas rangeram embaixo das rodas": rodas sobre as portas, detalhe baixo de lado (travelling)
 S(83.35, 85.25, 'pordosol', (u, lt) => { const s = busState(83.35 + lt); const zc = s.z - 23; return { p: [5.5, rampY(zc) + 1.8, zc], l: [1.5, s.y + 2.0, s.z - 14], f: 62, r: lerp(-0.12, -0.04, u), shake: 0.8 }; }, (lt, u, d, set, T) => {
   drive(T, 'determinado'); }, { mov: 'travelling', ono: [{ t: 83.6, d: 0.8, txt: 'NHÉÉÉC!', y: 0.28, cor: '#ffd23f' }], desc: 'As portas rangem' });
 // 66. (85,25–86,30) "Segura!": dentro do ônibus, todos se segurando, Bento grita (médio, tremor)
 S(85.25, 86.3, 'pordosol', (u, lt) => { const p = busPt(85.25 + lt, -0.5, 7, -10); const l = busPt(85.25 + lt, 0.5, 4.6, 8); return { p: [p.x, p.y, p.z], l: [l.x, l.y, l.z], f: 66, r: 0.12 * Math.sin(lt * 3), shake: 1.0 }; }, (lt, u, d, set, T) => {
   drive(T, 'gritando', { viseme: talk(T, 85.3, 85.7) });
-  [[-2.5, -2.2], [2.5, -5.1], [-2.5, -8], [2.5, 0.7]].forEach(([lx, lz], k) => { const p = busPt(T, lx, 2.5, lz); P(X()[k], { x: p.x, y: p.y, z: p.z, ry: Math.PI, rx: -busState(T).pitch, expr: EXPR_MEDO[k] }, { lL: -1.5, lR: -1.5 }, M.segura(T)); });
+  [[-2.05, -2.2], [2.05, -5.1], [-2.05, -8], [2.05, 0.7]].forEach(([lx, lz], k) => { const p = busPt(T, lx, 2.5, lz); P(X()[k], { x: p.x, y: p.y, z: p.z, ry: Math.PI, rx: -busState(T).pitch, rz: busState(T).roll, expr: EXPR_MEDO[k] }, { lL: -1.5, lR: -1.5 }, M.segura(T)); });
   leoSit(T, 'protagonista_medo', {}, M.segura(T)); }, { mov: 'tremor', desc: '"Segura!"' });
 // 67. (86,30–87,45) "O ônibus subiu a rampa": de lado, o ônibus subindo a rampa, peças voando (travelling)
 S(86.3, 87.45, 'pordosol', follow((u, lt) => { const s = busState(86.3 + lt); return V3(0, s.y, s.z); }, [-30, 4, 4], [-30, 10, -2], [0, 4, 0], 58, 60, 0.1, 0.0), (lt, u, d, set, T) => {
@@ -344,7 +365,7 @@ S(87.45, 88.75, 'pordosol', cam([[[34, 1.6, -28], [4, 28, -55], 72, 0.18], [[30,
   horde(T, STREET, { modo: 'reach', olha: [0, -60], spread: 0.3, expr: k => k % 3 ? 'meme_arregalado' : 'chocado' }); }, { wide: true, mov: 'tilt para cima', sfx: 'whoosh', desc: 'O ônibus voa sobre o muro' });
 // 69. (88,75–89,60) dentro do ônibus no ar: Léo na janela, o muro passando por baixo (médio)
 S(88.75, 89.6, 'pordosol', (u, lt) => { const p = LEOBUS(88.75 + lt); return { p: [p.x + 8, p.y + 6.4, p.z - 2], l: [p.x, p.y + 4.6, p.z], f: 50, r: lerp(-0.2, -0.08, u), shake: 0.4 }; }, (lt, u, d, set, T) => {
-  leoSit(T, lt < 0.4 ? 'protagonista_espanto' : 'protagonista_gargalhada', { ry: Math.PI - 0.9 }, { aR: [-2.6, 0.4] }); }, { mov: 'acompanha', desc: 'Léo no ar' });
+  leoSit(T, lt < 0.4 ? 'protagonista_espanto' : 'protagonista_gargalhada', { head: [-0.1, 0.7, 0] }, { aR: [-2.5, 0.05], aL: [-0.6, 0.1] }); }, { mov: 'acompanha', desc: 'Léo no ar' });
 // 70. (89,60–90,25) "e caiu do outro lado": do lado de fora, o ônibus descendo para a estrada (câmera baixa)
 S(89.6, 90.25, 'pordosol', cam([[[16, 2, -150], [0, 14, -118], 64, 0.12], [[14, 1.6, -148], [0, 4, -128], 62, 0.04]]), (lt, u, d, set, T) => {
   P(CAST.nina, { x: -8, y: 0, z: -190, ry: 0, expr: 'espanto', blink: false }, M.idle(T)); }, { mov: 'tilt para baixo', desc: 'O ônibus cai do outro lado' });
