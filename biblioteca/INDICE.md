@@ -4,7 +4,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 
 - **Onde está:** PC do Victor `C:\Users\User\Documents\neste_mundo` · GitHub `victorsslima77-code/nesse-mundo` · VM `~/neste_mundo`.
 - **Fonte da verdade:** os scripts Python do Blender. Os `.blend`, o GLB e as texturas são gerados e não vão para o Git.
-- **Atualizado em:** 07/12/2026 (o pior anjo da guarda: `anjo_guarda`, `quarto_infantil`, `diario_anjo`, `mochila`, `prato_comida`, `ponte_desabada`; antes: metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
+- **Atualizado em:** 07/12/2026 (o ônibus que voou: `cidade_muralha`, `bunker_patio`, `rampa_skate_improvisada`, `onibus_remendado`, `skate`, `placa_contagem`, `itens_bunker`, `zumbi`, `mecanico`; antes: a escola de magia: `escola_bruxaria`, `capa_vilao`, `itens_escola_magia`; antes: o pior anjo da guarda: `anjo_guarda`, `quarto_infantil`, `diario_anjo`, `mochila`, `prato_comida`, `ponte_desabada`; antes: metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
 
 ## Gerar os arquivos (se não existirem na máquina)
 
@@ -143,6 +143,18 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `mochila` | `PROP_MOCHILA` | Props/Personagem | Mochila escolar azul-royal com bolso frontal laranja, zíperes metálicos, alça de mão e alças acolchoadas nas costas. Origem na base, frente `−Y` | 2,3 × 1,7 × 2,7 | `scripts/modelos/mochila.py` |
 | `prato_comida` | `PROP_PRATO_COMIDA` | Props/Personagem | Conjunto de almoço: prato fundo fosco off-white (`pc_prato`) com macarrão/almôndegas (`pc_comida`), colher (`pc_colher`), copo de suco (`pc_copo`) e estilhaço separado (`pc_caco_vidro`) | ~3,5 × 2,8 × 1,1 | `scripts/modelos/prato_comida.py` |
 | `ponte_desabada` | `CENARIO_PONTE_DESABADA` | Cenarios | Ponte rodoviária de concreto com arcos e pilares sobre ravina rochosa com rio ao fundo, postes, placa de perigo, floresta mista e colinas 360°, com vão central partido (`pd_laje_0/1`, `pd_entulho_*`, vergalhões) para animar desabamento | 840 × 840 | `scripts/modelos/ponte_desabada.py` |
+| `escola_bruxaria` | `CENARIO_ESCOLA_BRUXARIA` | Cenarios | Escola de bruxaria gótica (design próprio): claustro de arenito com arcadas ogivais e rendilhado, pátio de calçamento com chafariz de dois níveis, bancos, lanternas e canteiros, salão com portal de arcos escalonados, rosácea roxa, estandartes com estrela, torre alta com agulha de ardósia e sacada, torre redonda, terraço, árvores e montanhas (seção própria abaixo) | 1800 × 1800 (prédios ~112 × 148; torre até z 126) | `scripts/modelos/escola_bruxaria.py` |
+| `capa_vilao` | `PROP_CAPA_VILAO` | Props/Personagem | Capa preta longa de bordas rasgadas (forro roxo) com `capuz_erguido` / `capuz_abaixado` e broche, já no espaço do avatar R6 (seção própria abaixo) | 5,7 × 3,2 × 5,5 | `scripts/modelos/capa_vilao.py` |
+| `itens_escola_magia` | `PROP_ITENS_ESCOLA_MAGIA` | Props/Personagem | `pulseira_couro` (conta azul emissiva) e `pulseira_preta`, `livro_0..3` (livros gigantes abertos para voar), `lapis` e `lapis_quebrado_a/_b`, `bandeirolas`, `barraca_festival` (seção própria abaixo) | vários | `scripts/modelos/itens_escola_magia.py` |
+| `cidade_muralha` | `CENARIO_CIDADE_MURALHA` | Cenarios | Cidade tomada por zumbis cercada por muro gigante de concreto (seção própria abaixo) | 840 × 980 (+ colinas até r 900) | `scripts/modelos/cidade_muralha.py` |
+| `bunker_patio` | `CENARIO_BUNKER_PATIO` | Cenarios | Bunker dos sobreviventes: barricada, abrigo, garagem, horta e pátio (seção própria abaixo); mesmo sistema da `cidade_muralha` | 128 × 128 | `scripts/modelos/bunker_patio.py` |
+| `rampa_skate_improvisada` | `PROP_RAMPA_SKATE_IMPROVISADA` | Props/Cenario | Kicker curvo de 38 × 16 × 15 feito de portas, mesas e placas de trânsito (peças soltas `rampa_peca_<i>_<e/d>`, i = 0 no pé a 9 na borda), borda de aço, vigas, caixotes, pneus, tambores. Origem no pé (y −19), sobe para +Y; perfil z = 15·t^2,2 com t = (y+19)/38 | 20 × 38 × 15 | `scripts/modelos/rampa_skate_improvisada.py` |
+| `onibus_remendado` | `PROP_ONIBUS_REMENDADO` | Props/Veiculos | Ônibus escolar velho e blindado (variação do `onibus` da escola): chapas soldadas, grades, aríete em V, bagageiro, faróis extras `obr_farol_extra_*`. Carroceria OCA: vidros `obr_vidro_*` transparentes, 2 fileiras de bancos (assento z 3,5), motorista em (2,4, −9) com volante. Frente −Y | 10 × 40 × 12,5 | `scripts/modelos/onibus_remendado.py` |
+| `skate` | `PROP_SKATE` | Props/Personagem | Skate: shape com kick, lixa, chama laranja embaixo, trucks e rodas. Rodas em z 0, bico para −Y | 0,9 × 2,7 × 0,7 | `scripts/modelos/skate.py` |
+| `placa_contagem` | `PROP_PLACA_CONTAGEM` | Props/Cenario | Placa de tábuas "dias desde que alguém tentou escalar": faces UV 0..1 `pc_titulo_face` e `pc_numero_face` (quadro-negro) para o texto no three.js; giz e apagador. Encoste a face +Y na parede | 7,6 × 0,8 × 6,5 | `scripts/modelos/placa_contagem.py` |
+| `itens_bunker` | `PROP_ITENS_BUNKER` | Props/Personagem | `radio_walkie` (+ `radio_walkie_luz`), `caixa_som` (+ `caixa_som_luz`, em x 4), `panela` (x 8), `chave_inglesa` (x 12) | vários | `scripts/modelos/itens_bunker.py` |
+| `zumbi` | `PERSONAGEM_ZUMBI` | Personagens | Zumbi de blocos versão família: pele verde-acinzentada, camisa e calça rasgadas pintadas na peça (texturas claras: a cor do material `zum_pele`, `zum_camisa_*`, `zum_calca`, `zum_cabelo` tinge para variar a horda), cabelo ralo. Mesmos ossos e faixa de rosto do protagonista | 3,98 × 1,3 × 5,4 | `scripts/modelos/zumbi.py` (+ `zumbi_mecanico_texturas.py`) |
+| `mecanico` | `PERSONAGEM_MECANICO` | Personagens | Seu Bento, mecânico: macacão azul com zíper, crachá BENTO e graxa pintados na peça, luvas de couro, botas, cinto de ferramentas e rádio de cinto (`mec_radio`, luz `mec_radio_luz`: 0,2 apagado / ~4 chiando). Sem cabelo fixo: no episódio, `cabelo_repicado` grisalho (#a9a9a6). Use em escala 1,06 | 4,3 × 1,5 × 5,3 | `scripts/modelos/mecanico.py` (+ `zumbi_mecanico_texturas.py`) |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -573,3 +585,65 @@ Origem no centro da base (`z = 0`), frente para `−Y`. No cenário `cidade_chuv
 | Núcleo e cornetas | centro `(0, 1,8, 55,2)` | `tc_engrenagem_0` / `_1` (giram em Y), esfera `tc_nucleo_esfera` (`tc_nucleo_luz`), 4 cornetas `tc_corneta_0..3` (`z 60,5`), antena até `z 78,5` |
 
 Câmeras (`CAM_TORRE_CLIMA`): `cam_tc_frente`, `cam_tc_grade`, `cam_tc_topo`, `cam_tc_nucleo`. Sólidos: `tc_base_*`, `tc_pilar_base_*`, `tc_corpo_*`, `tc_viga_*`, `tc_painel_*`, `tc_col_topo_*`, `tc_base_nucleo`, `tc_guarda_corpo`.
+
+## Cenário: ESCOLA DE BRUXARIA (coleção `CENARIO_ESCOLA_BRUXARIA`)
+
+Claustro gótico de design próprio (arenito quente `castle_brick_01` em blocos grandes, ardósia `roof_slates_02`, calçamento `cobblestone_floor_04`, lajes `castle_wall_slates`, grama `grass_ground`, montanhas `rock_face_03`; céu `sky_4k.hdr`). Origem no centro do pátio (z 0); o salão fica ao norte (+Y) com o portal virado para o pátio (−Y); portão do claustro ao sul.
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Pátio | x −32 a 32, y −28 a 30, z 0 | Calçamento + caminhos de lajes em cruz (x ±3 e y ±3) |
+| Chafariz | centro (0, 0), borda octogonal r 7,2 (z 0–1,9), degrau r 8,2 | Água `eb_agua` z 1,3; coluna, taça r 3,2 em z 6,3, pináculo e esfera dourada até z 9,5 |
+| Bancos de pedra | (±16, 8), (±16, −10) ao longo de X; (±9, 18) ao longo de Y | Assento z 1,9 |
+| Lanternas | (±24, −20), (±24, 22), caixa de luz z 9,5–11,3 | `eb_lanterna_luz` emissiva |
+| Canteiros | (±27, −23), (±27, 25), r 3,6 | Arbustos; trepadeiras ao pé das arcadas |
+| Galerias (arcadas) | leste: arcada em x 32 (y −28 a 30), fundo x 41–43,2; oeste: x −32 / −41; sul: y −28 / −37, arcada x −32 a 32 | Arcos nascem em z 8,6, topo 16,6; piso da galeria z 0,35; teto de madeira z 16,3; telhado de uma água até z 22,7 |
+| Portão do claustro | no meio da galeria sul, vão ≈ x −2,9 a 2,9, y −37 a −39,2 | `portao_folha_e/d` (madeira, até z 10,8; gire em Z para abrir); fora: `caminho_portao` e `rampa_portao` descendo até y −90, z −9 |
+| Salão principal | x −24 a 24, y 30 a 92, paredes até z 44, cumeeira z 60 | Portal: arcos escalonados (vão x ±6,2, nascem em z 12, ápice ≈ z 22), `portal_folha_e/d`, 3 degraus em y 25,5–30; placa "ESCOLA DE MAGIA" z 24,4; rosácea (0, 29,3, 32,5) r 5,2 `eb_vitral`; estandartes roxos em x ±17 (z 31,5–43) |
+| Torre alta | centro (34, 64), 16 × 16, até z 78 + agulha até z 126 | Sacada virada para o pátio em (34, 51,8–56, z 52) com porta escura; 4 torrinhas nos cantos |
+| Torre redonda | (−44, 40), r 7,5, até z 52 + telhado até z 78 | |
+| Torres de canto | (±41, −37), r 4,6, até z 45 | |
+| Terraço e entorno | terraço x −56 a 56, y −48 a 100 (topo z −0,05); terreno z −9 até ±900 | 46 árvores; 18 montanhas a 520–760 do centro |
+
+Câmeras (`CAM_ESCOLA_BRUXARIA`): `cam_patio` (6, −22, 4,2) → portal; `cam_patio_aberto` (−24, −24, 3) → (6, 26, 16); `cam_arcada` (−8, −6, 3,2) → arcada leste; `cam_galeria` dentro da galeria oeste; `cam_torre` → sacada; `cam_portao_fora`; `cam_aereo_escola` (120, −190, 120).
+Pontos bons para personagens: o pátio todo (evite r < 8,5 do chafariz), degraus do portal, galerias (piso z 0,35), sacada da torre (z 52), caminho do portão. Sólidos para colisão: `chafariz_*`, `banco_*`, `lanterna_*`, `canteiro_*`, `gal_*_pilar_*`, `gal_*_contraf_*`, `gal_*_canto*`, `gal_*_externa*`, `portal_arco_*`, `portal_degraus_*`, `fachada_contraf_*`, `torre_*`, `salao_*`. Materiais controláveis: `vidro_janela` (emissivo das janelas), `eb_lanterna_luz`, `eb_vitral`.
+
+## Prop: CAPA DO VILÃO (coleção `PROP_CAPA_VILAO`)
+
+Peças no espaço do avatar R6 (de pé na origem, frente −Y; mesma cabeça de figurante/protagonista/pai). No three.js: ponha na raiz do avatar e use `ossoTronco.attach(...)` para `capa_corpo`, `capa_gola`, `capa_fecho`, `capa_fecho_corrente`, `capuz_abaixado`; `ossoCabeca.attach(capuz_erguido)`. Mostre só um capuz por vez (erguido = mistério; abaixado = revelação). O capuz erguido deixa livre a zona do rosto (±52° da frente). Materiais `capa_tecido` (preto-arroxeado fosco) e `capa_forro` (roxo). A capa abre na frente e cobre os ombros (largura 4,4); braços muito abertos podem atravessar a borda: confira na checagem de colisão.
+
+## Prop: ITENS DA ESCOLA DE MAGIA (coleção `PROP_ITENS_ESCOLA_MAGIA`)
+
+| Objeto | Onde fica no arquivo | Uso |
+| --- | --- | --- |
+| `pulseira_couro` / `pulseira_preta` | (0, 0, 0) / (2, 0, 0); anel horizontal r 0,58, conta em y −0,66 | No antebraço (osso `braco_e/d`, z ≈ 2,75, centro do braço x ±1,5). Contas `pulseira_conta_mat` (azul, emissivo 0,6: suba para ~4 quando esquenta) e `pulseira_conta_preta_mat` |
+| `livro_0..3` | x 6, 12, 18, 24 | Livro aberto 4,7 × 3,4 × 0,55 (capas `livro_capa_vermelha/azul/verde/roxa`); um avatar fica de pé ou sentado em cima (topo das páginas z ≈ 0,6) |
+| `lapis`, `lapis_quebrado_a/_b` | y −6 e −7,5 | Lápis de 1,5 ao longo de X; nas mãos, escale ~0,6 |
+| `bandeirolas` | de (−20, 12, 0) a (20, 12, 0), barriga até z −3 | Pendure entre postes/lanternas; escale em X para outros vãos |
+| `barraca_festival` | centro (−16, −10), 8,6 × 6,8 × 10,3 | Lona listrada `barraca_lona_a/_b`, balcão, frascos coloridos; frente −Y |
+
+
+## Cenário: CIDADE MURALHA (coleção `CENARIO_CIDADE_MURALHA`)
+
+Cidade tomada por zumbis cercada pelo muro do governo. Mesmo sistema de coordenadas do `bunker_patio` (carregue os dois juntos; o bunker ocupa x −64..64, y −104..24).
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Muro | y 60..66, x −420..420, altura 42 | Painéis de concreto com juntas (`cm_muro_*`), faixa zebrada na base, passarela e parapeito no topo, arame farpado em espiral, torres de holofote a cada 96 (`cm_torre_*`, luzes `cm_holofote_luz_*`), placas de aviso `cm_placa_aviso_face_0..3` (UV 0..1) |
+| Rua do muro | y 26..58 | Asfalto rachado, mato, pneus, sacos de lixo, carros abandonados; onde a horda se junta |
+| Cidade abandonada | ruas em x = ±110 e y −160 | Casas, postes, árvores e carros da biblioteca, tábuas pregadas, blocos jersey |
+| Carro do alarme | (84, −30) | Piscas `cm_alarme_pisca_0..3` (emissivo) |
+| Outro lado | y > 66 | Estrada `cm_estrada_fora` (x −10..10), guard-rail, árvores, lavouras; pouso do ônibus em y 110..170 |
+
+Câmeras (`CAM_CIDADE_MURALHA`): `cam_cm_rua_muro`, `cam_cm_aereo`, `cam_cm_fora`, `cam_cm_alarme`. Sólidos: `cm_muro_*`, `cm_torre_*`, `cm_jersey_*`. No three.js, o concreto do muro fica melhor com a textura em cinza e contraste baixo (a foto original puxa para marrom).
+
+## Cenário: BUNKER E PÁTIO (coleção `CENARIO_BUNKER_PATIO`)
+
+| Parte | Onde fica (x, y) | Detalhes |
+| --- | --- | --- |
+| Barricada | perímetro x ±63, y −105..21 | Jerseys + chapas onduladas + sacos de areia + estacas, altura ~9; trecho quebrável `bp_barreira_quebra_0..7` em x 63, y −44..−16 |
+| Abrigo | x −60..−26, y −100..−62, altura 14 | Porta norte (x −46..−40), beliches, mesa com bancos, prateleiras com latas, lampiões `bp_lampiao_luz_*`; vaga `placa_slot` na parede norte interna (frente −Y); teto destacável `bp_teto_abrigo` |
+| Garagem | x −22..22, y −100..−58, altura 18 | Portão de enrolar `bp_portao_garagem` (derrubável, origem na base); bancada, ferramentas, pneus, tambores, guincho; vaga `onibus_slot` (0, −79) com rotação Z = π; luminárias `bp_luz_garagem_*`; teto `bp_teto_garagem` |
+| Leste | x 26..60 | Caixa d'água, canteiros, varal, barracas de lona |
+| Pátio | y −58..20 | Vaga `rampa_slot` (0, −2), mini rampas de porta, tambor de fogo (−22, −44), postes com lâmpadas, fiação com lâmpadas, bancos |
+
+Sólidos: `bp_barricada_*`, `bp_abrigo_parede_*`, `bp_garagem_*`, `bp_mesa_tampo`, `bp_banco_*`, `bp_beliche_pe_*`, `bp_tambor_fogo`, `bp_poste_*`, `bp_caixa_agua`.
