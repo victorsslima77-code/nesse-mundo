@@ -62,7 +62,7 @@ function crowdSub(T, mode = 'normal', o = {}) {
   for (const sx of [-1, 1]) for (const tz of [22, 10, -2, -14]) for (let k = 0; k < 2; k++) add(sx * 13 + (k ? 2.9 : -2.9) * 1.25, 0, tz + (k ? 2 : -2), k ? -Math.PI / 2 : Math.PI / 2, cai && hash(tz + k) < 0.6 ? 'caido' : pan ? 'corre' : tos ? 'tosse' : 'come');
   for (let k = 0; k < 18; k++) { const sx = k % 2 ? 1 : -1; add(sx * 23, 0, -26 + (k >> 1) * 6.1, sx > 0 ? Math.PI / 2 : -Math.PI / 2, mo(k + 40)); }
   for (let k = 0; k < 16; k++) { const sx = k % 2 ? 1 : -1, x = sx * (5.5 + hash(k * 4) * 2.5); const sp = (pan ? 9 : 2.2) * (0.7 + 0.6 * hash(k * 9)) * (k % 4 < 2 ? 1 : -1);
-    const z = ((hash(k * 6.1) * 120 + T * sp) % 120 + 120) % 120 - 60; add(x, 0, z, sp > 0 ? 0 : Math.PI, cai && hash(k * 3.9) < 0.7 ? 'caido' : pan ? 'corre' : 'anda'); }
+    const z = clamp(hash(k * 6.1) * 120 - 60 + (T - 30) * sp * 0.15, -66, 66); add(x, 0, z, sp > 0 ? 0 : Math.PI, cai && hash(k * 3.9) < 0.7 ? 'caido' : pan ? 'corre' : 'anda'); }
   if (!o.semRicos) for (const sx of [-1, 1]) for (const tz of [56, 38, 20, 2, -16, -34, -52]) for (let k = 0; k < 2; k++) add(sx * 17 + (k ? 3.6 : -3.6), Y2, tz + (k ? 2 : -2), k ? -Math.PI / 2 : Math.PI / 2, o.ricosTorcem ? 'torce' : 'brinda', true);
   PEND = { T, L: L0, n: o.n };
 }
@@ -75,13 +75,26 @@ const MOV = { parado: T => M.idle(T), olha: T => mix(M.idle(T), { aR: [-2.0, 0.1
 const EXPR = { parado: 'cansado', olha: 'triste', come: 'mal_humorado', tosse: 'dor', anda: 'neutro', corre: 'meme_pavor', caido: 'exausto', torce: 'gargalhada', brinda: 'gargalhada', respira: 'aliviado' };
 function recolor(av, c) { for (const m of av.meshes) { const nm = m.material.name || ''; if (/fig_camiseta/.test(nm)) m.material.color.set(c[0]); else if (/fig_calca/.test(nm)) m.material.color.set(c[1]); else if (/fig_pele/.test(nm)) m.material.color.set(c[2]); else if (/fig_cabelo/.test(nm)) m.material.color.set(c[3]); } }
 const _d = new THREE.Vector3(), _f = new THREE.Vector3();
+// escolha estável: cada plano escolhe os lugares UMA vez (câmera no meio do plano) e os mantém até o fim
+const ESCOLHA = new Map();
+function visiveis(Lst, c) { const p = V3(...c.p); _f.set(c.l[0] - c.p[0], c.l[1] - c.p[1], c.l[2] - c.p[2]).normalize();
+  const tanH = Math.tan((c.f || 55) * Math.PI / 360) * 0.5625;
+  return Lst.map((s, idx) => { _d.set(s.x - p.x, s.y + 3 - p.y, s.z - p.z); const dist = _d.length(); const fw = _d.dot(_f); if (fw < 2.5) return null;
+    const side = Math.sqrt(Math.max(0, dist * dist - fw * fw)); return side / fw < tanH * 1.2 ? { idx, dist } : null; }).filter(Boolean); }
 export function afterAct(set, T) {
-  if (!PEND) return; const c = window.CAMNOW; const used = [...L.pobres, ...L.ricos].filter(a => a.group.visible).length;
-  let n = Math.max(0, Math.min(PEND.n ?? 5, 5) - used); const p = V3(...c.p); _f.set(c.l[0] - c.p[0], c.l[1] - c.p[1], c.l[2] - c.p[2]).normalize();
-  const tanV = Math.tan((c.f || 55) * Math.PI / 360) * 1.1, tanH = tanV * 0.5625;
-  const vis = PEND.L.map(s => { _d.set(s.x - p.x, s.y + 3 - p.y, s.z - p.z); const dist = _d.length(); const fw = _d.dot(_f); if (fw < 2.5) return null;
-    const side = Math.sqrt(Math.max(0, dist * dist - fw * fw)); return side / fw < tanH * 1.3 ? [s, dist] : null; }).filter(Boolean).sort((a, b) => a[1] - b[1]);
-  vis.slice(0, n).forEach(([s, dist], k) => { const av = L.extras[k]; recolor(av, (s.rico ? RICO_COR : POBRE_COR)[k % 5]);
+  if (!PEND) return; const sh = SHOTS.find(s => T < s.t1) || SHOTS[SHOTS.length - 1];
+  const used = [...L.pobres, ...L.ricos].filter(a => a.group.visible).length; const n = Math.max(0, Math.min(PEND.n ?? 5, 5) - used);
+  if (!ESCOLHA.has(sh)) {
+    const cm = sh.cam(0.5, (sh.t1 - sh.t0) / 2, set); if (sh.zo) for (let k = 0; k < 3; k++) cm.p[k] = cm.l[k] + (cm.p[k] - cm.l[k]) * sh.zo;
+    const v = visiveis(PEND.L, cm).filter(c => c.dist < (set === SETS.sup ? 220 : sh.wide ? 42 : 30)).sort((a, b) => a.dist - b.dist); let pick = [];
+    if (sh.wide && v.length > n) {   // planos abertos: espalha (o mais distante dos já escolhidos)
+      pick = [v[0]];
+      while (pick.length < n) { let best = null, bd = -1; for (const c of v) { if (pick.includes(c)) continue; const s = PEND.L[c.idx];
+          const md = Math.min(...pick.map(q => { const r = PEND.L[q.idx]; return Math.hypot(s.x - r.x, s.y - r.y, s.z - r.z); })); if (md > bd) { bd = md; best = c; } } pick.push(best); }
+    } else pick = v.slice(0, n);
+    ESCOLHA.set(sh, pick.map(c => c.idx));
+  }
+  ESCOLHA.get(sh).slice(0, n).forEach((idx, k) => { const s = PEND.L[idx]; if (!s) return; const av = L.extras[k]; recolor(av, (s.rico ? RICO_COR : POBRE_COR)[k % 5]);
     P(av, { x: s.x, y: s.y, z: s.z, ry: s.ry, expr: EXPR[s.m], blink: blink(T, k) }, MOV[s.m](T + k * 0.7)); });
   PEND = null;
 }
@@ -305,7 +318,7 @@ S(54.85, 56.4, 'sub', 'alarme', cam([[[-6, 3.0, -4], [3, Y2 + 4.5, 10], 54, -0.1
   { wide: true, mov: 'grua subindo', desc: 'O capitão e os ricos riem lá em cima' });
 // 42. (56,40–57,65) "Olhei pelo periscópio,": Léo sobe na cadeira e encosta o olho no periscópio
 S(56.4, 57.65, 'cab', 'cabalarme', cam([[[-3.6, 4.4, -4.2], [0, 5.4, -1.0], 50, 0.1], [[-2.6, 5.0, -3.4], [0, 5.6, -1.0], 46, 0.04]]), (lt, u, d, set, T) => {
-  const k = easeOut(clamp(u * 1.6)); P(L.leo, { x: 0, y: lerp(0, 0.3, k), z: lerp(-3.6, -2.35, k), ry: Math.PI, expr: 'determinado', blink: false }, M.peri(T), { head: [0, 0, 0] }); },
+  const k = easeOut(clamp(u * 1.6)); P(L.leo, { x: 0, y: lerp(0, 0.45, k), z: lerp(-3.2, -1.95, k), ry: 0, expr: 'determinado', blink: false }, M.peri(T), { aL: [lerp(-1.5, -1.97, k), 0.02], aR: [lerp(-1.5, -1.97, k), 0.02], lean: 0.08, head: [-0.05, 0, 0] }); },
   { mov: 'push-in', desc: 'Léo olha pelo periscópio' });
 // 43. (57,65–59,10) "e lá estava ele.": visão do periscópio: o mar e a ilha ao longe, zoom
 S(57.65, 59.1, 'sup', 'dia', cam([[[0, 46, -20], [0, 4, -600], 22, 0.0], [[0, 46, -20], [-8, 4, -600], 10, 0.0]], { shake: 0.15 }), (lt, u, d, set, T) => {
@@ -418,6 +431,8 @@ const FIX = {
   55: cam([[[-12, 14.5, 22], [0, 14, 27.5], 48, 0.06], [[-15, 16, 20], [4, 11, 33], 52, 0.1]]),
 };
 for (const [i, f] of Object.entries(FIX)) SHOTS[+i].cam = f;
+const ZO = {2: 1.0, 7: 1.5, 15: 2.2, 17: 1.45, 18: 1.4, 19: 1.8, 20: 2.2, 27: 1.0, 33: 1.25, 39: 2.2, 40: 2.05, 42: 1.45, 46: 1.3, 47: 1.3, 48: 1.2, 54: 1.7};
+for (const [i, z] of Object.entries(ZO)) SHOTS[+i].zo = z;
 // ---------------- auxiliares dos cenários ----------------
 function fabScene(T) { const f = FAB(); const R = f.roach;
   for (let i = 0; i < 900; i++) { const x = -14 + ((hash(i * 1.3) * 26 + T * 0.35 * 5.2) % 26); const z = (hash(i * 2.7) - 0.5) * 2.9; R.add(x, 3.32 + hash(i * 4) * 0.05, z, -Math.PI / 2 + (hash(i * 5) - 0.5) * 1.4, 0.8 + hash(i * 9) * 0.5); }
