@@ -4,7 +4,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 
 - **Onde está:** PC do Victor `C:\Users\User\Documents\neste_mundo` · GitHub `victorsslima77-code/nesse-mundo` · VM `~/neste_mundo`.
 - **Fonte da verdade:** os scripts Python do Blender. Os `.blend`, o GLB e as texturas são gerados e não vão para o Git.
-- **Atualizado em:** 08/12/2026 (a escotilha: `poco_planeta`, `escotilha_gigante`, `guarda_poco`, `colar_chave`, `bilhete_mae`, `galoes_agua`; antes: o ônibus que voou, correção: `onibus_fuga` (variação com 4 rodas), `onibus_remendado` agora em construção sobre cavaletes, `barreira_quebrada`; antes: `cidade_muralha`, `bunker_patio`, `rampa_skate_improvisada`, `onibus_remendado`, `skate`, `placa_contagem`, `itens_bunker`, `zumbi`, `mecanico`; antes: a escola de magia: `escola_bruxaria`, `capa_vilao`, `itens_escola_magia`; antes: o pior anjo da guarda: `anjo_guarda`, `quarto_infantil`, `diario_anjo`, `mochila`, `prato_comida`, `ponte_desabada`; antes: metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
+- **Atualizado em:** 14/12/2026 (a ração do submarino: `submarino_interior`, `submarino_exterior`, `fabrica_racao`, `cabine_capitao`, `dutos_ventilacao`, `capitao`, `itens_submarino`; antes: o único nível F: `faixa_dourada`, `rocha_redemoinho`; antes: o torneio: `arena_torneio`, `bandeiras_paises`, `corda_bandeiras`; antes: a escotilha: `poco_planeta`, `escotilha_gigante`, `guarda_poco`, `colar_chave`, `bilhete_mae`, `galoes_agua`; antes: o ônibus que voou, correção: `onibus_fuga` (variação com 4 rodas), `onibus_remendado` agora em construção sobre cavaletes, `barreira_quebrada`; antes: `cidade_muralha`, `bunker_patio`, `rampa_skate_improvisada`, `onibus_remendado`, `skate`, `placa_contagem`, `itens_bunker`, `zumbi`, `mecanico`; antes: a escola de magia: `escola_bruxaria`, `capa_vilao`, `itens_escola_magia`; antes: o pior anjo da guarda: `anjo_guarda`, `quarto_infantil`, `diario_anjo`, `mochila`, `prato_comida`, `ponte_desabada`; antes: metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
 
 ## Gerar os arquivos (se não existirem na máquina)
 
@@ -163,6 +163,18 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `colar_chave` | `PROP_COLAR_CHAVE` | Props | Colar da mãe: `colar_cordao` (couro marrom, em V no peito; prenda ao osso `tronco`) + `chavinha` de latão (≈0,5; origem no anel; filha do cordão; solte para encaixar na `esc_fechadura` do escotilha_gigante). Feito nas coordenadas do avatar R6: na origem do protagonista, já veste no pescoço | 1,2 × 1,2 × 1,2 | `scripts/modelos/colar_chave.py` |
 | `bilhete_mae` | `PROP_BILHETE_MAE` | Props | Bilhete da mãe em dois estados (cada um com origem no centro, deitado): `bilhete_dobrado` (em quatro, 0,8 × 1,0, com `bilhete_fita` adesiva passando da borda) e `bilhete_aberto` (folha de caderno 1,6 × 2,0, vincos em cruz, cantos erguidos; UV 0..1, alto do texto em +Y). A letra vai no three.js: desenhe `biblioteca/texturas/bilhete_mae/papel.png` (1024×1280; pauta em y = 14 % + k·5,3 %, margem em x = 13 %) num canvas, escreva por cima e use como `map` | 1,6 × 2,0 × 0,15 | `scripts/modelos/bilhete_mae.py` (+ `bilhete_mae_texturas.py`) |
 | `galoes_agua` | `PROP_GALOES_AGUA` | Props | Galões de água na vara (vendedor de água): `galoes_vara` (vara de madeira de 3,9 ao longo de Y com pano vermelho no ombro direito; prenda ao osso `tronco`) e `galao_frente` / `galao_tras` (galão azul de plástico com água, tampa, alça, rótulo e cordas; origem no nó da vara, balance girando em X; filhos da vara). Feito nas coordenadas do avatar R6: na origem do protagonista, a vara cai no ombro direito (x −1,2, z 4,12) | 0,9 × 4,1 × 3,0 | `scripts/modelos/galoes_agua.py` |
+| `submarino_interior` | `CENARIO_SUBMARINO_INTERIOR` | Cenarios | Submarino gigante por dentro: andar dos pobres (chapa, beliches, fila da ração, dutos) e dos ricos (banquete, lustres), átrio com escada e portão, eclusa com a placa da regra, escotilhas com mar falso (seção própria abaixo) | ~58 × 144 × 40 | `scripts/modelos/submarino_interior.py` (+ `submarino_texturas.py`, `_sub.py`) |
+| `submarino_exterior` | `CENARIO_SUBMARINO_EXTERIOR` | Cenarios | O mesmo submarino por fora (casco, vela, escotilha do topo, periscópio, lemes, hélice, faróis, janelas acesas) + fundo do mar com pedras, algas, corais e a borda da fossa (seção própria abaixo) | casco 58 × 212; fundo 1200 × 900 | `scripts/modelos/submarino_exterior.py` |
+| `fabrica_racao` | `CENARIO_FABRICA_RACAO` | Cenarios | Fábrica de ração secreta: esteira, funil e gaiolas das baratas, moedor com engrenagens, tanques, latas, fogão de luxo, grade do duto que cai (seção própria abaixo) | 36 × 28 × 14 | `scripts/modelos/fabrica_racao.py` |
+| `cabine_capitao` | `CENARIO_CABINE_CAPITAO` | Cenarios | Ponte de comando: vigias, console com painel do ar e luz verde, radar, alavanca de subida, periscópio, cadeira, mesa de cartas, grade do duto (seção própria abaixo) | 30 × 24 × 13 | `scripts/modelos/cabine_capitao.py` |
+| `dutos_ventilacao` | `CENARIO_DUTOS_VENTILACAO` | Cenarios | Duto de ventilação por dentro (para engatinhar), com grades no piso e luz do cômodo embaixo, curva e grade da ponta | vão 3,6 × 3 × 40 | `scripts/modelos/dutos_ventilacao.py` |
+| `capitao` | `PERSONAGEM_CAPITAO` | Personagens | Capitão de blocos (R6, mesmos ossos e rosto do protagonista): farda branca com botões e condecorações pintados, dragonas douradas 3D, calça azul-marinho com faixa, quepe com pala; sem cabelo fixo (use `cabelos_destaque` `franja_lateral` grisalho, na posição original). Escala 1,08 | 4,4 × 1,5 × 6,1 | `scripts/modelos/capitao.py` |
+| `itens_submarino` | `PROP_ITENS_SUBMARINO` | Props/Personagem | `bone_amarelo` (nas coordenadas da cabeça do avatar; encaixa em cabeça sem cabelo), `barata` em x 4 (para enxame em InstancedMesh), `racao_tigela` em x 8, banquete em x 16 (`bolo`, `frango_travessa`, `fruteira`, `jarra_suco`, `taca_0/1`) | — | `scripts/modelos/itens_submarino.py` |
+| `arena_torneio` | `CENARIO_ARENA_TORNEIO` | Cenarios | Arena do Torneio: coliseu de pedra sobre abismo de névoa, largada ao sul, 7 plataformas suspensas soltas, ponte de 30 tábuas soltas e portão com placa da regra ao norte (seção própria abaixo) | 258 × 258, fachada 47 (+ névoa 2800 e pilares de rocha ao longe) | `scripts/modelos/arena_torneio.py` |
+| `bandeiras_paises` | `PROP_BANDEIRAS_PAISES` | Props/Cenario | 8 bandeiras de países fictícios (design próprio): `bandeira_<pais>_mastro` (9 de altura, base z 0) + `bandeira_<pais>_pano` (4,2 × 2,8, subdividido 16 × 10, UV 0..1, origem no topo do mastro, cresce para +X e para baixo; ondule no three.js). Países: `leo` (verde-água/creme, estrela laranja: país do protagonista), `gelo`, `deserto`, `floresta`, `vulcao`, `mar`, `montanha`, `ceu`. Em fileira a cada 8 em X (reposicione). Texturas: `biblioteca/texturas/bandeiras/<pais>.png` (`scripts/modelos/bandeiras_paises_texturas.py`) | 60,5 × 0,5 × 9,4 | `scripts/modelos/bandeiras_paises.py` |
+| `corda_bandeiras` | `PROP_CORDA_BANDEIRAS` | Props/Personagem | Corda feita de 8 bandeiras torcidas e amarradas (um material por pano, mesmas texturas das `bandeiras_paises`): `corda_esticada` (x 0 a 30, z 0, raio 0,24; estique em X) com nós `corda_no_1..7` a cada 3,75, e `corda_solta` (em S no chão, y 3..9, nós na malha) | 30 × 9,7 × 1,1 | `scripts/modelos/corda_bandeiras.py` |
+| `faixa_dourada` | `PROP_FAIXA_DOURADA` | Props/Personagem | Faixa de testa de metal dourado com frisos, emblema em escudo (`faixa_emblema`) e letra S em relevo emissiva (`faixa_s`, material `faixa_s_luz`: 0 apagado / ~3 aceso). No espaço do avatar R6: na testa, z 5,12–5,30 (acima das sobrancelhas), aro r 0,80–0,89, por fora do cabelo `topete`; escudo na frente (y −1,01, z 5,11–5,44). Prenda `faixa_dourada` ao osso `cabeca`; para o vento arrancar, desprenda e anime (seção própria abaixo) | 1,77 × 1,8 × 0,32 | `scripts/modelos/faixa_dourada.py` |
+| `rocha_redemoinho` | `PROP_ROCHA_REDEMOINHO` | Props/Cenario | Rocha preta caída do céu cravada numa cratera no piso: 7 fragmentos Voronoi `rr_frag_0..6` (textura `dark_rock`; faces de corte `rr_veio` roxas emissivas que aparecem como rachaduras brilhantes), núcleo `rr_nucleo` (emissivo roxo), cratera de terra queimada `rr_cratera` (r 9, fundo z −1,2, borda levantada em r 6,4) e lajotas do piso levantadas `rr_lajotas`. Origem no centro da cratera, z 0 = piso (seção própria abaixo) | 18,4 × 18,4 × 7,3 (rocha ~7,5 × 6,5 × 6,5 acima do piso) | `scripts/modelos/rocha_redemoinho.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -677,3 +689,73 @@ Buraco vertical que atravessa o planeta; o eixo do poço é o eixo Z, centro (0,
 Câmeras (`CAM_POCO_PLANETA`): `cam_pp_fundo` (do meio, olhando para cima), `cam_pp_aereo` (do gargalo para baixo), `cam_pp_andar` (caminho de um andar pobre), `cam_pp_grade` (sob a grade), `cam_pp_escotilha`, `cam_pp_nucleo`.
 Pontos bons para personagens: caminho dos andares (r 73..78, no topo da plataforma), degraus das escadas, pontes, sobre a grade (z 410). Sólidos para colisão: `pp_plat_*`, `pp_plat_borda_*`, `pp_gc_*`, `pp_casa_*`, `pp_escada_*`, `pp_cano_*`, `pp_portao_*`, `pp_portao_moldura_*`, `pp_grade_vigas`, `pp_ponte_*`, `pp_poste_*`, `pp_arvore_*`.
 No three.js não há luz: use pontos quentes no núcleo e nos andares pobres, luz fria/dia vindo das claraboias para os ricos, e bloom nos emissivos (`pp_lava_mat`, `pp_racha_lava_mat`, `pp_lampada_mat`, `pp_janela_mat`, `pp_claraboia_mat`).
+
+## Cenário: ARENA DO TORNEIO (coleção `CENARIO_ARENA_TORNEIO`)
+
+Origem no centro do abismo; topo do percurso em z 0; largada ao sul (−Y), portão ao norte (+Y). Episódio "Só um termina". Texturas: `castle_brick_01`, `stone_wall`, `cobblestone_floor_04`, `medieval_wood`, `cliff_side` (as mesmas de `dois_reinos`/`fase_lava`).
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Abismo | parede `parede_abismo` r 66..80, z −70..0; `nevoa_mar` plano em z −42 (2800 × 2800) | No three.js troque a névoa por plano animado + fog; `pilar_rocha_0..13` saem da névoa a r 230..520 |
+| Passarela da borda | `anel_borda` r 66..80, z 0 | Caminho em volta do abismo; `mureta_borda` r 79,2..80,4 (altura 2,4) com `braseiro_0..11` (fogo `braseiro_fogo_*`, emissivo) |
+| Arquibancada | `degrau_0..9` r 80,4..124, z 2,4..34,4 (degraus de 4 × 3,2); vão de 70° a 110° (norte) para o portão | Plateia em InstancedMesh no three.js: assento do degrau k em r ≈ 82,4 + 4k, z 5,6 + 3,2k |
+| Fachada e galeria | `fachada` r 124..128 até z 46, `cornija`, `galeria_pilares`, `toldo_0..15` (4 cores) | `mastro_topo_0..23` e vagas `slot_bandeira_0..23` (z 60, rotação já virada para fora): pendure os panos das `bandeiras_paises` |
+| Largada | `largada` x ±14..18, y −80..−56, z 0; `linha_largada` em y −59 | `largada_coluna_e/d` em (±16, −60) com faixa de corda entre elas |
+| Plataformas | `plataforma_0..6` (origem no centro do topo, z 0) em (−7,−48) (7,−38) (−6,−27) (8,−16) (−5,−5) (7,6) (−2,16); raio 5,6 (pares) / 6,2 (ímpares); rocha `plataforma_<i>_rocha` filha | Para desabar: anime a plataforma (o filho vai junto). Vãos de ~5 entre elas |
+| Ponte final | cabeceira `ponte_cabeceira_s_piso` y 22,5..27,5; tábuas `ponte_tabua_00..29` y 28..55 (largura x ±2,6, topo ~z 0 com barriga de −0,35; origem no centro de cada tábua) | Corrimãos `ponte_corrimao_e/d` (z ~2,6) e cabos `ponte_cabo_e/d`; postes nas pontas. Para rachar: solte/gire as tábuas uma a uma |
+| Terraço e portão | `terraco_portao` y 56..86, z 0; `torre_e/d` (x ±10,5, y 72..82, até z 34) e `muralha_portao_e/d` (x ±15..46, até z 30) | Folhas `portao_folha_e` (dobradiça em x −6) e `portao_folha_d` (dobradiça em x 6), y 72,6, altura 21,4: abra girando em Z (e: −; d: +). Vão escuro atrás (`portao_vao_fundo`) |
+| Placa da regra | `placa_regra` sobre o arco; face `placa_regra_face` x −7,6..7,6, z 25,2..30,8, y 70,55, UV 0..1 virada para −Y | Desenhe "SÓ UM TERMINA" no three.js (CanvasTexture). Tochas `tocha_e/d` em (±6,6, 71,6, 13) |
+
+Câmeras (`CAM_ARENA_TORNEIO`): `cam_largada` (na largada olhando o percurso), `cam_aerea`, `cam_ponte` (da cabeceira para o portão), `cam_portao_baixo` (contra-plongée do portão), `cam_plateia`.
+Pontos bons para personagens: largada (y −70..−60), topo das plataformas, tábuas da ponte, terraço do portão (y 58..70), passarela da borda. Sólidos para colisão: `plataforma_*`, `ponte_tabua_*`, `ponte_corrimao_*`, `ponte_poste_*`, `largada`, `largada_coluna_*`, `terraco_portao`, `torre_*`, `muralha_portao_*`, `portao_folha_*`, `mureta_borda`, `braseiro_*`, `anel_borda`.
+
+## Prop: FAIXA DOURADA (coleção `PROP_FAIXA_DOURADA`)
+
+Faixa do Rafa (rival nível S de "O único nível F"). É o "projetor" do falso S: no three.js, a letra S flutuante sobre a cabeça nasce do emblema; quando o vento arranca a faixa, o S apaga e aparece a letra verdadeira.
+- **Uso no three.js:** ponha `faixa_dourada` (com os filhos `faixa_emblema` e `faixa_s`) na raiz do avatar e faça `ossoCabeca.attach(faixa)`. Para arrancar: `scene.attach(faixa)` e anime posição/rotação. Inclua a faixa na layer 2 (cabeça) e fora de `parts` na colisão.
+- **Encaixe:** testada com o cabelo `topete`; com cabelos mais volumosos na testa (`espetado`, `longo_camadas`), confira num render de frente que o escudo fica por fora.
+
+## Prop: ROCHA DO REDEMOINHO (coleção `PROP_ROCHA_REDEMOINHO`)
+
+Rocha preta caída do céu. Na `escola`, encaixe na praça diante dos degraus, centro em (0, 76, 0,55) do Blender (three.js: (0, 0,55, −76)); o piso da praça fica em z 0,55.
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Fragmentos `rr_frag_0..6` | em volta do centro (0, 0, 2,6), rocha inclinada | Origem no centro de cada fragmento; para o CRAAACK, mova ao longo de (origem − (0, 0, 2,6)) e gire. Encolhidos 3,5% para abrir as rachaduras roxas |
+| Núcleo `rr_nucleo` | esfera r 2,3 em (0, 0, 2,9) | Emissivo roxo (`rr_nucleo_luz`, ~4–6 pulsando); esconda depois da explosão |
+| Cratera `rr_cratera` | r 3,3 a 9,2; fundo z −1,2; borda levantada r ≈ 6,4 (z até ~0,9) | Terra queimada (`rock_boulder_dry` escurecida); borda externa em z 0 |
+| Lajotas `rr_lajotas` | 26 placas em r 6–8,6, inclinadas para fora | Piso intertravado nas faces de cima |
+
+Sólidos para colisão: `rr_frag_*` (enquanto inteiros) e `rr_lajotas`. Materiais controláveis: `rr_veio`, `rr_nucleo_luz` (emissivo).
+
+## Cenário: SUBMARINO INTERIOR (coleção `CENARIO_SUBMARINO_INTERIOR`)
+
+Casco cilíndrico ao longo de Y, eixo em z 12, raio interno 28 (externo 29); anteparas em y ±72. No three.js: (x, y, z) → (x, z, −y), então a eclusa fica em z +72 e as portas estanques em z −72.
+
+| Parte | Onde fica (Blender) | Detalhes |
+| --- | --- | --- |
+| Andar dos pobres | piso z 0, teto (laje) z 13,4 | Beliches de 3 andares `beliche_<d/e>_<i>_*` em x ±17..21,5, y −66..−31 e 32..67; mesas de ferro `mesa_ferro_<j>_<±1>` em x ±13, y −22/−10/2/14; lâmpadas frias `lamp_baixo_*` (z 10,3) |
+| Fila da ração | balcão `balcao_racao` x ±8, y 22..24 (tampo z 3,85); dispensador `dispensador_racao` em (0, 27,5), bico `dispensador_bico` z 4 | Tigelas e ração no balcão |
+| Andar dos ricos | piso z 14,4 | Mesas de banquete `mesa_banquete_<j>_<±1>` x ±17, y −56..52 (tampo z 18); cadeiras; lustres `lustre_*` (lâmpadas z 28); tapete vermelho em volta do átrio |
+| Átrio | vão x ±9, y ±28, guarda-corpo de latão | Escada `escada_atrio_*` x −8,4..−4 subindo de y −8 (z 0) a y −28 (z 14,4); portão `portao_escada` (origem na dobradiça x −4; gire em Z: π/2 aberto, 0 fechado) |
+| Eclusa e regra | y −72 | `porta_eclusa` + `porta_eclusa_volante` (gire no eixo Y), faixa de aviso, `placa_regra_face` (UV 0..1, texto no three.js: espelhe em U) |
+| Escotilhas | 11 por lado e por andar, y −60..60 a cada 12, z 7 e 23 | `escotilha_vidro_*`; atrás, `mar_fora` (cilindro emissivo; no three.js escale 2× em torno do eixo para caberem peixes) |
+| Duto | `duto_baixo_*` x −12,9..−9,1, z 9,4..12,6 ao longo de Y; grades `duto_grade_<k>` em y −40/−8/18/44 | |
+| Sirenes | `sirene_*` (+ `_lampada`) nas anteparas e no casco | Suba a emissão no alarme |
+
+Câmeras (`CAM_SUBMARINO_INTERIOR`): `cam_atrio`, `cam_fila_racao`, `cam_banquete`, `cam_balcao_ricos`, `cam_eclusa`, `cam_corredor_baixo`, `cam_escotilha`. Sólidos: `mesa_ferro_*`, `banco_ferro_*`, `balcao_racao`, `dispensador_racao`, `porta_eclusa`, `beliche_*_estrutura`, `caixote_*`, `mesa_banquete_*_toalha`, `vaso_*`, `escada_atrio_longarina_*`.
+
+## Cenário: SUBMARINO EXTERIOR (coleção `CENARIO_SUBMARINO_EXTERIOR`)
+
+Alinhado com o interior (eixo z 12, proa +Y, hélice em y −108). `sub_escotilha_topo_tampa` (dobradiça em y 6,3, z 64,5; gire em X até −1,9), `sub_helice` (gire em Y), `sub_janelas_luz` (emissivo), `sub_farol_*`. Fundo do mar `fundo_mar` em z ≈ −24; a fossa cai a partir de x ≈ 100. No three.js o casco fica melhor em cor chapada azul-aço (sem a textura de ferrugem). Câmeras `CAM_SUBMARINO_EXTERIOR`. Para a superfície: suba o grupo até o topo do casco ficar ~5 acima da água (vela ~33 acima).
+
+## Cenário: FÁBRICA DE RAÇÃO (coleção `CENARIO_FABRICA_RACAO`)
+
+Sala x ±18, y ±14, z 0..14. `esteira_correia` (role o offset em V), `funil_baratas` (−14, 0), `gaiola_<i>_<j>` na parede y −14, `moedor` x 6..11 com `engrenagem_0/1`, `tanque_racao_<k>` + `tanque_nivel_<k>`, `grade_duto_fabrica` (dobradiça x 2, y −8..−5, z 14; gire em Y), fogão e balcão de mármore no canto x 11..17,5, y −13,6..−6. Câmeras `CAM_FABRICA_RACAO`.
+
+## Cenário: CABINE DO CAPITÃO (coleção `CENARIO_CABINE_CAPITAO`)
+
+Sala x ±15, y ±12, z 0..13; vigias na parede y −12. `console` em arco, `painel_ar_face` (UV 0..1; no three.js gire 180° no eixo local para virar para a sala), `luz_ar`, `radar_tela`, `alavanca_subida` (origem (8, −8, 4); gire em X de 0,44 a −0,95), `periscopio` + `periscopio_ocular` (0, 0,9, 5,4), `cadeira_capitao` (0, 4,5), `mesa_cartas`, `grade_duto_cabine` (−9, 11,9, 9,5). Câmeras `CAM_CABINE_CAPITAO`.
+
+## Cenário: DUTOS DE VENTILAÇÃO (coleção `CENARIO_DUTOS_VENTILACAO`)
+
+Vão x ±1,8, z 0..3, reto de y −20 a 20 + curva para +X; grades `duto_grade_<k>` em y −12/0/12 com `duto_luz_baixo_<k>` (z −3), `duto_grade_fim` (20, 22). Avatar engatinhando: gire o grupo ~1,3 rad em X e suba ~1.
