@@ -184,6 +184,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `seletor_cinto` | `PROP_SELETOR_CINTO` | Props/Personagem | Cinto com seletor de velocidade redondo e digital (episódio do seletor): correia de couro com passadores (`sel_cinto`), base grafite, aro laranja giratório serrilhado `sel_roda` (origem no centro, eixo Y), moldura, tela redonda `sel_tela` (UV 0..1 virada para −Y: o número vai como textura de canvas no three.js), 12 LEDs `sel_led_1..12` (um material por LED: emissivo 0 apagado / ~5 aceso; arco de 300° no sentido horário a partir de baixo-esquerda; 11 e 12 vermelhos) e trava de latão do Léo `sel_trava_a/b` (+ `sel_cadeado`, filho da a; origem no ponto de quebra; esconda na multidão). No espaço do avatar R6: cinto em z 1,98–2,24 (x ±1,03, y ±0,53), seletor na frente com centro (0, −0,6, 2,11), Ø 0,88. Prenda ao osso `quadril` | 2,06 × 1,36 × 1,17 | `scripts/modelos/seletor_cinto.py` |
 | `potes_casa` | `PROP_POTES_CASA` | Props/Personagem | 7 potes de vidro com conteúdo e rótulo em português, cada um em 2 peças: `pote_<tipo>` (vidro + conteúdo + rótulo, origem no centro da base) e `tampa_<tipo>` (tampa serrilhada, origem no centro; gire em Z para desenroscar e suba para tirar). Tipos: `picles`, `geleia`, `prego`, `mel`, `azeitona`, `pimenta`, `biscoito`, enfileirados em X a cada 1,3. `bandeja` de madeira com alças em x −5 (2,4 × 1,6). Tamanho exagerado para ler no celular (Ø 0,5–0,72 × 0,72–0,95). Vidro `pote_vidro` transparente (no three.js, opacidade ~0,2) | ~13 × 1,6 × 1,0 | `scripts/modelos/potes_casa.py` |
 | `ponte_levadica` | `CENARIO_PONTE_LEVADICA` | Cenarios | Avenida de cidade sobre rio largo com ponte levadiça de duas folhas de aço giráveis, pilares de pedra, 4 torres de tijolo com cabine de vidro, cancelas, semáforos, ~80 prédios com lojas, cais com gradil, postes, árvores, barcos, skyline e morros (seção própria abaixo) | 1400 × 1400 (+ morros r ~900) | `scripts/modelos/ponte_levadica.py` |
+| `nilo` | `PERSONAGEM_NILO` | Personagens | Menino franzino de vila antiga, com olhos de fogo: tronco e membros estreitos, túnica cinza-azulada remendada, cinto de corda, botinas; cabelo vinho com pontas em brasa e só duas pontinhas curtas para cima (seção própria abaixo). Use em escala 0,80 | ~3,0 × 1,9 × 5,8 | `scripts/modelos/nilo.py` (+ `nilo_texturas.py`) |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -204,6 +205,13 @@ Avatar R6 no padrão da bíblia de estilo: blocos de cantos arredondados, cabeç
 - **Esqueleto** `rig_protagonista`: `raiz` → `quadril` → `tronco` → `cabeca` (pivô no pescoço, z 4,0); `braco_e/d` (pivô no ombro, z 3,78); `perna_e/d` (pivô no quadril, z 2,0).
 - **Rosto:** material `prot_rosto` em camadas (`scripts/rosto.py`). Camada fixa `marcas` = curativo na bochecha (vale para qualquer expressão). Rosto padrão `protagonista_durao`. Expressões próprias: `protagonista_durao`, `_confiante`, `_bravo`, `_espanto`, `_medo`, `_choro`, `_gargalhada`; ele também aceita qualquer preset do kit.
 - **Colisão:** a cabeça passa 0,24 da espessura do tronco; de costas para uma parede, centro a ≥ 0,8 dela.
+
+## Personagem: NILO (coleção `PERSONAGEM_NILO`)
+
+Episódio "Cheguei mil anos cedo demais". Mesmos nomes de ossos, alturas (quadril z 2, ombro z 4, cabeça padrão) e faixa de rosto do protagonista, com corpo estreito: tronco ±0,78, membros de 0,70, pivôs do braço em x ±1,15 e da perna em x ±0,39. Escala 0,80. Peças: `tronco`, `saia`, `cinto` (osso `quadril`), `braco_e/d`, `perna_e/d`, `sapato_e/d`, `pescoco`, `cabeca`, `rosto`, `cabelo`.
+- **Olhos de fogo:** monte o rosto com os presets do kit, trocando `camadas/olhos/00NN.png` por `biblioteca/texturas/nilo/olhos/00NN.png` (mesmo número; existem 1–9, 11–19, 21–29, 31 e 41; os fechados 10, 20 e 30 usam o kit).
+- **Raiva:** some a camada `biblioteca/texturas/nilo/labaredas.png` (chamas no canto dos olhos) por cima dos olhos e suba o emissivo do material `nil_cabelo` de 0,7 para ~3.
+- **Cabelo:** malha única `cabelo`, gradiente por UV (`cabelo.png` + `cabelo_brilho.png`).
 
 ## Prop: CABELOS DE DESTAQUE (coleção `PROP_CABELOS_DESTAQUE`)
 
