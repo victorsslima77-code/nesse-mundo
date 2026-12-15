@@ -181,6 +181,9 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `tartaruga_gigante` | `CENARIO_TARTARUGA_GIGANTE` | Cenarios | Tartaruga gigante nadando (seção própria abaixo): casco em domo de escudos com faixa de algas e plastrão, pescoço curto caminhável, cabeça com olhos do tamanho de uma casa (pálpebras móveis), nadadeiras, cauda e água de referência transparente | casco 400 × 500 × 75; com cabeça e nadadeiras ≈ 520 × 700 (a água de referência é 3000 × 3000, esconda no three.js) | `scripts/modelos/tartaruga_gigante.py` (+ `_tartaruga.py`) |
 | `cidade_casco` | `CENARIO_CIDADE_CASCO` | Cenarios | Cidade de pescadores sobre o casco da `tartaruga_gigante` (mesma origem, seção própria abaixo): 508 casinhas em anéis, ruas radiais, praça com coreto, farol listrado, mureta, portão com a placa da regra, escadaria e escada de corda até o pescoço, postes, árvores, píeres com barcos | 470 × 507 × 116 | `scripts/modelos/cidade_casco.py` (+ `_tartaruga.py`) |
 | `lanterna_mae` | `PROP_LANTERNA_MAE` | Props/Personagem | Lanterna antiga de latão e vidro âmbar da mãe: luz interna emissiva `lanterna_luz` (acesa ≈ 5,0, apagada ≈ 0,5), alça em arco; `lanterna_pega` marca a mão. Origem no centro da base | 0,8 × 0,8 × 1,7 | `scripts/modelos/lanterna_mae.py` |
+| `seletor_cinto` | `PROP_SELETOR_CINTO` | Props/Personagem | Cinto com seletor de velocidade redondo e digital (episódio do seletor): correia de couro com passadores (`sel_cinto`), base grafite, aro laranja giratório serrilhado `sel_roda` (origem no centro, eixo Y), moldura, tela redonda `sel_tela` (UV 0..1 virada para −Y: o número vai como textura de canvas no three.js), 12 LEDs `sel_led_1..12` (um material por LED: emissivo 0 apagado / ~5 aceso; arco de 300° no sentido horário a partir de baixo-esquerda; 11 e 12 vermelhos) e trava de latão do Léo `sel_trava_a/b` (+ `sel_cadeado`, filho da a; origem no ponto de quebra; esconda na multidão). No espaço do avatar R6: cinto em z 1,98–2,24 (x ±1,03, y ±0,53), seletor na frente com centro (0, −0,6, 2,11), Ø 0,88. Prenda ao osso `quadril` | 2,06 × 1,36 × 1,17 | `scripts/modelos/seletor_cinto.py` |
+| `potes_casa` | `PROP_POTES_CASA` | Props/Personagem | 7 potes de vidro com conteúdo e rótulo em português, cada um em 2 peças: `pote_<tipo>` (vidro + conteúdo + rótulo, origem no centro da base) e `tampa_<tipo>` (tampa serrilhada, origem no centro; gire em Z para desenroscar e suba para tirar). Tipos: `picles`, `geleia`, `prego`, `mel`, `azeitona`, `pimenta`, `biscoito`, enfileirados em X a cada 1,3. `bandeja` de madeira com alças em x −5 (2,4 × 1,6). Tamanho exagerado para ler no celular (Ø 0,5–0,72 × 0,72–0,95). Vidro `pote_vidro` transparente (no three.js, opacidade ~0,2) | ~13 × 1,6 × 1,0 | `scripts/modelos/potes_casa.py` |
+| `ponte_levadica` | `CENARIO_PONTE_LEVADICA` | Cenarios | Avenida de cidade sobre rio largo com ponte levadiça de duas folhas de aço giráveis, pilares de pedra, 4 torres de tijolo com cabine de vidro, cancelas, semáforos, ~80 prédios com lojas, cais com gradil, postes, árvores, barcos, skyline e morros (seção própria abaixo) | 1400 × 1400 (+ morros r ~900) | `scripts/modelos/ponte_levadica.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -838,3 +841,36 @@ Pontos bons para personagens: ruas radiais e praça (z do chão = `dome_z` + 0,2
 ## Prop: LANTERNA DA MÃE (coleção `PROP_LANTERNA_MAE`)
 
 Lanterna de latão com vidro âmbar (`lanterna_vidro`), pavio (`lanterna_pavio`), pé, tampa, rebites e alça em arco. Origem no centro da base, altura ≈ 1,7 (avatar ≈ 5,3 de altura: cabe na mão). `lanterna_pega` (0, 0, 1,7) é onde a mão segura. Luz: material `lanterna_luz` (emissivo 5,0 acesa, ≈ 0,5 apagada); no three.js ponha uma `PointLight` âmbar no centro (≈ z 0,8) e anime a intensidade (apagar quando Léo esconde a lanterna).
+
+## Cenário: PONTE LEVADIÇA (coleção `CENARIO_PONTE_LEVADICA`)
+
+Origem no centro da ponte, entre as pontas das folhas; piso da pista em z = 0. Avenida ao longo de Y (sul = −Y, norte = +Y), rio ao longo de X. Dia de sol (luz padrão do `setup.py`).
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Rio | x ±700, y −50 a 50, água em z −7 | `plv_agua` (verde-azulado brilhante), leito de pedra embaixo |
+| Cais | muro de pedra em y ±(48,5 a 50), z −14 a 0; coroamento z 0–0,5 | Gradil de ferro (`plv_gradil_cais_*`) a 1 da borda, até z 3,6; aberto em \|x\| < 24; escadas de pedra em x −160 e 140 |
+| Avenida | pista x ±12 (`plv_pista_s/n`), calçadas x ±12 a ±18 (topo z 0,35), de y ±30 até ±700 | Faixa central tracejada, bordas brancas, faixa de pedestres em y ±62, linha de PARE amarela em y ±57 |
+| Folha sul `plv_folha_s` | origem no eixo (0, −30, 0); ponta em y −0,12 | Levante girando em X de 0 a +1,25 rad. Pista x ±12, calçada até ±15, viga-parapeito de aço rebitado x ±15 a ±16,2 (z −3,2 a 3,2, topo 3,5), guarda-corpo de pedestre em x ±14,7 (até z 3), friso zebrado amarelo e preto na ponta |
+| Folha norte `plv_folha_n` | origem no eixo (0, 30, 0); ponta em y 0,12 | Levante girando em X de 0 a −1,25 rad |
+| Pilares | x ±24, y ±28 a ±50, z −14 a −0,3 | Pedra, bicos quebra-mar em x ±31, cinta escura em z −2; pista fixa sobre o pilar em y ±31,2 a ±50 e junta de aço em y ±30 a ±31,2 |
+| Torres | centros (±20, ±38), base 7,2 × 7,2, corpo de tijolo até z 24 | Cabine de vidro z 25,2–30, telhado de 4 águas até z 35,5, luz vermelha no topo (37). Placa "PONTE DO RIO CLARO" na face +X da torre (−20, −38), z 13,6–16,8 |
+| Cancelas `plv_cancela_s/n` | postes em (14, −56) e (−14, 56), braço em z 3,65 atravessando a pista | Listras vermelhas e brancas; origem no pivô do poste: levante girando em Y (sul: +1,4 rad; norte: −1,4 rad) |
+| Semáforos | x ±15,5, y ±59, caixa z 6,2–9,8 | Lâmpadas `plv_semaforo_luz_<s/n>_<±1>_<0 vermelho/1 amarelo/2 verde>` com material próprio (vermelho aceso por padrão) |
+| Placa de aviso | (17,5, −70) e (−17,5, 70), z 7–9,6 | "PONTE MÓVEL / PARE NO SINAL", amarela, virada para quem chega |
+| Prédios | ao longo da avenida em x ±(18,5 a ~42), \|y\| 60 a 420; ao longo do cais em y ±(62 a ~84), \|x\| 44 a 330 | `plv_predio_<i>` (6 fachadas: tijolo, reboco creme/azul/verde/rosa), janelas com moldura e peitoril, loja com vitrine e toldo colorido no térreo, cornija e platibanda; alturas 18 a 40 |
+| Rua do cais | y ±(52,2 a 61,5), z 0 | Asfalto entre o gradil e os prédios do cais |
+| Postes e árvores | postes a cada 20 em x ±13,2 (`plv_postes`, `plv_lampadas`), árvores em x ±16 com canteiro (`plv_arvores_*`, `plv_canteiros`) | 4 postes ornamentais sobre os pilares em (±16, ±44) |
+| Fundo | skyline em y ±(440 a 620), morros em r ~820–980 | Barcos `plv_barco_0/1` em (−120, 40) e (150, −42) na água |
+
+### Câmeras prontas (coleção `CAM_PONTE_LEVADICA`)
+
+| Nome | Posição → alvo | Lente | Uso |
+| --- | --- | --- | --- |
+| `cam_plv_avenida` | (0, −150, 7) → (0, 0, 6) | 30 mm | A avenida reta até a ponte, torres e cancelas ao fundo |
+| `cam_plv_aereo` | (−70, −175, 95) → (0, 0, 0) | 26 mm | Estabelecimento: cidade, rio e ponte |
+| `cam_plv_rio` | (−120, −6, −3) → (0, 0, 4) | 28 mm | De lado, rente à água: ponte e torres (bom para as folhas subindo) |
+| `cam_plv_borda` | (5, −9, 4,5) → (0, 8, −7) | 18 mm | Na ponta da folha sul, olhando para a água |
+| `cam_plv_agua` | (8, −18, −5,5) → (0, 0, 6) | 20 mm | Por baixo da folha, de perto da água |
+
+Pontos bons para personagens: pista e calçadas da avenida (z 0 / 0,35), sobre as folhas (z 0 com a ponte fechada; com a folha erguida, a ponta sobe até z ≈ 28), calçada do cais (z 0,5 a 1, atrás do gradil). Sólidos para colisão: `plv_folha_*` (use a OBB de cada peça da viga antes de juntar, ou a caixa da folha inteira), `plv_pilar_*`, `plv_torre_*`, `plv_cancela_*` e postes, `plv_semaforo_*`, `plv_aviso_*`, `plv_gradil_cais_*`, `plv_predio_*`, `plv_postes`, `plv_arvores_tronco`, `plv_canteiros`.
