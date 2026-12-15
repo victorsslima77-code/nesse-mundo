@@ -185,6 +185,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `potes_casa` | `PROP_POTES_CASA` | Props/Personagem | 7 potes de vidro com conteúdo e rótulo em português, cada um em 2 peças: `pote_<tipo>` (vidro + conteúdo + rótulo, origem no centro da base) e `tampa_<tipo>` (tampa serrilhada, origem no centro; gire em Z para desenroscar e suba para tirar). Tipos: `picles`, `geleia`, `prego`, `mel`, `azeitona`, `pimenta`, `biscoito`, enfileirados em X a cada 1,3. `bandeja` de madeira com alças em x −5 (2,4 × 1,6). Tamanho exagerado para ler no celular (Ø 0,5–0,72 × 0,72–0,95). Vidro `pote_vidro` transparente (no three.js, opacidade ~0,2) | ~13 × 1,6 × 1,0 | `scripts/modelos/potes_casa.py` |
 | `ponte_levadica` | `CENARIO_PONTE_LEVADICA` | Cenarios | Avenida de cidade sobre rio largo com ponte levadiça de duas folhas de aço giráveis, pilares de pedra, 4 torres de tijolo com cabine de vidro, cancelas, semáforos, ~80 prédios com lojas, cais com gradil, postes, árvores, barcos, skyline e morros (seção própria abaixo) | 1400 × 1400 (+ morros r ~900) | `scripts/modelos/ponte_levadica.py` |
 | `nilo` | `PERSONAGEM_NILO` | Personagens | Menino franzino de vila antiga, com olhos de fogo: tronco e membros estreitos, túnica cinza-azulada remendada, cinto de corda, botinas; cabelo vinho com pontas em brasa e só duas pontinhas curtas para cima (seção própria abaixo). Use em escala 0,80 | ~3,0 × 1,9 × 5,8 | `scripts/modelos/nilo.py` (+ `nilo_texturas.py`) |
+| `demonio` | `PERSONAGEM_DEMONIO` | Personagens | Demônio de pedra vulcânica rachada em brasa, transformação do `nilo`: elmo fechado de cavaleiro com fenda em chamas, chifres enrolados, peito aberto com núcleo em brasa, capa queimada e tridente; armadura em peças soltas (seção própria abaixo). Use em escala 1,9 (~2,7x a altura do herói) | ~6 × 8 × 8,2 (com o tridente na horizontal) | `scripts/modelos/demonio.py` (+ `demonio_texturas.py`; depende de `nilo.py` e `cabelos_destaque.py`) |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -212,6 +213,15 @@ Episódio "Cheguei mil anos cedo demais". Mesmos nomes de ossos, alturas (quadri
 - **Olhos de fogo:** monte o rosto com os presets do kit, trocando `camadas/olhos/00NN.png` por `biblioteca/texturas/nilo/olhos/00NN.png` (mesmo número; existem 1–9, 11–19, 21–29, 31 e 41; os fechados 10, 20 e 30 usam o kit).
 - **Raiva:** some a camada `biblioteca/texturas/nilo/labaredas.png` (chamas no canto dos olhos) por cima dos olhos e suba o emissivo do material `nil_cabelo` de 0,7 para ~3.
 - **Cabelo:** malha única `cabelo`, gradiente por UV (`cabelo.png` + `cabelo_brilho.png`).
+
+## Personagem: DEMÔNIO (coleção `PERSONAGEM_DEMONIO`)
+
+Transformação final do `nilo`. Proporções próprias (não é R6): quadril z 3,2, ombro z 5,75, topo do elmo z ~7,9. Ossos: `raiz`, `quadril`, `tronco`, `cabeca`, `braco_e/d`, `antebraco_e/d`, `perna_e/d`, `canela_e/d`. Mesmos sentidos de giro do protagonista.
+- **Armadura solta:** peças `arm_*` (peito, costas, gola, ombreira, braco, manopla, coxa, joelho, greva, pe, abdome_0..2, cinto, saiote_*, costelas, elmo, viseira), mais `chifre_e/d`, com origem no próprio centro: anime cada uma para montar ou quebrar a armadura. Corpo escuro por baixo: `corpo_*`.
+- **Elmo:** não tem rosto nem cabelo. `olho_e/d` são as chamas no fundo da fenda (material `dem_olho`). Quando o elmo quebrar, troque pelo asset `nilo`.
+- **Peito:** `nucleo` em brasa atrás de `arm_costelas`.
+- **Tridente:** objeto `tridente`, osso `antebraco_d`, origem na empunhadura. No repouso fica na horizontal apontando para a frente; com o antebraço a −78° ele fica em pé, ao lado do corpo.
+- **Brilho:** suba o emissivo de `dem_rocha` (1,1), `dem_brasa` (1,5) e `dem_capa` (1,4) na transformação.
 
 ## Prop: CABELOS DE DESTAQUE (coleção `PROP_CABELOS_DESTAQUE`)
 
