@@ -4,7 +4,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 
 - **Onde está:** PC do Victor `C:\Users\User\Documents\neste_mundo` · GitHub `victorsslima77-code/nesse-mundo` · VM `~/neste_mundo`.
 - **Fonte da verdade:** os scripts Python do Blender. Os `.blend`, o GLB e as texturas são gerados e não vão para o Git.
-- **Atualizado em:** 14/12/2026 (a ração do submarino: `submarino_interior`, `submarino_exterior`, `fabrica_racao`, `cabine_capitao`, `dutos_ventilacao`, `capitao`, `itens_submarino`; antes: o único nível F: `faixa_dourada`, `rocha_redemoinho`; antes: o torneio: `arena_torneio`, `bandeiras_paises`, `corda_bandeiras`; antes: a escotilha: `poco_planeta`, `escotilha_gigante`, `guarda_poco`, `colar_chave`, `bilhete_mae`, `galoes_agua`; antes: o ônibus que voou, correção: `onibus_fuga` (variação com 4 rodas), `onibus_remendado` agora em construção sobre cavaletes, `barreira_quebrada`; antes: `cidade_muralha`, `bunker_patio`, `rampa_skate_improvisada`, `onibus_remendado`, `skate`, `placa_contagem`, `itens_bunker`, `zumbi`, `mecanico`; antes: a escola de magia: `escola_bruxaria`, `capa_vilao`, `itens_escola_magia`; antes: o pior anjo da guarda: `anjo_guarda`, `quarto_infantil`, `diario_anjo`, `mochila`, `prato_comida`, `ponte_desabada`; antes: metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
+- **Atualizado em:** 15/12/2026 (a cidade nas costas da tartaruga: `tartaruga_gigante`, `cidade_casco`, `lanterna_mae`; antes: as casas que flutuam: `ceu_ilhas`, `carro_voador`, `abaixo_nuvens`; antes: a ração do submarino: `submarino_interior`, `submarino_exterior`, `fabrica_racao`, `cabine_capitao`, `dutos_ventilacao`, `capitao`, `itens_submarino`; antes: o único nível F: `faixa_dourada`, `rocha_redemoinho`; antes: o torneio: `arena_torneio`, `bandeiras_paises`, `corda_bandeiras`; antes: a escotilha: `poco_planeta`, `escotilha_gigante`, `guarda_poco`, `colar_chave`, `bilhete_mae`, `galoes_agua`; antes: o ônibus que voou, correção: `onibus_fuga` (variação com 4 rodas), `onibus_remendado` agora em construção sobre cavaletes, `barreira_quebrada`; antes: `cidade_muralha`, `bunker_patio`, `rampa_skate_improvisada`, `onibus_remendado`, `skate`, `placa_contagem`, `itens_bunker`, `zumbi`, `mecanico`; antes: a escola de magia: `escola_bruxaria`, `capa_vilao`, `itens_escola_magia`; antes: o pior anjo da guarda: `anjo_guarda`, `quarto_infantil`, `diario_anjo`, `mochila`, `prato_comida`, `ponte_desabada`; antes: metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
 
 ## Gerar os arquivos (se não existirem na máquina)
 
@@ -175,6 +175,12 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `corda_bandeiras` | `PROP_CORDA_BANDEIRAS` | Props/Personagem | Corda feita de 8 bandeiras torcidas e amarradas (um material por pano, mesmas texturas das `bandeiras_paises`): `corda_esticada` (x 0 a 30, z 0, raio 0,24; estique em X) com nós `corda_no_1..7` a cada 3,75, e `corda_solta` (em S no chão, y 3..9, nós na malha) | 30 × 9,7 × 1,1 | `scripts/modelos/corda_bandeiras.py` |
 | `faixa_dourada` | `PROP_FAIXA_DOURADA` | Props/Personagem | Faixa de testa de metal dourado com frisos, emblema em escudo (`faixa_emblema`) e letra S em relevo emissiva (`faixa_s`, material `faixa_s_luz`: 0 apagado / ~3 aceso). No espaço do avatar R6: na testa, z 5,12–5,30 (acima das sobrancelhas), aro r 0,80–0,89, por fora do cabelo `topete`; escudo na frente (y −1,01, z 5,11–5,44). Prenda `faixa_dourada` ao osso `cabeca`; para o vento arrancar, desprenda e anime (seção própria abaixo) | 1,77 × 1,8 × 0,32 | `scripts/modelos/faixa_dourada.py` |
 | `rocha_redemoinho` | `PROP_ROCHA_REDEMOINHO` | Props/Cenario | Rocha preta caída do céu cravada numa cratera no piso: 7 fragmentos Voronoi `rr_frag_0..6` (textura `dark_rock`; faces de corte `rr_veio` roxas emissivas que aparecem como rachaduras brilhantes), núcleo `rr_nucleo` (emissivo roxo), cratera de terra queimada `rr_cratera` (r 9, fundo z −1,2, borda levantada em r 6,4) e lajotas do piso levantadas `rr_lajotas`. Origem no centro da cratera, z 0 = piso (seção própria abaixo) | 18,4 × 18,4 × 7,3 (rocha ~7,5 × 6,5 × 6,5 acima do piso) | `scripts/modelos/rocha_redemoinho.py` |
+| `ceu_ilhas` | `CENARIO_CEU_ILHAS` | Cenarios | Céu das ilhas flutuantes (seção própria abaixo): 11 ilhas de moradia no estilo da referência (tampo de grama com beiral arredondado + cone de rocha escura facetada), padaria das nuvens e barbearia flutuante detalhadas, mansão e festa da Nina, escada de corda escondida e mar de nuvens | ~1000 × 1000, ilhas de z 0 a 215 | `scripts/modelos/ceu_ilhas.py` (+ `_ceu.py`, `_lojas_ceu.py`) |
+| `carro_voador` | `PROP_CARRO_VOADOR` | Props/Veiculos | Carros da escola sem rodas, com 4 turbinas de flutuação (`cv_jato_luz`, chamas `*_chama_*` com origem no bocal), em 4 cores (`carro_voador_0..3`, x = 0, 20, 40, 60) + `lata_velha` (x 90): verde desbotado com ferrugem, amassados, porta de primer, marcador de combustível (`lv_ponteiro`: gire em X de +0,9 cheio a −0,9 vazio) e luz `lv_alerta` (`lv_alerta_luz`). Frente +X | 14 × 6 × 6 cada | `scripts/modelos/carro_voador.py` |
+| `abaixo_nuvens` | `CENARIO_ABAIXO_NUVENS` | Cenarios | Chão sob as nuvens (seção própria abaixo): musgo, pedras, moitas, cratera da queda e escadas verticais de corda e madeira descendo do teto de nuvens (z 150) | 600 × 600 | `scripts/modelos/abaixo_nuvens.py` |
+| `tartaruga_gigante` | `CENARIO_TARTARUGA_GIGANTE` | Cenarios | Tartaruga gigante nadando (seção própria abaixo): casco em domo de escudos com faixa de algas e plastrão, pescoço curto caminhável, cabeça com olhos do tamanho de uma casa (pálpebras móveis), nadadeiras, cauda e água de referência transparente | casco 400 × 500 × 75; com cabeça e nadadeiras ≈ 520 × 700 (a água de referência é 3000 × 3000, esconda no three.js) | `scripts/modelos/tartaruga_gigante.py` (+ `_tartaruga.py`) |
+| `cidade_casco` | `CENARIO_CIDADE_CASCO` | Cenarios | Cidade de pescadores sobre o casco da `tartaruga_gigante` (mesma origem, seção própria abaixo): 508 casinhas em anéis, ruas radiais, praça com coreto, farol listrado, mureta, portão com a placa da regra, escadaria e escada de corda até o pescoço, postes, árvores, píeres com barcos | 470 × 507 × 116 | `scripts/modelos/cidade_casco.py` (+ `_tartaruga.py`) |
+| `lanterna_mae` | `PROP_LANTERNA_MAE` | Props/Personagem | Lanterna antiga de latão e vidro âmbar da mãe: luz interna emissiva `lanterna_luz` (acesa ≈ 5,0, apagada ≈ 0,5), alça em arco; `lanterna_pega` marca a mão. Origem no centro da base | 0,8 × 0,8 × 1,7 | `scripts/modelos/lanterna_mae.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -759,3 +765,76 @@ Sala x ±15, y ±12, z 0..13; vigias na parede y −12. `console` em arco, `pain
 ## Cenário: DUTOS DE VENTILAÇÃO (coleção `CENARIO_DUTOS_VENTILACAO`)
 
 Vão x ±1,8, z 0..3, reto de y −20 a 20 + curva para +X; grades `duto_grade_<k>` em y −12/0/12 com `duto_luz_baixo_<k>` (z −3), `duto_grade_fim` (20, 22). Avatar engatinhando: gire o grupo ~1,3 rad em X e suba ~1.
+
+
+## Cenário: CÉU DAS ILHAS (coleção `CENARIO_CEU_ILHAS`)
+
+Cidade de ilhas flutuantes sobre um mar de nuvens: quanto mais rica a família, maior e mais alta a ilha. Ilhas feitas por `ilha_ref()` (`_ceu.py`), no estilo da referência do episódio: tampo plano de grama viva com beiral arredondado, cone de rocha escura facetada (sombreamento chapado), pontas penduradas e moitas no beiral. Texturas recoloridas por paleta (`biblioteca/texturas/ceu_ilhas/`, geradas pelo script). Frente de tudo para −Y.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Ilha do Léo (a menor) | `ilha_leo` centro (0, 0), r 15, topo z 0 | Casinha de madeira 11 × 8 (`leo_casa_*`, porta em (2, −1), janelas `ci_janela_luz`), uma árvore; `vaga_lata_velha` (−5, −7,5); `slot_leo_casa_porta` |
+| Ilhas da cidade | `ilha_1`..`ilha_9`: (−72, 70, 22) r 20 → (−152, 382, 190) r 46 | Casas e árvores da escola (escala 0,45–0,62), poste |
+| Padaria das nuvens | `ilha_padaria` (−122, 118), r 27, topo z 48 | Sobrado creme com base de tijolo, vitrine quadriculada com prateleiras de pães, croissants e baguetes, bolo, porta de vidro com "ABERTO", toldo listrado com bambinela, letreiro "PADARIA DAS NUVENS", placa redonda do pão, luminárias, mesas bistrô, lousa "PÃO QUENTINHO", vasos, caixotes; `vaga_padaria` (−123, 101, 48) |
+| Barbearia flutuante | `ilha_barbearia` (142, 128), r 25, topo z 66 | Fachada azul-marinho com frisos, letreiro vinho "BARBEARIA FLUTUANTE", vitrine com letras douradas, 2 cadeiras de couro, espelhos, frascos, piso xadrez, poste de barbeiro, placa da tesoura, toldo vinho, banco; `vaga_barbearia` (143, 113, 66) |
+| Ilha da Nina (a maior) | `ilha_nina` (0, 432), r 75, topo z 215 | Mansão (`mansao_*`, frente em y 440, pórtico com 6 colunas, janelas `ci_janela_luz`), terraço da festa y 388–432 (`festa_mesa_*`, `festa_cordao_*` com `ci_lampada_luz`), mureta na borda da frente com vão; `vaga_mansao_0..3` |
+| Escada escondida | `escada_nina_*` na borda da frente (ângulo −96°), de z −60 até 215; `escada_nina_topo` no alto; `slot_nina_borda` | Duas cordas (`ci_corda`) + degraus de madeira a cada 0,95; estacas na borda |
+| Mar de nuvens | `mar_nuvens_base` z −48 + `nuvem_*` (z −46 a −26) | |
+
+Câmeras (`CAM_CEU_ILHAS`): `cam_ci_quadro0`, `cam_ci_cidade`, `cam_ci_padaria`, `cam_ci_barbearia`, `cam_ci_festa`, `cam_ci_borda_nina`. Sólidos: `ilha_*` (tampo em z do topo), `*_casa_*`, `mansao_*`, `padaria_*` e `barbearia_*` (prédios), `nina_mureta`, `festa_mesa_*`. À noite, suba o emissivo de `ci_janela_luz`, `ci_lampada_luz` e `lj_luminaria_luz` no three.js.
+
+## Cenário: DEBAIXO DAS NUVENS (coleção `CENARIO_ABAIXO_NUVENS`)
+
+O chão esquecido sob as nuvens, para cenas de noite (lua e névoa no three.js). Origem no pé da escada da Nina, chão em z 0 (plano num raio de ~22, depois ondula ±4).
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Terreno de musgo | `an_terreno` 600 × 600 | Textura `forest_floor` recolorida para musgo |
+| Escada da Nina | `escada_nina_*` em (0, 0), de z 0 a 165, degraus ao longo de X, frente −Y | Primeiro degrau `escada_nina_degrau0` (z 0,4–0,8) com `degrau_nome_face` (UV 0..1, virada para −Y) para o nome riscado; estacas no chão |
+| Outras escadas | `escada_0..6` espalhadas (r 80–230) | Mesma escada de corda, com balanço diferente |
+| Cratera da queda | `an_cratera` em (16, −12); `vaga_carro_caido` (16, −12, 0,6); `slot_leo_acorda` (10, −14) | Torrões de terra em volta |
+| Pedras e moitas | `an_pedra_*` (musgo em cima), `an_moita_*` | |
+| Teto de nuvens | `an_teto_nuvens` z 158 + `an_nuvem_*` (z 142–156) | |
+
+Câmeras (`CAM_ABAIXO_NUVENS`): `cam_an_chao`, `cam_an_degrau`, `cam_an_aereo`. Sólidos: `an_pedra_*`, `escada_*_degraus`, `escada_nina_degrau0`.
+
+## Cenário: TARTARUGA GIGANTE (coleção `CENARIO_TARTARUGA_GIGANTE`)
+
+A tartaruga cega que carrega a cidade ("A cidade nas COSTAS da tartaruga"). Origem no centro do casco, nariz virado para −Y, linha d'água em z 0 (casco sobe até z 75). Casco elíptico de semieixos x 200 e y 250, mais alto na frente (sobre o pescoço). Texturas de escamas em `biblioteca/texturas/tartaruga/`. Cabeçalho comum com a cidade: `scripts/modelos/_tartaruga.py` (domo `dome_z(x, y)`, escamas).
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Casco `tg_casco` | elipse 200 × 250, topo z 75 | Escudos, faixa de algas na borda e plastrão claro embaixo; `tg_sulcos` (sulcos entre os escudos) e `tg_cracas` |
+| Pescoço `pescoco` | nasce em (0, −180, −6), passa por (0, −278, 8) e chega à cabeça em (0, −345, 26) | Comprimento ≈ 165, caminhável; sai entre a borda do casco e o plastrão |
+| Cabeça `cabeca` | centro (0, −367, 30), meia-medida (40, 60, 32) | Bico, boca (`tg_boca_d/e`), narinas (`tg_narina_d/e`) |
+| Olhos | `olho_d_pivo` (27,8, −394, 40) e `olho_e_pivo` (−27,8, −394, 40), raio 9 | Leitosos (cegos). `olho_*`, `iris_*`, `pupila_*`, `palpebra_sup_*` e `palpebra_inf_*` presos ao pivô: pálpebra fechada = rotação 0; aberta ≈ −1,15 rad (`palpebra_sup_*`) e 0,9 rad (`palpebra_inf_*`) no eixo do pivô |
+| Nadadeiras e cauda | `nadadeira_fd/fe` (frente), `nadadeira_td/te` (trás), `cauda` | Rente à linha d'água (z −5 a −12); anime o remo no three.js |
+| Água de referência `agua_ref` | plano 3000 × 3000 em z ≈ 0 | Transparente (alpha 0,28) para ver a barriga; **esconda no three.js**, o vídeo usa a água animada |
+
+Câmeras (`CAM_TARTARUGA_GIGANTE`): `cam_tg_aerea` (−460, −720, 320), `cam_tg_borda` (45, −232, 44) olhando o pescoço, `cam_tg_pescoco` (6, −262, 34), `cam_tg_olho` (61,8, −416, 50) perto do olho direito, `cam_tg_mar` (−380, −330, 6) rente à água, `cam_tg_agua` (−330, −60, 60) olhando para baixo através da água.
+
+Pontos bons para personagens: o pescoço (topo em z ≈ 8 a 26, vindo da escada de corda do patamar em (0, −255, 30,4) até a testa em (0, −345, 26)); a ponta do focinho para o clímax, de frente para o olho. Sólidos para colisão: `tg_casco`, `pescoco`, `cabeca`. Para a luz da lanterna acordar o olho: abra `palpebra_sup_*` e `palpebra_inf_*` e suba o emissivo da íris no three.js.
+
+## Cenário: CIDADE NO CASCO (coleção `CENARIO_CIDADE_CASCO`)
+
+Vila de pescadores que cobre quase todo o casco da `tartaruga_gigante` (carregue os dois juntos, mesma origem; o chão da cidade fica 0,25 acima do domo). 508 casinhas coloridas (`cc_casa`) em anéis, 6 ruas radiais, 72 postes (`cc_poste`), 57 arbustos, árvores da praça. Topo da praça/farol perto de z 74,5.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Praça do topo | em torno de (0, 0, 75) | Coreto (`coreto_*`, 8 colunas), 6 bancos (`cc_banco`), 6 árvores (`cc_arvore_praca`), flores |
+| Farol | na praça, topo ≈ z 74,5 + torre | `farol_*`: base, 6 faixas listradas, varanda, parapeito, lanterna, teto |
+| Muralha de casas | anéis em 21% a 83,5% do raio do casco | Telhados em ardósia (`cc_telhados*`), molduras, janelas luminosas (`cc_janelas`; suba o emissivo à noite) |
+| Mureta `mureta` | borda da cidade (t 0,88) | Com vão no portão |
+| Portão | (0, −219,8, 49,9), vão x ±7,5 | `portao_pilar_*`, `portao_folha_d/e` (origem na dobradiça em x ±6,6, y −219,8; fechada = rotação Z 0, gire para abrir), `portao_ripa_*`; placa de madeira `placa_regra` acima |
+| Placa da regra `placa_regra_face` | face +Y, lida de dentro da cidade, z 59,8 a 63 | UV 0..1: escreva o texto da regra no three.js (canvas/textura) |
+| Escadaria e patamar | do portão até a borda da frente; `patamar` z 30,0; `slot_patamar` (0, −255, 30,4) | Com `corrimao_d/e` |
+| Escada de corda `escada_pescoco_*` | de (0, −260,5, 25,5) até o pescoço | `escada_pescoco_corda_d/e` + `escada_pescoco_degraus`; balança no three.js |
+| Píeres e barcos | borda da cidade, junto à linha d'água | `piers`, 12 `barco_*` |
+
+Câmeras (`CAM_CIDADE_CASCO`): `cam_cc_aerea` (−330, −520, 260), `cam_cc_praca` (12, −36, 79,3), `cam_cc_rua` (92,3, 68,8, 67,2), `cam_cc_portao` (5, −203,8, 58,9) olhando o portão, `cam_cc_quadro0` (9, −241,8, 51,9) de baixo para o portão. Slots: `slot_portao_dentro` (0, −213,8, 52,1), `slot_patamar` (0, −255, 30,4).
+
+Pontos bons para personagens: ruas radiais e praça (z do chão = `dome_z` + 0,25), diante do portão (y −213 a −225, z ≈ 52), escadaria e patamar. Sólidos para colisão: `cc_casa*`, `cc_telhados*`, `coreto_*`, `farol_*`, `mureta`, `portao_*`, `cc_banco*`, `cc_poste*`. **Peso:** o GLB tem ≈ 69 MB (508 casas); no three.js carregue uma vez e use só as câmeras/regiões necessárias.
+
+## Prop: LANTERNA DA MÃE (coleção `PROP_LANTERNA_MAE`)
+
+Lanterna de latão com vidro âmbar (`lanterna_vidro`), pavio (`lanterna_pavio`), pé, tampa, rebites e alça em arco. Origem no centro da base, altura ≈ 1,7 (avatar ≈ 5,3 de altura: cabe na mão). `lanterna_pega` (0, 0, 1,7) é onde a mão segura. Luz: material `lanterna_luz` (emissivo 5,0 acesa, ≈ 0,5 apagada); no three.js ponha uma `PointLight` âmbar no centro (≈ z 0,8) e anime a intensidade (apagar quando Léo esconde a lanterna).
