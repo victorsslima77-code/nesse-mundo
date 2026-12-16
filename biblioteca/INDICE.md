@@ -211,6 +211,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `rocha_profecia` | `PROP_ROCHA_PROFECIA` | Props/Cenario | Monólito entalhado com a profecia (herói caindo, demônio, vila, textos em português). `rocha_profecia` (material `rp_entalhe`: suba o emissivo de 0 para ~2–3 para acender o texto escondido), `rocha_fixos` (pedras, capim) e tufos soltos `musgo_00`… que tapam o fim do texto (z 3–7,5, face em y −3,5), com origem no próprio centro: encolha e escureça para queimar | ~20 × 13 × 23 | `scripts/modelos/rocha_profecia.py` (+ `rocha_profecia_texturas.py`, `_medieval.py`) |
 | `casinha_heroi` | `CENARIO_CASINHA_HEROI` | Cenarios | Casinha de taipa e palha por fora e por dentro (cômodo 20 × 16, piso z 0,5, porta para −Y). Esconder/animar: `cas_teto`, `cas_parede_frente/tras/e/d`, `cas_porta` (origem na dobradiça), `cas_cama_1`, `cas_cama_2` (segunda cama), `cas_riscos` (contagem dos dias na parede de trás), `cas_fogo`, `cas_lareira` (7,2, 6,8), `cas_moveis` (mesa em x 2,6–7,4, y −3,1–0,5), `cas_tapete` (−2, −2,8). Câmeras `cam_cas_fora`, `cam_cas_interior`, `cam_cas_camas`. Sólidos: paredes, camas, móveis, lareira | ~28 × 26 × 23 | `scripts/modelos/casinha_heroi.py` (+ `casinha_heroi_texturas.py`, `_medieval.py`) |
 | `vila_profecia` | `CENARIO_VILA_PROFECIA` | Cenarios | Vila medieval verde de dia: praça de pedra, igreja com sino, 18 casas claras de palha, poço, barracas, milharal, colinas e bosques 360° (seção própria abaixo) | 2880 × 2880 (chão plano até r ~150) | `scripts/modelos/vila_profecia.py` (+ `_medieval.py`, `_avatar_r6.py`) |
+| `monstro_voador` | `PERSONAGEM_MONSTRO_VOADOR` | Personagens | Criatura humanoide alada gigante: pele oliva-escura/terracota fosca, crânio com 5 cristas ósseas, olhos amarelos emissivos (`olho_e/d`, material `mv_olho`), garras e asas de morcego articuladas em 2 segmentos (`asa_e/d` + `asa_ponta_e/d`) com esqueleto completo `rig_monstro_voador` (seção própria abaixo) | 37,67 × 6,62 × 26,87 (corpo até z 17,1) | `scripts/modelos/monstro_voador.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -933,6 +934,13 @@ Origem no centro da ponte, entre as pontas das folhas; piso da pista em z = 0. A
 | `cam_plv_agua` | (8, −18, −5,5) → (0, 0, 6) | 20 mm | Por baixo da folha, de perto da água |
 
 Pontos bons para personagens: pista e calçadas da avenida (z 0 / 0,35), sobre as folhas (z 0 com a ponte fechada; com a folha erguida, a ponta sobe até z ≈ 28), calçada do cais (z 0,5 a 1, atrás do gradil). Sólidos para colisão: `plv_folha_*` (use a OBB de cada peça da viga antes de juntar, ou a caixa da folha inteira), `plv_pilar_*`, `plv_torre_*`, `plv_cancela_*` e postes, `plv_semaforo_*`, `plv_aviso_*`, `plv_gradil_cais_*`, `plv_predio_*`, `plv_postes`, `plv_arvores_tronco`, `plv_canteiros`.
+
+## Personagem: MONSTRO VOADOR (coleção `PERSONAGEM_MONSTRO_VOADOR`)
+
+Criatura humanoide alada gigante (~3,2× a altura do avatar; corpo em pé até z 17,1, pontas das asas até z 26,87, envergadura 37,67). Origem entre os pés em z = 0, frente para −Y.
+- **Esqueleto `rig_monstro_voador`:** `raiz` → `quadril` (z 7,6) → `tronco` (z 7,8→13,6) → `cabeca` (z 13,6→17,1); `braco_e/d` → `antebraco_e/d`; `perna_e/d` → `canela_e/d`; `asa_e/d` (ombro z 12,45 → pulso z 19,0) → `asa_ponta_e/d` (pulso → ponta z 26,8).
+- **Peças:** `pelvis`, `tronco`, `peito_ventre`, `dorso_cristas`, `cabeca`, `olho_e`, `olho_d`, `braco_e/d`, `antebraco_e/d`, `perna_e/d`, `canela_e/d`, `asa_e/d`, `asa_ponta_e/d`.
+- **Materiais controláveis:** `mv_olho` (emissivo amarelo 4,0 — suba para brilho intenso nas nuvens ou no reflexo do espelho); `mv_asa_membrana` (dupla face). Para mergulho de ataque, dobre `asa_e/d` para trás e feche `asa_ponta_e/d`.
 
 ## Cenário: PRAIA DETALHADA (coleção `CENARIO_PRAIA_DETALHADA`)
 
