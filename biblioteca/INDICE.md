@@ -192,6 +192,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `milho` | `PROP_MILHO` | Props/Personagem | `milho_cru` (com palha), `milho_espeto_cru` e `milho_assado` (tostado); origem no ponto de pegada, espiga para +Z (zere a posição X, que vem espaçada) | espiga ~0,6 × 2,2 | `scripts/modelos/milho.py` |
 | `rocha_profecia` | `PROP_ROCHA_PROFECIA` | Props/Cenario | Monólito entalhado com a profecia (herói caindo, demônio, vila, textos em português). `rocha_profecia` (material `rp_entalhe`: suba o emissivo de 0 para ~2–3 para acender o texto escondido), `rocha_fixos` (pedras, capim) e tufos soltos `musgo_00`… que tapam o fim do texto (z 3–7,5, face em y −3,5), com origem no próprio centro: encolha e escureça para queimar | ~20 × 13 × 23 | `scripts/modelos/rocha_profecia.py` (+ `rocha_profecia_texturas.py`, `_medieval.py`) |
 | `casinha_heroi` | `CENARIO_CASINHA_HEROI` | Cenarios | Casinha de taipa e palha por fora e por dentro (cômodo 20 × 16, piso z 0,5, porta para −Y). Esconder/animar: `cas_teto`, `cas_parede_frente/tras/e/d`, `cas_porta` (origem na dobradiça), `cas_cama_1`, `cas_cama_2` (segunda cama), `cas_riscos` (contagem dos dias na parede de trás), `cas_fogo`, `cas_lareira` (7,2, 6,8), `cas_moveis` (mesa em x 2,6–7,4, y −3,1–0,5), `cas_tapete` (−2, −2,8). Câmeras `cam_cas_fora`, `cam_cas_interior`, `cam_cas_camas`. Sólidos: paredes, camas, móveis, lareira | ~28 × 26 × 23 | `scripts/modelos/casinha_heroi.py` (+ `casinha_heroi_texturas.py`, `_medieval.py`) |
+| `vila_profecia` | `CENARIO_VILA_PROFECIA` | Cenarios | Vila medieval verde de dia: praça de pedra, igreja com sino, 18 casas claras de palha, poço, barracas, milharal, colinas e bosques 360° (seção própria abaixo) | 2880 × 2880 (chão plano até r ~150) | `scripts/modelos/vila_profecia.py` (+ `_medieval.py`, `_avatar_r6.py`) |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -228,6 +229,22 @@ Transformação final do `nilo`. Proporções próprias (não é R6): quadril z 
 - **Peito:** `nucleo` em brasa atrás de `arm_costelas`.
 - **Tridente:** objeto `tridente`, osso `antebraco_d`, origem na empunhadura. No repouso fica na horizontal apontando para a frente; com o antebraço a −78° ele fica em pé, ao lado do corpo.
 - **Brilho:** suba o emissivo de `dem_rocha` (1,1), `dem_brasa` (1,5) e `dem_capa` (1,4) na transformação.
+
+## Cenário: VILA DA PROFECIA (coleção `CENARIO_VILA_PROFECIA`)
+
+Norte = +Y. Chão em z 0 (praça em z 0,16). Encaixes (empties): `slot_rocha` (0, 6) para `rocha_profecia`; `slot_casinha` (−96, −84, giro 128°) para `casinha_heroi`; `slot_espantalho` (−70, −84) para `espantalho`.
+| Parte | Onde fica | Detalhes |
+| --- | --- | --- |
+| Praça | r 34, centro (0, 0) | `vp_praca`, `vp_meio_fio`; saídas S, O, L e adro ao norte |
+| Igreja | torre y 62 a 79, nave até y 123, x ±13 | `vp_igreja` (agulha até z ~78), `vp_sino` (origem no eixo, (0, 70,4, 42,4): balance em X) |
+| Casas | anel r ~57 e ao longo das estradas | `casa_dia_0`–`17` |
+| Estradas | sul (0, −33)→(−30, −420), oeste (−33, 0)→, leste (33, 2)→, trilha da casinha (−72, −9)→(−82, −64) | fitas `vp_estrada_*`, `vp_trilha_casinha` |
+| Praça: objetos | `poco_seco` (−21, −12), `vp_carroca` (21, −15), `vp_barraca_1` (25, 9), `vp_barraca_2` (−25, 10) | |
+| Beco | muro baixo `vp_muro_beco` x 26 a 56, y −44 | fardos em (34, −36) |
+| Milharal | x −184 a −134, y −136 a −73 | `vp_milharal`, cercas `vp_cerca_*` |
+| Árvores | `vp_arvores_perto/meio/longe_N` por setor | |
+
+Câmeras: `cam_vp_aerea`, `cam_vp_praca`, `cam_vp_rua`, `cam_vp_casinha`, `cam_vp_milho`. Sólidos: `casa_dia_*`, `vp_igreja`, `poco_seco`, `vp_carroca`, `vp_barraca_*`, `vp_muro_beco`, `vp_fardos`.
 
 ## Prop: CABELOS DE DESTAQUE (coleção `PROP_CABELOS_DESTAQUE`)
 
