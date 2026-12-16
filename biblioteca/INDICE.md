@@ -212,6 +212,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `casinha_heroi` | `CENARIO_CASINHA_HEROI` | Cenarios | Casinha de taipa e palha por fora e por dentro (cômodo 20 × 16, piso z 0,5, porta para −Y). Esconder/animar: `cas_teto`, `cas_parede_frente/tras/e/d`, `cas_porta` (origem na dobradiça), `cas_cama_1`, `cas_cama_2` (segunda cama), `cas_riscos` (contagem dos dias na parede de trás), `cas_fogo`, `cas_lareira` (7,2, 6,8), `cas_moveis` (mesa em x 2,6–7,4, y −3,1–0,5), `cas_tapete` (−2, −2,8). Câmeras `cam_cas_fora`, `cam_cas_interior`, `cam_cas_camas`. Sólidos: paredes, camas, móveis, lareira | ~28 × 26 × 23 | `scripts/modelos/casinha_heroi.py` (+ `casinha_heroi_texturas.py`, `_medieval.py`) |
 | `vila_profecia` | `CENARIO_VILA_PROFECIA` | Cenarios | Vila medieval verde de dia: praça de pedra, igreja com sino, 18 casas claras de palha, poço, barracas, milharal, colinas e bosques 360° (seção própria abaixo) | 2880 × 2880 (chão plano até r ~150) | `scripts/modelos/vila_profecia.py` (+ `_medieval.py`, `_avatar_r6.py`) |
 | `monstro_voador` | `PERSONAGEM_MONSTRO_VOADOR` | Personagens | Criatura humanoide alada gigante: pele oliva-escura/terracota fosca, crânio com 5 cristas ósseas, olhos amarelos emissivos (`olho_e/d`, material `mv_olho`), garras e asas de morcego articuladas em 2 segmentos (`asa_e/d` + `asa_ponta_e/d`) com esqueleto completo `rig_monstro_voador` (seção própria abaixo) | 37,67 × 6,62 × 26,87 (corpo até z 17,1) | `scripts/modelos/monstro_voador.py` |
+| `campo_milho` | `CENARIO_CAMPO_MILHO` | Cenarios | Campo de milho extenso com clareira central gramada, estrada de terra, 1.436 pés de milho altos (7,2–9,2), 1.062 tufos 3D de grama, `espantalho` e 92 árvores + 18 arbustos detalhados reaproveitados da biblioteca (`arvores_lib.py`), celeiro vermelho, silo, moinho, cercas, fardos de feno e colinas verdes 360° (seção própria abaixo) | 1760 × 1760 (miolo plano 300 × 300) | `scripts/modelos/campo_milho.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -941,6 +942,23 @@ Criatura humanoide alada gigante (~3,2× a altura do avatar; corpo em pé até z
 - **Esqueleto `rig_monstro_voador`:** `raiz` → `quadril` (z 7,6) → `tronco` (z 7,8→13,6) → `cabeca` (z 13,6→17,1); `braco_e/d` → `antebraco_e/d`; `perna_e/d` → `canela_e/d`; `asa_e/d` (ombro z 12,45 → pulso z 19,0) → `asa_ponta_e/d` (pulso → ponta z 26,8).
 - **Peças:** `pelvis`, `tronco`, `peito_ventre`, `dorso_cristas`, `cabeca`, `olho_e`, `olho_d`, `braco_e/d`, `antebraco_e/d`, `perna_e/d`, `canela_e/d`, `asa_e/d`, `asa_ponta_e/d`.
 - **Materiais controláveis:** `mv_olho` (emissivo amarelo 4,0 — suba para brilho intenso nas nuvens ou no reflexo do espelho); `mv_asa_membrana` (dupla face). Para mergulho de ataque, dobre `asa_e/d` para trás e feche `asa_ponta_e/d`.
+
+## Cenário: CAMPO DE MILHO (coleção `CENARIO_CAMPO_MILHO`)
+
+Campo de milho rural aberto com clareira central e estrada de terra ao longo de Y (origem `(0, 0, 0)` no centro da clareira, chão plano `z = 0` até `r ≈ 140`, frente `−Y`). Reaproveita o `espantalho` de `biblioteca/espantalho.blend` e as árvores/arbustos detalhados de `scripts/arvores_lib.py` (`arvore_a..d`, `_longe`, `arbusto`).
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Clareira central | centro `(0, 0)`, terra `r ≈ 13,5` + anel de grama `r 13,5..22` | `cm_clareira_piso`, `cm_terreno_centro`, `cm_tufos_grama` (1.062 tufos 3D) |
+| Estrada de terra | ao longo de Y (`y −220..220`), largura ~10,4 com acostamento de grama | `cm_estrada_principal`, cercas `cm_cercas` em `x ≈ ±9,2`, postes `cm_postes` |
+| Espantalho | `(11, 14, 0,15)`, rotação −22° | `slot_espantalho` + `cm_espantalho_pivo` (`espantalho` reaproveitado da biblioteca) |
+| Milharal | 4 quadrantes `cm_milharal_ne/no/se/so` até `r ≈ 114` | 1.436 pés de milho altos (`z 7,2..9,2`) com folhas, espigas e pendões |
+| Celeiro e silo | celeiro `(-54, 72, 0)` (26 × 32 × 25), silo `(-70,5, 80, 0)` (h 31) | `cm_celeiro`, `cm_silo` |
+| Moinho e fardos | moinho `(62, 82, 0)` (h 34), fardos em `(-20, 13)` e `(19, -12,5)` | `cm_moinho`, `cm_fardos` |
+| Bosque e colinas | 92 árvores (`arv_*`) + 18 arbustos (`arb_*`) + `cm_colinas` até `r ≈ 880` | Versões completas até `r 155`, `_longe` no fundo |
+
+Câmeras (`CAM_CAMPO_MILHO`): `cam_cm_aerea`, `cam_cm_estrada`, `cam_cm_clareira`, `cam_cm_espantalho`, `cam_cm_ceu`.
+Pontos bons para personagens: toda a clareira central (`r < 18`, evitando o espantalho em `(11, 14)`), estrada de terra (`|x| < 5`), pátio diante do celeiro. Sólidos para colisão: `cm_celeiro`, `cm_silo`, `cm_cercas`, `cm_fardos`, `cm_moinho`, `cm_postes`, `cm_espantalho_pivo` (e `espantalho`), `arv_*` (troncos).
 
 ## Cenário: PRAIA DETALHADA (coleção `CENARIO_PRAIA_DETALHADA`)
 
