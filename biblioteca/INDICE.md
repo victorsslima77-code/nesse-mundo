@@ -214,6 +214,8 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `monstro_voador` | `PERSONAGEM_MONSTRO_VOADOR` | Personagens | Criatura humanoide alada gigante: pele oliva-escura/terracota fosca, crânio com 5 cristas ósseas, olhos amarelos emissivos (`olho_e/d`, material `mv_olho`), garras e asas de morcego articuladas em 2 segmentos (`asa_e/d` + `asa_ponta_e/d`) com esqueleto completo `rig_monstro_voador` (seção própria abaixo) | 37,67 × 6,62 × 26,87 (corpo até z 17,1) | `scripts/modelos/monstro_voador.py` |
 | `campo_milho` | `CENARIO_CAMPO_MILHO` | Cenarios | Campo de milho extenso com clareira central gramada, estrada de terra, 1.436 pés de milho altos (7,2–9,2), 1.062 tufos 3D de grama, `espantalho` e 92 árvores + 18 arbustos detalhados reaproveitados da biblioteca (`arvores_lib.py`), celeiro vermelho, silo, moinho, cercas, fardos de feno e colinas verdes 360° (seção própria abaixo) | 1760 × 1760 (miolo plano 300 × 300) | `scripts/modelos/campo_milho.py` |
 | `espelho_avo` | `PROP_ESPELHO_AVO` | Props/Personagem | Espelho retangular laranja clássico brasileiro com cantos arredondados e argolinha no topo: vidro refletor plano (`esp_vidro`), 3 arranhões fundos de garra na borda superior direita (`esp_arranhoes`), rachadura no vidro (`esp_rachadura`), fundo de madeira e alças de couro + pega nas costas (`esp_costas_alcas`). Centro em z 1,85, frente refletora −Y | 2,60 × 0,75 × 3,88 | `scripts/modelos/espelho_avo.py` |
+| `sala_maquina` | `CENARIO_SALA_MAQUINA` | Cenarios | Sala da máquina na torre velha da ponte: SELETOR MESTRE gigante em forma de tampa de pote, engrenagens, tubos de energia, painel com alavanca, varanda e alçapão com escada (seção própria abaixo) | 32 × 24 × 20 (+ varanda e poço) | `scripts/modelos/sala_maquina.py` |
+| `coco_gelado` | `PROP_COCO_GELADO` | Props/Personagem | Coco verde com a tampa cortada, polpa, água, canudo listrado dobrado (`cg_canudo`), sombrinha de papel (`cg_sombrinha`) e gotas. Origem na base; cabe na mão | Ø 1,25 × 2,3 | `scripts/modelos/coco_gelado.py` |
 
 ## Personagem: PROTAGONISTA (coleção `PERSONAGEM_PROTAGONISTA`)
 
@@ -987,3 +989,21 @@ Câmeras (`CAM_PRAIA_DETALHADA`, posição → alvo): `cam_areia` (−70, −14,
 Pontos bons para personagens: areia em volta de (10, −31), beira d'água, calçadão (z 4,9), deck do quiosque. Sólidos para colisão: `*_tronco`, `guarda_sol*_poste`, `cadeira*`, `isopor*`, `castelo_*`, `barco_*`, `mesa*`, `quiosque_corpo`, `torre_salva_vidas`, `rede_volei`, `pedra_*`, `calcadao`, `banco*`, `poste*`, `veic*`, `predio_*`.
 
 **Peso:** GLB de ≈ 28 MB e 2,17 milhões de triângulos; junte as malhas por material e desligue a sombra da mata. No Blender do notebook (Intel UHD) o render trava: revise pelo three.js. As texturas de `biblioteca/texturas/praia_d/` estão no Git, derivadas de fotos Poly Haven (CC0) por `praia_detalhada_texturas.py`. A onda gigante não faz parte do cenário.
+
+## Cenário: SALA DA MÁQUINA (coleção `CENARIO_SALA_MAQUINA`)
+
+Interior da torre velha da ponte (episódio "O seletor travado: o filme"). Origem no centro do piso; paredes em x ±16 e y ±12, pé-direito 20. O seletor fica no fundo (+Y), virado para −Y.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Seletor mestre `sm_roda` | centro (0, 7,4, 8,6), raio 5,6 | Origem no centro, gira em Y (Z no three.js); filhos `sm_roda_caneluras`, `sm_roda_pegas`, `sm_roda_marca`. `sm_coroa` (engrenagem r 6,6, y 10,4) gira junto |
+| Tela `sm_tela` | (0, 7,1, 8,6), raio 2,5 | UV 0..1 virado para −Y: número em canvas. LEDs `sm_led_1..12` (um material por LED, 11–12 vermelhos) |
+| Engrenagens `sm_eng_0..3` | y 10,4; raios 3,4 / 2,2 / 2,6 / 3,8 | Origem no eixo; giram ao contrário da coroa, na razão dos raios |
+| Tubos de energia | x ±14,2, y 1 / 4,5 / 8, z 2,3 a 12,9 | Miolo emissivo `sm_tubo_luz_0..5` com origem na base: escale na altura para encher |
+| Tablado | x ±8, y 1,4 a 12, topo z 1,6 | 3 degraus a partir de y 0; personagens em y ≈ 5 alcançam o aro |
+| Painel `sm_painel` | x −13,2 a −7,2, y −4,6 a −1,6, até z 4,4 | `sm_alavanca` com pivô em (−9,6, −3,3, 3,8): gire em X de −0,6 a 0,6 |
+| Varanda `sm_varanda` | x ±5, y −17,5 a −12,8, z 0 | Porta aberta no vão central (x ±3,2); guarda-corpo até z 3,4 |
+| Alçapão | vão x 9 a 15, y −10,5 a −4,5 | `sm_degrau_0..8` descem para −X; guarda-corpo em volta |
+| Outros | caixotes (5,6, −9,6), (−5,6, −10), (−14, −10,2); barris (−14,6, −6,6), (−12,6, −7,2); contrapesos (−7,2, 0,2) e (7,2, −1,2) a partir de z 9,8 | Lâmpadas `sm_lampada_*` em z 14,25 |
+
+Câmeras (`CAM_SALA_MAQUINA`): `cam_sm_geral`, `cam_sm_frontal`, `cam_sm_tablado`, `cam_sm_varanda`, `cam_sm_alto`. Sólidos: `sm_tablado_*`, `sm_painel`, `sm_roda`, `sm_mancal_*`, `sm_tubo_base_*`, `sm_tubo_vidro_*`, `sm_caixote_*`, `sm_barril_*`, `sm_alcapao_gradil`, `sm_contrapeso_*`, paredes `sm_frente_*`, `sm_lado_*`, `sm_parede_fundo`.
