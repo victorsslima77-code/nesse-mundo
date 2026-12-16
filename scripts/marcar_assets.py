@@ -1,8 +1,9 @@
 """Marca os props da escola como assets (usado pela exportação glTF; build_library.py faz o mesmo com IDs fixos)."""
 exec(open(LIB, encoding="utf-8").read())
-ITENS = [("arvore_a", "Props/Natureza", "Árvore estilo brócolis"), ("arvore_b", "Props/Natureza", "Árvore estilo brócolis"),
-         ("arvore_c", "Props/Natureza", "Árvore estilo brócolis grande"), ("arvore_d", "Props/Natureza", "Árvore estilo brócolis pequena"),
-         ("arbusto", "Props/Natureza", "Arbusto"), ("banco", "Props/Mobiliario", "Banco de praça"),
+ITENS = [("arvore_a", "Props/Natureza", "Árvore redonda, copa em tufos com folhas 3D"), ("arvore_b", "Props/Natureza", "Árvore alta verde-clara, folhas 3D"),
+         ("arvore_c", "Props/Natureza", "Árvore grande e aberta, galhos à vista, folhas 3D"), ("arvore_d", "Props/Natureza", "Árvore pequena, folhas 3D"),
+         *[(f"arvore_{k}_longe", "Props/Natureza", f"Versão leve da arvore_{k}, para fundos e florestas") for k in "abcd"],
+         ("arbusto", "Props/Natureza", "Arbusto com folhas 3D"), ("banco", "Props/Mobiliario", "Banco de praça"),
          ("poste", "Props/Mobiliario", "Poste com globo"), ("onibus", "Props/Veiculos", "Ônibus escolar amarelo"),
          ("janela_a", "Construcoes/Detalhes", "Janela de escola com desenhos"),
          ("janela_b", "Construcoes/Detalhes", "Janela de escola com desenhos"),

@@ -215,4 +215,9 @@ for k in range(700):
         continue
     instance("arv_b", TR[rnd.randrange(4)], (x, y, 0), rnd.uniform(0, 6.3), rnd.uniform(0.75, 1.2), B)
 
+# fundo do bairro (longe da rua da escola): versão leve das árvores
+for o in B.objects:
+    if o.name.split(".")[0] in ("arv", "arv_b") and not (abs(o.location.x) <= 200 and -80 <= o.location.y <= 80):
+        o.instance_collection = bpy.data.collections[o.instance_collection.name + "_longe"]
+
 result = {"n": len(B.objects)}

@@ -4,7 +4,7 @@ Leia este arquivo antes de construir qualquer cena. Ele diz o que já existe, on
 
 - **Onde está:** PC do Victor `C:\Users\User\Documents\neste_mundo` · GitHub `victorsslima77-code/nesse-mundo` · VM `~/neste_mundo`.
 - **Fonte da verdade:** os scripts Python do Blender. Os `.blend`, o GLB e as texturas são gerados e não vão para o Git.
-- **Atualizado em:** 15/12/2026 (a cidade nas costas da tartaruga: `tartaruga_gigante`, `cidade_casco`, `lanterna_mae`; antes: as casas que flutuam: `ceu_ilhas`, `carro_voador`, `abaixo_nuvens`; antes: a ração do submarino: `submarino_interior`, `submarino_exterior`, `fabrica_racao`, `cabine_capitao`, `dutos_ventilacao`, `capitao`, `itens_submarino`; antes: o único nível F: `faixa_dourada`, `rocha_redemoinho`; antes: o torneio: `arena_torneio`, `bandeiras_paises`, `corda_bandeiras`; antes: a escotilha: `poco_planeta`, `escotilha_gigante`, `guarda_poco`, `colar_chave`, `bilhete_mae`, `galoes_agua`; antes: o ônibus que voou, correção: `onibus_fuga` (variação com 4 rodas), `onibus_remendado` agora em construção sobre cavaletes, `barreira_quebrada`; antes: `cidade_muralha`, `bunker_patio`, `rampa_skate_improvisada`, `onibus_remendado`, `skate`, `placa_contagem`, `itens_bunker`, `zumbi`, `mecanico`; antes: a escola de magia: `escola_bruxaria`, `capa_vilao`, `itens_escola_magia`; antes: o pior anjo da guarda: `anjo_guarda`, `quarto_infantil`, `diario_anjo`, `mochila`, `prato_comida`, `ponte_desabada`; antes: metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
+- **Atualizado em:** 16/12/2026 (árvores detalhadas: `arvore_a..d`, `arbusto` e versões `_longe`; antes: a cidade nas costas da tartaruga: `tartaruga_gigante`, `cidade_casco`, `lanterna_mae`; antes: as casas que flutuam: `ceu_ilhas`, `carro_voador`, `abaixo_nuvens`; antes: a ração do submarino: `submarino_interior`, `submarino_exterior`, `fabrica_racao`, `cabine_capitao`, `dutos_ventilacao`, `capitao`, `itens_submarino`; antes: o único nível F: `faixa_dourada`, `rocha_redemoinho`; antes: o torneio: `arena_torneio`, `bandeiras_paises`, `corda_bandeiras`; antes: a escotilha: `poco_planeta`, `escotilha_gigante`, `guarda_poco`, `colar_chave`, `bilhete_mae`, `galoes_agua`; antes: o ônibus que voou, correção: `onibus_fuga` (variação com 4 rodas), `onibus_remendado` agora em construção sobre cavaletes, `barreira_quebrada`; antes: `cidade_muralha`, `bunker_patio`, `rampa_skate_improvisada`, `onibus_remendado`, `skate`, `placa_contagem`, `itens_bunker`, `zumbi`, `mecanico`; antes: a escola de magia: `escola_bruxaria`, `capa_vilao`, `itens_escola_magia`; antes: o pior anjo da guarda: `anjo_guarda`, `quarto_infantil`, `diario_anjo`, `mochila`, `prato_comida`, `ponte_desabada`; antes: metade chuva metade sol: `cidade_chuva_sol`, `torre_clima`, `prefeito`, `balde_furado`, `guarda_chuva`, `garrafa_agua`; antes: jogador dois: controle de videogame, bandeira de chegada, fase de lava e fase do castelo; antes: cabelos de destaque; antes: o botão de avançar: pai, botão, carrinho e pista de bate-bate, sala de estar, sala de aula, consultório; antes: dois reinos; antes: vila na neve, castelo do rei, montanha nevada, gigante de neve e rei; antes: protagonista + kit de expressões; praia, esportes, figurante e casco de tartaruga).
 
 ## Gerar os arquivos (se não existirem na máquina)
 
@@ -67,13 +67,30 @@ Pontos bons para personagens: calçada em frente ao portão (y 14 a 22, z 0,55),
 
 | Catálogo | Assets |
 | --- | --- |
-| Props/Natureza | `arvore_a`, `arvore_b`, `arvore_c` (grande), `arvore_d` (pequena), `arbusto` |
+| Props/Natureza | `arvore_a` (redonda), `arvore_b` (alta, verde-clara), `arvore_c` (grande e aberta), `arvore_d` (pequena), `arbusto`; versões leves `arvore_a_longe` a `arvore_d_longe` (ver "Árvores detalhadas") |
 | Props/Mobiliario | `banco`, `poste` |
 | Props/Veiculos | `onibus` (escolar amarelo), `carro0` a `carro4` (vermelho, azul, branco, cinza, verde) |
 | Construcoes/Casas | `casa_0` a `casa_7` (sobrado com varanda ou térrea com garagem; 5 cores de madeira) |
 | Construcoes/Detalhes | `janela_a`, `janela_b`, `janela_c` |
 | Ambiente | `Ceu_Dia_Nuvens` (mundo HDRI) |
 | Cenarios/Cameras | `Cameras` |
+
+### Árvores detalhadas (16/12/2026)
+
+Geradas por `scripts/arvores_lib.py` (chamado por `assets.py`). Tronco curvo com raízes e galhos até os tufos; copa em tufos "brócolis" coberta de folhas 3D com nervuras; tons escuros embaixo e claros em cima. Textura própria `biblioteca/texturas/arvores/folhas_atlas.png` (o script a recria se faltar; para mudar cores, edite `PALETAS` e apague o PNG). Forma, altura e densidade de cada uma: dicionário `PLANTAS`.
+
+| Asset | Tamanho (L × P × A) | Triângulos | Versão leve |
+| --- | --- | --- | --- |
+| `arvore_a` | 15 × 15 × 21 | 20,7 mil | 3,9 mil |
+| `arvore_b` | 13 × 12 × 20 | 16,7 mil | 3,2 mil |
+| `arvore_c` | 17 × 17 × 22 | 26,0 mil | 4,7 mil |
+| `arvore_d` | 12 × 10 × 15 | 15,3 mil | 2,9 mil |
+| `arbusto` | 5 × 4 × 3 | 5,3 mil | não tem |
+
+- **Qual usar:** a completa perto da câmera (até ~150 unidades); a `_longe` em fundos e florestas, porque pesa menos que as antigas.
+- **Peças:** `arvore_X_tronco`, `arvore_X_copa`; no arbusto, `arbusto_m` (folhas) e `arbusto_galhos`. O tronco serve de sólido para colisão.
+- **Trocar num cenário pronto:** `blender -b --factory-startup --python scripts/trocar_arvores.py -- biblioteca/<nome>.blend [--perto X Y0 Y1]` (muda só as malhas das árvores; depois exporte o GLB de novo).
+- **Cenários com as novas:** escola (Blender e GLB; fundo do bairro com as leves). Em `cidade_casco`, `cidade_chuva_sol` e `cidade_muralha` só o `.blend` foi trocado: exporte o GLB de novo (`export_gltf.py -- --blend ... --sem-props`) quando reutilizar. `ceu_ilhas` ainda usa as antigas. Os demais têm árvores próprias.
 
 ## Como usar
 

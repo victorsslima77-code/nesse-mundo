@@ -51,28 +51,10 @@ def blob_mesh(name, parts, mat, c, amp=0.9, freq=0.35, zsq=0.88, sub=3):
     return mesh_obj(name, bm, mat, c, smooth=True)
 
 
-def make_tree(name, seed, h=9.0, rad=7.5, n=9, mat=None):
-    c = coll(name, SRC)
-    for ob in list(c.objects):
-        bpy.data.objects.remove(ob, do_unlink=True)
-    rnd = random.Random(seed)
-    cyl(name + "_tronco", 0, 0, 0, h + 2, 0.9, 0.55, M_TRONCO, c, seg=12)
-    parts = []
-    parts.append((0, 0, h + rad * 0.6, rad * 0.62))
-    for i in range(n * 2):
-        # bolotas na superfície de um elipsoide (efeito "brócolis")
-        a = rnd.uniform(0, 2 * math.pi)
-        el = rnd.uniform(-0.35, 1.0)
-        d = math.cos(el) * rad * 0.78
-        z = h + rad * 0.6 + math.sin(el) * rad * 0.62
-        r = rnd.uniform(0.28, 0.4) * rad
-        parts.append((math.cos(a) * d, math.sin(a) * d, z, r))
-    blob_mesh(name + "_copa", parts, mat or M_FOLHA, c, amp=0.5, freq=0.5)
-    return c
-
-
-TREES = [make_tree("arvore_a", 1, 9, 7.5, 9), make_tree("arvore_b", 2, 8, 6.5, 8, M_FOLHA2),
-         make_tree("arvore_c", 3, 11, 8.5, 11), make_tree("arvore_d", 4, 7, 5.5, 7, M_FOLHA2)]
+# árvores e arbusto detalhados (scripts/arvores_lib.py): arvore_a..d, arbusto e arvore_a..d_longe (leves, para fundos)
+exec(open(os.path.join(ROOT, "scripts", "arvores_lib.py"), encoding="utf-8").read())
+PLANTAS_NOVAS = todas(lambda n: coll(n, SRC), M_TRONCO)
+TREES = PLANTAS_NOVAS[:4]
 
 
 def make_lamp():
@@ -84,15 +66,6 @@ def make_lamp():
     cyl("poste_anel", 0, 0, 13.0, 13.6, 0.55, 0.5, M_FERRO, c, seg=16)
     sphere("poste_globo", (0, 0, 14.6), 1.15, M_GLOBO, c, sub=3)
     cyl("poste_topo", 0, 0, 15.6, 16.0, 0.35, 0.15, M_FERRO, c, seg=12)
-    return c
-
-
-def make_bush():
-    c = coll("arbusto", SRC)
-    for ob in list(c.objects):
-        bpy.data.objects.remove(ob, do_unlink=True)
-    blob_mesh("arbusto_m", [(0, 0, 1.2, 1.6), (1.2, 0.3, 0.95, 1.25), (-1.1, 0.2, 1.0, 1.3), (0.2, -0.9, 0.9, 1.2)],
-              M_ARBUSTO, c, amp=0.3, freq=0.8, zsq=0.85, sub=2)
     return c
 
 
@@ -112,6 +85,6 @@ def make_bench():
 
 
 LAMP = make_lamp()
-BUSH = make_bush()
+BUSH = bpy.data.collections["arbusto"]
 BENCH = make_bench()
 result = {"trees": [t.name for t in TREES]}
