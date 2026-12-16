@@ -1,0 +1,3 @@
+import { openPage } from './render_srv.mjs'; import fs from 'fs'; const [w,h,out,...ts]=process.argv.slice(2); fs.mkdirSync(out,{recursive:true});
+const { browser, page } = await openPage(`http://app.local/scene.html?w=${w}&h=${h}`, 540, 960); await page.waitForFunction('window.READY===true', null, { timeout: 900000 }); const a=Date.now();
+for (const t of ts){ const d = await page.evaluate(t => window.renderAt(t, 0.95), +t); fs.writeFileSync(`${out}/s_${(+t).toFixed(1)}.jpg`, Buffer.from(d.split(',')[1],'base64')); } console.log(((Date.now()-a)/ts.length/1000).toFixed(2),'s/quadro'); await browser.close();
