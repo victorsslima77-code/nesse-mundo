@@ -1,6 +1,13 @@
 {
  "itens": [
   {
+   "nome": "PERSONAGEM_ALIENIGENA",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_ALIENIGENA.glb",
+   "catalogo": "Personagens",
+   "descricao": "Criança alienígena de design próprio: pele lilás, cabeça maior, olhos enormes 3D, antenas luminosas, mãos de 4 dedos, pijama de estrelas e pantufas. Ossos do protagonista; rosto do kit só com a boca."
+  },
+  {
    "nome": "PERSONAGEM_ANJO_GUARDA",
    "tipo": "avatar",
    "glb": "props/PERSONAGEM_ANJO_GUARDA.glb",

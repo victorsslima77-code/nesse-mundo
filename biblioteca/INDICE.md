@@ -146,6 +146,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `cachorro` | `PERSONAGEM_CACHORRO` | Personagens | Vira-lata caramelo de blocos, bravo, coleira azul. Pivôs (vazios): `cachorro`, `cachorro_cabeca`, `cachorro_mandibula`, `cachorro_orelha_e/d`, `cachorro_perna_de/dd/te/td`, `cachorro_rabo`. Frente −Y, patas em z 0 | 1,6 × 4,4 × 3,3 | `scripts/modelos/cachorro.py` |
 | `gol_futebol` | `PROP_GOL_FUTEBOL` | Props/Jogo | Gol (boca em y 0, aberta para −Y): `gol_trave`, `gol_rede` (desloque vértices em +Y para balançar), `bola` (raio 0,5, em (0, −6, 0,5)). Sólidos: postes x ±9, travessão z 7,2 | 18,4 × 4,7 × 7,4 | `scripts/modelos/gol_futebol.py` |
 | `fim_da_cidade` | `CENARIO_FIM_DA_CIDADE` | Cenarios | Fim da cidade (episódio do dia que se repete): rua de bairro que se desfaz em cubos (asfalto, calçada, grama e terra) até uma borda sobre o vazio, últimas casas e árvores meio desfeitas em cubos flutuando, vidro do tamanho do céu com versão inteira e rachada (seção própria abaixo) | 640 de chão × 480 (vidro 1800 × 950) | `scripts/modelos/fim_da_cidade.py` |
+| `alienigena` | `PERSONAGEM_ALIENIGENA` | Personagens | Criança alienígena de design próprio (episódio do dia que se repete): pele lilás, cabeça 25% maior, olhos enormes 3D pretos e brilhantes, antenas com bolinha luminosa, mãos de 4 dedos, pijama azul de estrelas e planetas pintado na peça, pantufas rosa (seção própria abaixo) | 3,98 × 1,9 × 6,5 (corpo 5,3; antenas até 6,5) | `scripts/modelos/alienigena.py` |
 | `bandeira_chegada` | `PROP_BANDEIRA_CHEGADA` | Props/Jogo | Bandeira de chegada de fase: base de pedra, mastro branco com anéis e bola dourados, pano quadriculado `bandeira_pano` (UV 0..1, ondulável no three.js), bandeira para +X | 3,6 × 3,6 × 17 | `scripts/modelos/bandeira_chegada.py` |
 | `fase_lava` | `CENARIO_FASE_LAVA` | Cenarios | Fase de lava de videogame (seção própria abaixo) | 520 × 610 | `scripts/modelos/fase_lava.py` |
 | `fase_castelo` | `CENARIO_FASE_CASTELO` | Cenarios | Fase do castelo sobre as nuvens (seção própria abaixo) | 320 × 340 | `scripts/modelos/fase_castelo.py` |
@@ -1035,3 +1036,14 @@ Episódio "O dia que se repete há 100 anos". A rua corre ao longo de **+Y** (o 
 - **Noite (23h50):** as cores e as luzes são do three.js; as lâmpadas e as janelas `luz` já são emissivas.
 - **Câmeras** (`CAM_FIM_DA_CIDADE`): `cam_fc_rua` (0, −125, 7) → (0, 0, 9), 55°; `cam_fc_aerea` (95, −175, 115) → (0, −20, 0); `cam_fc_casas` (−14, −175, 9) → (30, −60, 8), 50°; `cam_fc_casa_cubos` (−6, −48, 4) → (34, −24, 12), 62°; `cam_fc_borda` (−9, 38, 4,5) → (2, 66, 10), 66°; `cam_fc_vidro_baixo` (0,5, 53, 2,4) → (0, 64, 40), 72°; `cam_fc_lado_borda` (28, 50, 6) → (0, 62, 2), 58°.
 - **Sólidos para colisão:** `fc_rua`, `fc_calcada_*`, `fc_cubos_*` (piso), corpos das casas (`*_corpo`, `*_sid`, `*_base`), `fc_carro_lataria`, `fc_poste_*`, `fc_placa_haste`, troncos `*_tronco` e `fc_vidro` (parede em y 64).
+
+## Personagem: ALIENÍGENA (coleção `PERSONAGEM_ALIENIGENA`)
+
+Avatar R6 com os ossos do protagonista (`rig_alienigena`: `raiz`, `quadril`, `tronco`, `cabeca`, `braco_e/d`, `perna_e/d`). De pé na origem, frente −Y.
+
+- **Peças:** `tronco`, `braco_e/d` (mangas do pijama), `mao_e/d` (palma + 3 dedos + polegar, osso `braco_e/d`), `perna_e/d`, `sapato_e/d` (pantufa com pompom), `pescoco`, `cabeca` (z 4,06 a 5,61, raio 0,925), `rosto`, `olho_e/d` (centro z 5,08, ±27°), `brilho_olho_e/d` (reflexos emissivos), `antena_e/d` (bolinha emissiva `ali_antena_luz`, até z 6,5). Tudo da cabeça no osso `cabeca`.
+- **Rosto:** a faixa `rosto` usa o UV do kit, escalada 1,25× com a cabeça. Use **só a camada `boca`** do kit (e os visemas de fala); sem olhos nem sobrancelhas do kit, porque os olhos são 3D. Piscar: escale `olho_e/d` e `brilho_olho_e/d` em Z (~0,1) por 3 quadros.
+- **Olho gigante atrás do vidro:** escale o alienígena (ex.: 60×) atrás do `fc_vidro` do `fim_da_cidade`, com só a cabeça e um olho no quadro.
+- **Pele** `ali_pele` (lilás); pijama `ali_pijama_*` (texturas em `biblioteca/texturas/alienigena/`).
+- **A mãe** é só silhueta na porta (no three.js), sem modelo.
+- **Sentado no sofá da `sala_alienigena`:** quadril no assento (z 2,0), pernas giradas 90°.
