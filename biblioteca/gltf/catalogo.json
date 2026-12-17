@@ -127,6 +127,13 @@
    "descricao": "Rei rabugento: barba e cabelo pretos com pontas verdes, coroa, manto verde, cetro de esmeralda."
   },
   {
+   "nome": "PERSONAGEM_TOBIAS",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_TOBIAS.glb",
+   "catalogo": "Personagens",
+   "descricao": "Tobias, o bibliotecário: cardigã mostarda aberto com cotoveleiras, camisa creme, gravata-borboleta vinho, calça social cinza, sapatos marrons e óculos redondos dourados (oculos, osso cabeca). Sem cabelo: use franja_lateral grisalho de cabelos_destaque."
+  },
+  {
    "nome": "PERSONAGEM_VACA",
    "tipo": "avatar",
    "glb": "props/PERSONAGEM_VACA.glb",
@@ -139,6 +146,13 @@
    "glb": "props/PERSONAGEM_ZUMBI.glb",
    "catalogo": "Personagens",
    "descricao": "Zumbi de blocos versão família: pele verde-acinzentada, camisa e calça rasgadas pintadas na peça, cabelo ralo; cores por material para a horda."
+  },
+  {
+   "nome": "biblioteca_escola",
+   "tipo": "cenario",
+   "glb": "biblioteca_escola.glb",
+   "cena": "biblioteca_escola.json",
+   "descricao": "Biblioteca da escola: estantes altas cheias de livros, corredor entre estantes, mesa de leitura com luminárias verdes (slot_caderno), balcão do bibliotecário, porta com trinco e janela de duas folhas que abrem para a rua. 48 x 36 x 16."
   },
   {
    "nome": "bunker_patio",
@@ -456,6 +470,20 @@
    "descricao": "8 cabelos de mechas pontudas para antagonistas e coadjuvantes (repicado, maria-chiquinha, espetado, ondulado com flor, longo em camadas, topete, franja lateral, coque). No espaço do avatar; prender ao osso cabeca."
   },
   {
+   "nome": "PROP_CADERNO_REGISTRO",
+   "tipo": "objeto",
+   "glb": "props/PROP_CADERNO_REGISTRO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Caderno de registro de couro, aberto (páginas curvas caderno_pagina_e/d com UV 0..1 para escrever no three.js, fita marcadora, cantos de latão; 5,1 x 3,5) e fechado (caderno_fechado_*, em x 8; 2,6 x 3,4 x 0,8)."
+  },
+  {
+   "nome": "PROP_CANETA_DOURADA",
+   "tipo": "objeto",
+   "glb": "props/PROP_CANETA_DOURADA.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Caneta dourada do roteirista do universo: caneta-tinteiro dourada (1,8 de comprimento), pena com ponta luminosa caneta_ponta_luz (emissivo 0,5 guardada, 6 escrevendo), estrela emissiva na tampa. Origem na ponta, corpo em +Z; vazio caneta_pega na empunhadura."
+  },
+  {
    "nome": "PROP_CAPA_VILAO",
    "tipo": "objeto",
    "glb": "capa_vilao.glb",
@@ -663,7 +691,7 @@
    "tipo": "objeto",
    "glb": "props/PROP_ROUPAS_OFICIOS.glb",
    "catalogo": "Props/Personagem",
-   "descricao": "Roupas de ofícios para o figurante: chapéu e avental de padeiro, bolsa e carta de carteiro, luvas e número de goleiro."
+   "descricao": "Roupas de ofícios para o figurante: padeiro (chapéu e avental), carteiro (bolsa e carta), goleiro (luvas e número) e médico (jaleco com estetoscópio e mangas). Coordenadas do avatar."
   },
   {
    "nome": "PROP_SELETOR_CINTO",

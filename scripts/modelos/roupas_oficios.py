@@ -4,7 +4,9 @@ posição do vazio (ou ponha-o na raiz do avatar) e prenda cada peça ao osso in
 - `of_padeiro` (x 0): `padeiro_chapeu` (osso cabeca; use com `cabelo_curto` ou sem cabelo), `padeiro_avental` (osso tronco).
 - `of_carteiro` (x 6): `carteiro_bolsa` (osso tronco: bolsa atrás do quadril, alça cruzada no peito e cartas saindo),
   `carteiro_carta` (carta solta, origem no centro dela, para a mão). O boné é o `bone_amarelo` de `itens_submarino`, recolorido.
-- `of_goleiro` (x 12): `goleiro_luva_e`, `goleiro_luva_d` (ossos braco_e/d), `goleiro_numero` (nº 1 nas costas, osso tronco)."""
+- `of_goleiro` (x 12): `goleiro_luva_e`, `goleiro_luva_d` (ossos braco_e/d), `goleiro_numero` (nº 1 nas costas, osso tronco).
+- `of_medico` (x 18): `medico_jaleco` (osso tronco: jaleco branco aberto até o meio da coxa, lapelas, bolsos, caneta, crachá e
+  estetoscópio no pescoço), `medico_manga_e`, `medico_manga_d` (ossos braco_e/d: mangas compridas com punho). Use com camiseta azul-clara."""
 import os
 NOME, NOME_COLECAO = "roupas_oficios", "PROP_ROUPAS_OFICIOS"
 _D = os.path.dirname(os.path.abspath(__file__))
@@ -139,4 +141,35 @@ for lado, s in (("e", 1), ("d", -1)):
 t = text_obj("n1", "1", 1.75, (0, 0.5, 3.03), (math.pi / 2, 0, math.pi), M_BRANCO, C, font=sans_font(), extrude=0.02)
 bpy.context.view_layer.update(); malha([t], "goleiro_numero", G)
 
-fim("Props/Personagem", "Roupas de ofícios para o figurante: chapéu e avental de padeiro, bolsa e carta de carteiro, luvas e número de goleiro.", ("roupa", "padeiro", "carteiro", "goleiro"))
+
+# ---------- MÉDICO ----------
+MD = raiz("of_medico", 18)
+M_JALECO = mat_flat("of_jaleco", (0.82, 0.83, 0.82), rough=0.7)
+M_JALECO_S = mat_flat("of_jaleco_sombra", (0.6, 0.63, 0.65), rough=0.7)
+M_ESTETO = mat_flat("of_estetoscopio", (0.06, 0.07, 0.08), rough=0.4)
+M_INOX = mat_flat("of_inox", (0.7, 0.72, 0.75), rough=0.25, metal=1.0)
+M_AZUL = mat_flat("of_cracha", (0.15, 0.35, 0.7), rough=0.5)
+jl = []
+for s in (1, -1):   # duas bandas da frente (abertas no meio) + laterais e costas
+    x0, x1 = sorted((s * 0.18, s * 1.06))
+    jl.append(bloco("jf", (x0, -0.58, 1.25), (x1, -0.5, 4.02), M_JALECO, 0.03))
+    jl.append(faixa("lap", [((s * 0.18, -0.6, 3.0), (0, -1, 0)), ((s * 0.55, -0.6, 3.95), (0, -1, 0))], 0.2, 0.03, M_JALECO_S))
+    jl.append(bloco("bol", (sorted((s * 0.42, s * 0.92))[0], -0.61, 1.55), (sorted((s * 0.42, s * 0.92))[1], -0.58, 2.05), M_JALECO_S, 0.02))
+    jl.append(bloco("lado", (sorted((s * 1.0, s * 1.06))[0], -0.56, 1.25), (sorted((s * 1.0, s * 1.06))[1], 0.56, 4.02), M_JALECO, 0.03))
+jl.append(bloco("costas", (-1.06, 0.5, 1.25), (1.06, 0.58, 4.02), M_JALECO, 0.03))
+jl.append(bloco("ombros", (-1.06, -0.58, 3.98), (1.06, 0.58, 4.05), M_JALECO, 0.02))
+jl.append(bloco("caneta", (-0.7, -0.63, 3.3), (-0.64, -0.6, 3.7), M_AZUL, 0.01))
+jl.append(bloco("bolso_peito", (-0.9, -0.61, 3.0), (-0.5, -0.58, 3.45), M_JALECO_S, 0.02))
+jl.append(bloco("cracha", (0.45, -0.62, 3.05), (0.85, -0.59, 3.55), M_AZUL, 0.02))
+jl.append(bloco("cracha_foto", (0.5, -0.635, 3.3), (0.65, -0.62, 3.5), M_JALECO, 0.0))
+# estetoscópio: tubo em volta do pescoço caindo pela frente, com o diafragma
+jl.append(tube("est", [(0.55, -0.62, 3.2), (0.5, -0.6, 3.75), (0.42, -0.35, 4.08), (0.0, 0.45, 4.12), (-0.42, -0.35, 4.08), (-0.5, -0.6, 3.75), (-0.4, -0.62, 3.25)], 0.04, M_ESTETO, C))
+jl.append(tube("est2", [(0.55, -0.62, 3.2), (0.3, -0.66, 2.75)], 0.035, M_ESTETO, C))
+d_ = cyl("diaf", 0, 0, 0.0, 0.06, 0.16, mat=M_INOX, c=C, seg=24); d_.rotation_euler = (math.pi / 2, 0, 0); d_.location = (0.3, -0.64, 2.68); jl.append(d_)
+bpy.context.view_layer.update(); malha(jl, "medico_jaleco", MD)
+for lado, s in (("e", 1), ("d", -1)):
+    a, b = sorted((s * 0.97, s * 2.03))
+    mg = [bloco("mg", (a, -0.53, 2.5), (b, 0.53, 4.04), M_JALECO, 0.1),
+          bloco("pu", (a - 0.005, -0.545, 2.46), (b + 0.005, 0.545, 2.66), M_JALECO_S, 0.04)]
+    bpy.context.view_layer.update(); malha(mg, f"medico_manga_{lado}", MD)
+fim("Props/Personagem", "Roupas de ofícios para o figurante: padeiro (chapéu e avental), carteiro (bolsa e carta), goleiro (luvas e número) e médico (jaleco com estetoscópio e mangas). Coordenadas do avatar.", ("roupa", "oficio", "padeiro", "carteiro", "goleiro", "medico"))
