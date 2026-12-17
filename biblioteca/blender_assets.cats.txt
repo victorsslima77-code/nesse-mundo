@@ -13,3 +13,4 @@ VERSION 1
 7339b55b-3dab-5734-ba92-c6df3c0b0c56:Props/Cenario:Props-Cenario
 bf76f412-2547-5d94-899e-d417621397a0:Props/Personagem:Props-Personagem
 1c7740d0-0deb-5b15-9da9-fe93d9293ab9:Props/Jogo:Props-Jogo
+e2a59b07-5d5f-52fc-83a7-747fc770fe53:Props:Props
