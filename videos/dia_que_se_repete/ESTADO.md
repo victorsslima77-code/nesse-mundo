@@ -1,4 +1,4 @@
-# Episódio "O dia que se repete há 100 anos": estado em 17/12/2026
+# Episódio "O dia que se repete há 100 anos": estado em 17/12/2026 (tarde)
 
 Skill: `neste-mundo-shorts`. Para continuar em outro PC ou conta: leia este arquivo e siga de "Falta fazer".
 
@@ -16,10 +16,7 @@ Skill: `neste-mundo-shorts`. Para continuar em outro PC ou conta: leia este arqu
 - `controle_videogame` (outra cor, sem o adesivo "JOGADOR 2"), kit de rosto, `protagonista`.
 
 ## Falta fazer
-1. Modelar (um por vez, folha de revisão e aprovação de cada um):
-   - `fim_da_cidade`: a rua se parte em cubos, últimas casas meio desfeitas, vazio e um vidro do tamanho do céu (versão inteira e rachada). Detalhe alto.
-   - `alienigena`: criança original, pele lilás, olhos enormes, mãos de 4 dedos, pijama, rosto próprio; o olho aparece gigante atrás do vidro. Detalhe alto. A mãe é só a silhueta dele na porta.
-   - `sala_alienigena`: sofá orgânico, TV gigante (mostra o Léo com a seta), lanches, janela com duas luas, porta iluminada. Detalhe alto.
+1. ~~Modelar `fim_da_cidade`, `alienigena`, `sala_alienigena`~~ — feitos e aprovados em 17/12/2026, já na biblioteca (GLB + INDICE.md + commit).
 2. Plano de filmagem (`beats.json`) sobre `words.json`, checagem dos quadros-chave e aprovação do quadro 0.
 3. Render, trilha e efeitos, mixagem, checagem final e entrega (MP4, .srt, título, descrição, hashtags, comentário fixado).
 

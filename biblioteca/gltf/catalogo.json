@@ -323,6 +323,13 @@
    "descricao": "Quarto infantil do Leo: piso de tabuas PBR, paredes listradas, cama com vao embaixo, criado-mudo com abajur solto (qi_abajur), escrivaninha, estante, tapete, poster, porta com viga travando (qi_viga_porta), janela inteira/quebrada com arvore tombavel (qi_arvore_queda) e teto central destacavel para desabamento. 38 x 32 x 14."
   },
   {
+   "nome": "sala_alienigena",
+   "tipo": "cenario",
+   "glb": "sala_alienigena.glb",
+   "cena": "sala_alienigena.json",
+   "descricao": "Sala do alienígena: sofá orgânico de bolhas, TV gigante (tela sa_tela 16:9 com UV), lanches, janela com duas luas, porta aberta iluminada, luminárias flutuantes, plantas alienígenas, estante."
+  },
+  {
    "nome": "sala_maquina",
    "tipo": "cenario",
    "glb": "sala_maquina.glb",

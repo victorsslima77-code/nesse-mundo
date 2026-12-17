@@ -147,6 +147,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `gol_futebol` | `PROP_GOL_FUTEBOL` | Props/Jogo | Gol (boca em y 0, aberta para −Y): `gol_trave`, `gol_rede` (desloque vértices em +Y para balançar), `bola` (raio 0,5, em (0, −6, 0,5)). Sólidos: postes x ±9, travessão z 7,2 | 18,4 × 4,7 × 7,4 | `scripts/modelos/gol_futebol.py` |
 | `fim_da_cidade` | `CENARIO_FIM_DA_CIDADE` | Cenarios | Fim da cidade (episódio do dia que se repete): rua de bairro que se desfaz em cubos (asfalto, calçada, grama e terra) até uma borda sobre o vazio, últimas casas e árvores meio desfeitas em cubos flutuando, vidro do tamanho do céu com versão inteira e rachada (seção própria abaixo) | 640 de chão × 480 (vidro 1800 × 950) | `scripts/modelos/fim_da_cidade.py` |
 | `alienigena` | `PERSONAGEM_ALIENIGENA` | Personagens | Criança alienígena de design próprio (episódio do dia que se repete): pele lilás, cabeça 25% maior, olhos enormes 3D pretos e brilhantes, antenas com bolinha luminosa, mãos de 4 dedos, pijama azul de estrelas e planetas pintado na peça, pantufas rosa (seção própria abaixo) | 3,98 × 1,9 × 6,5 (corpo 5,3; antenas até 6,5) | `scripts/modelos/alienigena.py` |
+| `sala_alienigena` | `CENARIO_SALA_ALIENIGENA` | Cenarios | Sala do alienígena (episódio do dia que se repete): sofá orgânico de bolhas, TV gigante com tela `sa_tela` (UV 0..1), mesinha com lanches, janela com duas luas, porta aberta iluminada, luminárias flutuantes, plantas alienígenas, estante, teto removível (seção própria abaixo) | 44 × 32 × 14 (+ corredor e céu da janela) | `scripts/modelos/sala_alienigena.py` |
 | `bandeira_chegada` | `PROP_BANDEIRA_CHEGADA` | Props/Jogo | Bandeira de chegada de fase: base de pedra, mastro branco com anéis e bola dourados, pano quadriculado `bandeira_pano` (UV 0..1, ondulável no three.js), bandeira para +X | 3,6 × 3,6 × 17 | `scripts/modelos/bandeira_chegada.py` |
 | `fase_lava` | `CENARIO_FASE_LAVA` | Cenarios | Fase de lava de videogame (seção própria abaixo) | 520 × 610 | `scripts/modelos/fase_lava.py` |
 | `fase_castelo` | `CENARIO_FASE_CASTELO` | Cenarios | Fase do castelo sobre as nuvens (seção própria abaixo) | 320 × 340 | `scripts/modelos/fase_castelo.py` |
@@ -1047,3 +1048,17 @@ Avatar R6 com os ossos do protagonista (`rig_alienigena`: `raiz`, `quadril`, `tr
 - **Pele** `ali_pele` (lilás); pijama `ali_pijama_*` (texturas em `biblioteca/texturas/alienigena/`).
 - **A mãe** é só silhueta na porta (no three.js), sem modelo.
 - **Sentado no sofá da `sala_alienigena`:** quadril no assento (z 2,0), pernas giradas 90°.
+
+## Cenário: SALA DO ALIENÍGENA (coleção `CENARIO_SALA_ALIENIGENA`)
+
+Sala 44 × 32 × 14 com o centro do piso na origem (x −22 a 22, y −16 a 16). Paredes: `sa_parede_fundo` (y 16, com a TV), `sa_parede_frente` (y −16), `sa_parede_janela` (x −22), `sa_parede_porta` (x 22); `sa_teto` em z 14 (esconda para planos de cima). Lambri e rodapé roxos.
+
+- **TV:** `sa_tv_moldura` + **`sa_tela`** (24 × 13,5, face para −Y em y 14,95, centro z 8,2; UV 0..1, 16:9). No three.js, troque o `map`/emissivo da tela pelo canvas do jogo (o Léo com a seta). `sa_tv_led` embaixo, rack `sa_rack` com `sa_console` e `sa_console_luz`. A imagem `texturas/sala_alienigena/tela_jogo.jpg` é só provisória.
+- **Sofá:** `sa_sofa` (bolhas, virado para +Y), **assento z 2,0**, centro do assento em y −4, largura x ±9; encosto em y ≈ −7, braços em x ±10. Almofadas `sa_almofadas`. Alienígena sentado: raiz em (x, −4, 0), quadril no assento, pernas giradas 90°.
+- **Mesinha** `sa_mesinha` em (0, 4), tampo z 1,95: `sa_tigela` + `sa_lanches` (verdes, emissivos fracos), `sa_copo_0/1` com `sa_suco_*` e `sa_canudo_*`, `sa_pacote`, `sa_farelos`.
+- **Janela** (x −22, y −9 a 5, z 4,2 a 11,4): `sa_janela_moldura`, `sa_janela_vidro`, céu `sa_ceu` (em x −52) e luas `sa_lua_grande` (verde) e `sa_lua_pequena` (rosa), emissivas.
+- **Porta** (x 22, y −12 a −5, até z 10,2): `sa_batente`, folha `sa_porta` aberta para dentro, corredor `sa_corredor_*` com `sa_corredor_luz` (emissiva quente) e o facho no chão `sa_facho_porta`. A mãe é uma silhueta no vão da porta (three.js).
+- **Detalhes:** tapete oval `sa_tapete`, luminárias flutuantes `sa_luminaria_0..2` (+ chapéu), plantas `sa_planta_0..2` em vasos, estante `sa_estante` (x −18) com cartuchos, troféu, globo e pelúcia, pôster `sa_poster` (x 14 a 19).
+- **Câmeras** (`CAM_SALA_ALIENIGENA`): `cam_sa_tela` (0, 13,5, 6,5) → (0, −6, 4,5), 62° (o "outro lado do vidro"); `cam_sa_aberta` (14, 14, 22) → (−2, −3, 2), sem teto; `cam_sa_sofa_costas` (−3, −14,5, 10,5) → (0, 14, 6,5); `cam_sa_janela` (8, 2, 6,5) → (−22, −2, 9); `cam_sa_porta` (−8, 4, 5,5) → (22, −8,5, 5,5).
+- **Luz no three.js:** sem luz própria no modelo; use a TV (luz azulada forte vinda de +Y), a porta (quente, de +X) e as luminárias. Paredes em reboco verde-água (textura `concrete` tingida).
+- **Sólidos para colisão:** paredes `sa_parede_*`, `sa_sofa`, `sa_mesinha`, `sa_rack`, `sa_estante`, `sa_vaso_*`, `sa_porta`.
