@@ -1,0 +1,2 @@
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 work/voz.wav)
+ffmpeg -v error -y -i $1 -i work/voz.wav -i work/music.wav -i work/sfx.wav -filter_complex "[1:a]aresample=48000,apad[v];[v][2:a][3:a]amix=inputs=3:normalize=0:duration=shortest,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150,loudnorm=I=-12.7:LRA=3:TP=-1,volume=1.0dB,alimiter=limit=0.89:attack=2:release=50:level=false[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -t $D $2

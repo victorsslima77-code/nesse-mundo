@@ -1,0 +1,624 @@
+[
+ {
+  "i": 0,
+  "t0": 0,
+  "t1": 4.34,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Quadro 0: o monstro sobe com um homem nas garras enquanto Léo foge com o espelho nas costas",
+  "alvos": [
+   {
+    "palavra": "neste",
+    "t": -0.2
+   },
+   {
+    "palavra": "mundo",
+    "t": 0.2,
+    "viagem": 0.4
+   },
+   {
+    "palavra": "monstro",
+    "t": 1.52,
+    "viagem": 0.8
+   },
+   {
+    "palavra": "céu",
+    "t": 2.5,
+    "viagem": 0.6
+   },
+   {
+    "palavra": "volta",
+    "t": 3.72,
+    "viagem": 0.75
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "t0": 4.34,
+  "t1": 6.98,
+  "set": "m",
+  "light": "dia",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "O pai calado desvia o olhar do Léo",
+  "alvos": [
+   {
+    "palavra": "mas",
+    "t": 4.36
+   },
+   {
+    "palavra": "sobreviveu",
+    "t": 5.1,
+    "viagem": 0.5399999999999994
+   },
+   {
+    "palavra": "explicou",
+    "t": 5.95,
+    "viagem": 0.6
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "t0": 6.98,
+  "t1": 9.5,
+  "set": "m",
+  "light": "dia",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Placa da regra e a vila inteira andando de olho no chão",
+  "alvos": [
+   {
+    "palavra": "só",
+    "t": 6.98
+   },
+   {
+    "palavra": "regra",
+    "t": 7.5,
+    "viagem": 0.4
+   },
+   {
+    "palavra": "cima",
+    "t": 8.9,
+    "viagem": 0.8
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "t0": 9.5,
+  "t1": 11.34,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "O vizinho ergue o rosto e algo desce das nuvens",
+  "alvos": [
+   {
+    "palavra": "vizinho",
+    "t": 9.66
+   },
+   {
+    "palavra": "ergue",
+    "t": 10.02,
+    "viagem": 0.4
+   },
+   {
+    "palavra": "segundo",
+    "t": 10.82,
+    "viagem": 0.5
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "t0": 11.34,
+  "t1": 13.5,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "O monstro mergulha e arranca o vizinho",
+  "alvos": [
+   {
+    "palavra": "monstro",
+    "t": 11.42
+   },
+   {
+    "palavra": "arranca",
+    "t": 12.22,
+    "viagem": 0.5
+   },
+   {
+    "palavra": "chão",
+    "t": 12.95,
+    "viagem": 0.5
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "t0": 13.5,
+  "t1": 17.85,
+  "set": "e",
+  "light": "dia",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Léo curvado sob o espelho no corredor de risadas",
+  "alvos": [
+   {
+    "palavra": "meu",
+    "t": 13.52
+   },
+   {
+    "palavra": "riem",
+    "t": 14.6,
+    "viagem": 0.6
+   },
+   {
+    "palavra": "costas",
+    "t": 15.95,
+    "viagem": 0.9
+   },
+   {
+    "palavra": "avô",
+    "t": 17.1,
+    "viagem": 0.6912727135005131
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "t0": 17.85,
+  "t1": 20.25,
+  "set": "e",
+  "light": "dia",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Os três arranhões de garra na moldura",
+  "alvos": [
+   {
+    "palavra": "borda",
+    "t": 18
+   },
+   {
+    "palavra": "arranhões",
+    "t": 18.72,
+    "viagem": 0.5199999999999989
+   },
+   {
+    "palavra": "garra",
+    "t": 19.55,
+    "viagem": 0.6300000000000019
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "t0": 20.25,
+  "t1": 24.13,
+  "set": "s",
+  "light": "dia",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "O pai aponta a porta e manda jogar o espelho fora",
+  "alvos": [
+   {
+    "palavra": "véspera",
+    "t": 20.46
+   },
+   {
+    "palavra": "fora",
+    "t": 21.6,
+    "viagem": 0.7
+   },
+   {
+    "palavra": "peso",
+    "t": 22.55,
+    "viagem": 0.5
+   },
+   {
+    "palavra": "Léo",
+    "t": 23.5,
+    "viagem": 0.5556838976402917
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "t0": 24.13,
+  "t1": 28.72,
+  "set": "s",
+  "light": "dia",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "A pergunta sem resposta: o pai baixa o rosto e sai",
+  "alvos": [
+   {
+    "palavra": "perguntei",
+    "t": 24.3
+   },
+   {
+    "palavra": "acha",
+    "t": 25.5,
+    "viagem": 0.7
+   },
+   {
+    "palavra": "louco",
+    "t": 26.25,
+    "viagem": 0.55
+   },
+   {
+    "palavra": "baixou",
+    "t": 27.05,
+    "viagem": 0.5
+   },
+   {
+    "palavra": "saiu",
+    "t": 28.02,
+    "viagem": 0.6
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "t0": 28.72,
+  "t1": 37.05,
+  "set": "m",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Plano-sequência: sirene, céu laranja, sombra alada, multidão de joelhos e o tropeço da Nina",
+  "alvos": [
+   {
+    "palavra": "dia",
+    "t": 28.9
+   },
+   {
+    "palavra": "sirene",
+    "t": 29.5,
+    "viagem": 0.4000000000000014
+   },
+   {
+    "palavra": "laranja",
+    "t": 31.1,
+    "viagem": 0.8
+   },
+   {
+    "palavra": "sombra",
+    "t": 31.85,
+    "viagem": 0.55
+   },
+   {
+    "palavra": "multidão",
+    "t": 32.95,
+    "viagem": 0.65
+   },
+   {
+    "palavra": "chão",
+    "t": 34.2,
+    "viagem": 0.6
+   },
+   {
+    "palavra": "Nina",
+    "t": 35.3,
+    "viagem": 0.75
+   },
+   {
+    "palavra": "olhou",
+    "t": 36.15,
+    "viagem": 0.45
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "t0": 37.05,
+  "t1": 39.02,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Dois olhos em brasa acendem entre as nuvens",
+  "alvos": [
+   {
+    "palavra": "olhos",
+    "t": 37.17
+   },
+   {
+    "palavra": "brilharam",
+    "t": 37.85,
+    "viagem": 0.4799999999999997
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "t0": 39.02,
+  "t1": 41.25,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "O monstro fecha as asas e mergulha na Nina",
+  "alvos": [
+   {
+    "palavra": "fechou",
+    "t": 39.15
+   },
+   {
+    "palavra": "mergulhou",
+    "t": 39.88,
+    "viagem": 0.530000000000004
+   },
+   {
+    "palavra": "Nina",
+    "t": 40.6,
+    "viagem": 0.5199999999999989
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "t0": 41.25,
+  "t1": 45.7,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Léo protege a Nina, o vento derruba os dois e o espelho desliza",
+  "alvos": [
+   {
+    "palavra": "agarrei",
+    "t": 41.48
+   },
+   {
+    "palavra": "vento",
+    "t": 42.2,
+    "viagem": 0.520000000000006
+   },
+   {
+    "palavra": "espelho",
+    "t": 43.4,
+    "viagem": 0.7
+   },
+   {
+    "palavra": "garras",
+    "t": 44.82,
+    "viagem": 0.65
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "t0": 45.7,
+  "t1": 49.25,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "O pai corre pela estrada e grita",
+  "alvos": [
+   {
+    "palavra": "pai",
+    "t": 45.95
+   },
+   {
+    "palavra": "gritou",
+    "t": 47.1,
+    "viagem": 0.5
+   },
+   {
+    "palavra": "espelho",
+    "t": 48.38,
+    "viagem": 0.65
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "t0": 49.25,
+  "t1": 53,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Flashback: o avô ergue o espelho entre o menino e o monstro",
+  "alvos": [
+   {
+    "palavra": "trinta",
+    "t": 49.45
+   },
+   {
+    "palavra": "olhou",
+    "t": 50.22,
+    "viagem": 0.5699999999999961
+   },
+   {
+    "palavra": "avô",
+    "t": 51.08,
+    "viagem": 0.55
+   },
+   {
+    "palavra": "rosto",
+    "t": 52.15,
+    "viagem": 0.6
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "t0": 53,
+  "t1": 55.37,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "O vidro racha e o avô é levado",
+  "alvos": [
+   {
+    "palavra": "vidro",
+    "t": 53.12
+   },
+   {
+    "palavra": "levado",
+    "t": 54.15,
+    "viagem": 0.7530366391420752
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "t0": 55.37,
+  "t1": 57.75,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Léo de olhos fechados ergue o espelho",
+  "alvos": [
+   {
+    "palavra": "olhos",
+    "t": 55.5
+   },
+   {
+    "palavra": "ergui",
+    "t": 56.3,
+    "viagem": 0.5999999999999972
+   },
+   {
+    "palavra": "céu",
+    "t": 57.25,
+    "viagem": 0.6
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "t0": 57.75,
+  "t1": 61.4,
+  "set": "m",
+  "light": "laranja",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "O monstro vê os próprios olhos e congela no ar",
+  "alvos": [
+   {
+    "palavra": "monstro",
+    "t": 57.9
+   },
+   {
+    "palavra": "olhos",
+    "t": 58.75,
+    "viagem": 0.6500000000000015
+   },
+   {
+    "palavra": "congelou",
+    "t": 59.2,
+    "viagem": 0.4
+   },
+   {
+    "palavra": "ar",
+    "t": 60.3,
+    "viagem": 0.7
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "t0": 61.4,
+  "t1": 64.3,
+  "set": "m",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "O reflexo explode em luz e atira o monstro para as nuvens",
+  "alvos": [
+   {
+    "palavra": "shiing",
+    "t": 61.48
+   },
+   {
+    "palavra": "buuum",
+    "t": 62.14,
+    "viagem": 0.45
+   },
+   {
+    "palavra": "nuvens",
+    "t": 63.2,
+    "viagem": 0.65
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "t0": 64.3,
+  "t1": 67.3,
+  "set": "m",
+  "light": "tarde",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "O pai abraça os dois; o espelho rachado ao lado",
+  "alvos": [
+   {
+    "palavra": "pai",
+    "t": 64.48
+   },
+   {
+    "palavra": "honrou",
+    "t": 65.95,
+    "viagem": 0.9
+   },
+   {
+    "palavra": "avô",
+    "t": 66.55,
+    "viagem": 0.4
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "t0": 67.3,
+  "t1": 68.7,
+  "set": "e",
+  "light": "dia",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "A escola aplaude o Léo e o espelho",
+  "alvos": [
+   {
+    "palavra": "ninguém",
+    "t": 67.42
+   },
+   {
+    "palavra": "espelho",
+    "t": 68.2,
+    "viagem": 0.55
+   }
+  ]
+ }
+]

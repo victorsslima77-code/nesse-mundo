@@ -6,7 +6,10 @@ for n in ["Cube", "Light", "Camera"]:
     if ob:
         bpy.data.objects.remove(ob, do_unlink=True)
 
-sc.render.engine = "BLENDER_EEVEE"
+try:
+    sc.render.engine = "BLENDER_EEVEE"
+except TypeError:   # Blender 4.2-4.x
+    sc.render.engine = "BLENDER_EEVEE_NEXT"
 sc.render.resolution_x = 1080
 sc.render.resolution_y = 1920
 sc.render.resolution_percentage = 50

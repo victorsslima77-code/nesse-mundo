@@ -1,0 +1,6 @@
+// node st.mjs out sets caps passo t0 t1  |  lista: node st.mjs out sets caps L t t t
+import { openPage } from './render_srv.mjs'; import fs from 'fs'; const [out, sets, caps, passo, ...r] = process.argv.slice(2); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+const { browser, page } = await openPage(`http://app.local/scene.html?w=640&h=360&sets=${sets}&caps=${caps}`, 540, 960); await page.waitForFunction('window.READY===true', null, { timeout: 900000 });
+const ts = []; if (passo === 'L') ts.push(...r.map(Number)); else for (let t = +r[0]; t < +r[1]; t += +passo) ts.push(t); const a = Date.now();
+for (const t of ts) { const d = await page.evaluate(t => window.renderAt(t, 0.9), t); fs.writeFileSync(`${out}/s_${t.toFixed(2).padStart(6, '0')}.jpg`, Buffer.from(d.split(',')[1], 'base64')); } console.log(((Date.now() - a) / ts.length / 1000).toFixed(2), 's/q');
+console.log('colisões', await page.evaluate(([a, b]) => { for (let f = Math.ceil(a * 10); f < b * 10; f++) window.checkOnly(f / 10); const m = {}; for (const x of window.hits()) { const s = x.quem + ' x ' + x.com; (m[s] ||= []).push(x.t); } return Object.entries(m).map(([k, v]) => `${k}: ${v.length} (${v[0].toFixed(1)}–${v.at(-1).toFixed(1)})`).join('\n'); }, [ts[0], ts.at(-1) + .01])); await browser.close();

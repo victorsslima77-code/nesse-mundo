@@ -68,8 +68,8 @@
         <label class="chk"><input type="checkbox" id="opArame"> Aramado</label>
       </div>
       <div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--sub)"><span>Exposição</span><span id="expVal">1.00</span></div>
-        <input type="range" id="opExp" min="0.4" max="2" step="0.05" value="1">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--sub)"><span>Exposição</span><span id="expVal">0.88</span></div>
+        <input type="range" id="opExp" min="0.4" max="2" step="0.02" value="0.88">
       </div>
       <div id="info">Escolha um item.</div>
     </div>
@@ -96,11 +96,12 @@ const BASE = '../biblioteca/gltf/';
 const $ = (id) => document.getElementById(id);
 const main = document.querySelector('main');
 
-// ---------- renderizador (mesmo look aprovado: AgX, céu HDRI, sol com sombra, contraste) ----------
+// ---------- renderizador (padrão AgXToneMapping HDR, céu HDRI, sol + hemisférica, grade pós-OutputPass) ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.AgXToneMapping;
+renderer.toneMappingExposure = 0.88;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 main.prepend(renderer.domElement);
@@ -119,10 +120,12 @@ function aplicarCeu() { scene.background = ($('opCeu').checked && hdr) ? hdr : c
 
 const cenaPadrao = await fetch(BASE + 'cena.json').then(r => r.json()).catch(() => null);
 const solDir = new THREE.Vector3(...(cenaPadrao?.sol?.dir || [0.45, -0.67, 0.6])).normalize();
-const sun = new THREE.DirectionalLight(0xfff1df, (cenaPadrao?.sol?.energia || 4) * 2.0);
+const sun = new THREE.DirectionalLight(0xfff4e2, 2.4);
 sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
-sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 2;
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.035; sun.shadow.radius = 2;
 scene.add(sun, sun.target);
+const hemi = new THREE.HemisphereLight(0xcfe4ff, 0x3b352d, 0.24);
+scene.add(hemi);
 
 // piso neutro e bloco de escala (avatar = 5,3)
 const piso = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.MeshStandardMaterial({ color: 0x6b6b66, roughness: 0.85 }));
@@ -137,16 +140,16 @@ const escala = new THREE.Group();
 }
 scene.add(escala);
 
-// pós-processamento
+// pós-processamento (OutputPass antes do grade para o AgXToneMapping receber HDR intacto)
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.05, 0.4, 0.98));
-composer.addPass(new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, sat: { value: 1.15 }, con: { value: 1.06 } },
-  vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat; uniform float con; varying vec2 vUv; void main(){vec4 c=texture2D(tDiffuse,vUv); float l=dot(c.rgb,vec3(0.2126,0.7152,0.0722)); vec3 o=mix(vec3(l),c.rgb,sat); o=(o-0.5)*con+0.5; gl_FragColor=vec4(clamp(o,0.0,1.0),c.a);}'
-}));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(main.clientWidth || 1024, main.clientHeight || 768), 0.05, 0.4, 1.28));
 composer.addPass(new OutputPass());
+composer.addPass(new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, sat: { value: 1.12 }, con: { value: 1.08 }, gam: { value: 1.02 } },
+  vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat; uniform float con; uniform float gam; varying vec2 vUv; void main(){vec4 c=texture2D(tDiffuse,vUv); vec3 o=pow(max(c.rgb,0.0),vec3(gam)); float l=dot(o,vec3(0.2126,0.7152,0.0722)); o=mix(vec3(l),o,sat); o=(o-0.5)*con+0.5; gl_FragColor=vec4(clamp(o,0.0,1.0),c.a);}'
+}));
 
 function redimensionar() {
   const w = main.clientWidth, h = main.clientHeight;
@@ -257,7 +260,8 @@ async function carregar(it) {
   if (cenaAtual?.cameras) for (const [nome, c] of Object.entries(cenaAtual.cameras)) {
     const b = document.createElement('button'); b.textContent = nome.replace('cam_', ''); b.onclick = () => irCamera(c); C.appendChild(b);
   }
-  if (cenaAtual?.cameras?.cam_rua) irCamera(cenaAtual.cameras.cam_rua); else enquadrar(centro, raio, cenario);
+  const camPadrao = cenaAtual?.cameras?.cam_rua || Object.values(cenaAtual?.cameras || {})[0];   // cenários sem cam_rua abrem na primeira câmera
+  if (camPadrao) irCamera(camPadrao); else enquadrar(centro, raio, cenario);
   $('info').innerHTML = `<b style="color:var(--texto)">${it.nome}</b> · ${Math.round(tris).toLocaleString('pt-BR')} triângulos<br>` +
     `Tamanho (x · altura · profundidade): ${tam.x.toFixed(1)} · ${tam.y.toFixed(1)} · ${tam.z.toFixed(1)} un.<br>` +
     `Carregou em ${((performance.now() - t0) / 1000).toFixed(1)} s`;

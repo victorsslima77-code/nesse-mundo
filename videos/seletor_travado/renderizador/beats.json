@@ -1,0 +1,793 @@
+[
+ {
+  "i": 0,
+  "t0": 0,
+  "t1": 5,
+  "set": "p",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Léo parado com o \"1\"; a turma voa dos dois lados com o \"10\" aceso",
+  "alvos": [
+   {
+    "palavra": "neste",
+    "t": -0.2
+   },
+   {
+    "palavra": "mundo",
+    "t": 0.2,
+    "viagem": 0.45
+   },
+   {
+    "palavra": "seletor",
+    "t": 1.6,
+    "viagem": 0.85
+   },
+   {
+    "palavra": "gira",
+    "t": 2.98,
+    "viagem": 0.7
+   },
+   {
+    "palavra": "velocidade",
+    "t": 4.35,
+    "viagem": 0.8
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "t0": 5,
+  "t1": 8.95,
+  "set": "p",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "A turma gira e some; Léo fica sozinho",
+  "alvos": [
+   {
+    "palavra": "todo mundo",
+    "t": 5
+   },
+   {
+    "palavra": "eu",
+    "t": 6.3,
+    "viagem": 0.8
+   },
+   {
+    "palavra": "travado",
+    "t": 7.15,
+    "viagem": 0.55
+   },
+   {
+    "palavra": "nasci",
+    "t": 8.2,
+    "viagem": 0.7
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "t0": 8.95,
+  "t1": 12.35,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Tobias espera o Léo com a mão estendida",
+  "alvos": [
+   {
+    "palavra": "mas",
+    "t": 9
+   },
+   {
+    "palavra": "espera",
+    "t": 10.1,
+    "viagem": 0.9
+   },
+   {
+    "palavra": "entendi",
+    "t": 11.2,
+    "viagem": 0.85
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "t0": 12.35,
+  "t1": 13,
+  "set": "e",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "A escola e a fila no portão",
+  "alvos": [
+   {
+    "palavra": "escola",
+    "t": 12.4
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "t0": 13,
+  "t1": 15.15,
+  "set": "e",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Portão da escola: professor trava todos no 3",
+  "alvos": [
+   {
+    "palavra": "três",
+    "t": 13.15
+   },
+   {
+    "palavra": "ajustam",
+    "t": 14.08,
+    "viagem": 0.5
+   },
+   {
+    "palavra": "entrada",
+    "t": 14.78,
+    "viagem": 0.55
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "t0": 15.15,
+  "t1": 17.65,
+  "set": "e",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Último dia: todos pulam com o 10 liberado",
+  "alvos": [
+   {
+    "palavra": "último",
+    "t": 15.2
+   },
+   {
+    "palavra": "dez",
+    "t": 16.32,
+    "viagem": 0.75
+   },
+   {
+    "palavra": "liberado",
+    "t": 17.05,
+    "viagem": 0.65
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "t0": 17.65,
+  "t1": 21.9,
+  "set": "e",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Léo se apresenta e gira o seletor travado",
+  "alvos": [
+   {
+    "palavra": "nome",
+    "t": 17.75
+   },
+   {
+    "palavra": "seletor",
+    "t": 19.15,
+    "viagem": 0.8
+   },
+   {
+    "palavra": "vezes",
+    "t": 20.15,
+    "viagem": 0.75
+   },
+   {
+    "palavra": "um",
+    "t": 21.3,
+    "viagem": 0.7
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "t0": 21.9,
+  "t1": 25.05,
+  "set": "e",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Aperto de mão forte demais no Rafa",
+  "alvos": [
+   {
+    "palavra": "girar",
+    "t": 22
+   },
+   {
+    "palavra": "mãos",
+    "t": 22.8,
+    "viagem": 0.6
+   },
+   {
+    "palavra": "fortes",
+    "t": 23.85,
+    "viagem": 0.8
+   },
+   {
+    "palavra": "demais",
+    "t": 24.4,
+    "viagem": 0.5
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "t0": 25.05,
+  "t1": 29.2,
+  "set": "s",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Léo abre todos os potes da mãe",
+  "alvos": [
+   {
+    "palavra": "Léo",
+    "t": 25.15
+   },
+   {
+    "palavra": "potes",
+    "t": 25.95,
+    "viagem": 0.65
+   },
+   {
+    "palavra": "todos",
+    "t": 27.2,
+    "viagem": 0.75
+   },
+   {
+    "palavra": "picles",
+    "t": 27.85,
+    "viagem": 0.5
+   },
+   {
+    "palavra": "prego",
+    "t": 29,
+    "viagem": 0.45
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "t0": 29.2,
+  "t1": 32.7,
+  "set": "e",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "A turma sai como um risco de vento; Rafa zoa o Léo",
+  "alvos": [
+   {
+    "palavra": "saída",
+    "t": 29.3
+   },
+   {
+    "palavra": "risco",
+    "t": 30.7,
+    "viagem": 0.8
+   },
+   {
+    "palavra": "tartaruga",
+    "t": 31.75,
+    "viagem": 0.75
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "t0": 32.7,
+  "t1": 40.4,
+  "set": "e",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Léo e Tobias andam de mãos dadas, os dois no 1",
+  "alvos": [
+   {
+    "palavra": "só",
+    "t": 32.75
+   },
+   {
+    "palavra": "irmãozinho",
+    "t": 33.75,
+    "viagem": 0.7
+   },
+   {
+    "palavra": "um",
+    "t": 34.95,
+    "viagem": 0.65
+   },
+   {
+    "palavra": "lado",
+    "t": 35.9,
+    "viagem": 0.75
+   },
+   {
+    "palavra": "queria",
+    "t": 36.85,
+    "viagem": 0.85
+   },
+   {
+    "palavra": "Tobias",
+    "t": 37.6,
+    "viagem": 0.5
+   },
+   {
+    "palavra": "sorri",
+    "t": 38.75,
+    "viagem": 0.6
+   },
+   {
+    "palavra": "mão",
+    "t": 39.75,
+    "viagem": 0.8
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "t0": 40.4,
+  "t1": 41.8,
+  "set": "e",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "O sino da escola toca",
+  "alvos": [
+   {
+    "palavra": "último dia",
+    "t": 40.45
+   },
+   {
+    "palavra": "sinal",
+    "t": 41.3,
+    "viagem": 0.6
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "t0": 41.8,
+  "t1": 46.84,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "VUM: mil crianças disparam pela avenida; a ponte levadiça sobe",
+  "alvos": [
+   {
+    "palavra": "cidade",
+    "t": 41.85
+   },
+   {
+    "palavra": "dez",
+    "t": 42.82,
+    "viagem": 0.7
+   },
+   {
+    "palavra": "VUM",
+    "t": 43.6,
+    "viagem": 0.5
+   },
+   {
+    "palavra": "avenida",
+    "t": 45.1,
+    "viagem": 0.9
+   },
+   {
+    "palavra": "ponte",
+    "t": 46.1,
+    "viagem": 0.75
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "t0": 46.84,
+  "t1": 48.66,
+  "set": "p",
+  "light": "lateral",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "A ponte levadiça sobe",
+  "alvos": [
+   {
+    "palavra": "ponte",
+    "t": 46.9
+   },
+   {
+    "palavra": "subindo",
+    "t": 48,
+    "viagem": 0.65
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "t0": 48.66,
+  "t1": 50.35,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "No 10, ninguém consegue parar",
+  "alvos": [
+   {
+    "palavra": "dez",
+    "t": 48.75
+   },
+   {
+    "palavra": "parar",
+    "t": 49.85,
+    "viagem": 0.6
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "t0": 50.35,
+  "t1": 54.9,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Tobias solta a mão e gira o seletor até o 10",
+  "alvos": [
+   {
+    "palavra": "Tobias",
+    "t": 50.6
+   },
+   {
+    "palavra": "mão",
+    "t": 51.4,
+    "viagem": 0.6
+   },
+   {
+    "palavra": "seletor",
+    "t": 52.6,
+    "viagem": 0.75
+   },
+   {
+    "palavra": "dez",
+    "t": 54.1,
+    "viagem": 0.65
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "t0": 54.9,
+  "t1": 56.2,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Revelação: ele nunca foi lento",
+  "alvos": [
+   {
+    "palavra": "nunca",
+    "t": 55
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "t0": 56.2,
+  "t1": 58.75,
+  "set": "e",
+  "light": "memoria",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Lembrança: Tobias corre no 10 e volta para o 1 para andar com o Léo",
+  "alvos": [
+   {
+    "palavra": "todo dia",
+    "t": 56.3
+   },
+   {
+    "palavra": "um",
+    "t": 57.3,
+    "viagem": 0.6
+   },
+   {
+    "palavra": "comigo",
+    "t": 58.15,
+    "viagem": 0.7
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "t0": 58.75,
+  "t1": 60.45,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Tobias ultrapassa todos",
+  "alvos": [
+   {
+    "palavra": "passa",
+    "t": 58.95
+   },
+   {
+    "palavra": "todo mundo",
+    "t": 59.85,
+    "viagem": 0.65
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "t0": 60.45,
+  "t1": 61.85,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Para! A ponte!",
+  "alvos": [
+   {
+    "palavra": "para",
+    "t": 60.5
+   },
+   {
+    "palavra": "ponte",
+    "t": 61.4,
+    "viagem": 0.45
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "t0": 61.85,
+  "t1": 64.45,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "A turma freia na beirada; Tobias continua escorregando",
+  "alvos": [
+   {
+    "palavra": "freia",
+    "t": 62
+   },
+   {
+    "palavra": "beirada",
+    "t": 62.75,
+    "viagem": 0.6
+   },
+   {
+    "palavra": "Tobias",
+    "t": 63.75,
+    "viagem": 0.75
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "t0": 64.45,
+  "t1": 66,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Tobias escorrega e despenca",
+  "alvos": [
+   {
+    "palavra": "escorrega",
+    "t": 64.6
+   },
+   {
+    "palavra": "despenca",
+    "t": 65.55,
+    "viagem": 0.5
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "t0": 66,
+  "t1": 66.8,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Queda vista da água",
+  "alvos": [
+   {
+    "palavra": "cima",
+    "t": 66.1
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "t0": 66.8,
+  "t1": 69.05,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Léo longe demais, no 1",
+  "alvos": [
+   {
+    "palavra": "eu",
+    "t": 66.85
+   },
+   {
+    "palavra": "um",
+    "t": 67.62,
+    "viagem": 0.5
+   },
+   {
+    "palavra": "chegar",
+    "t": 68.4,
+    "viagem": 0.7513461344175596
+   }
+  ]
+ },
+ {
+  "i": 24,
+  "t0": 69.05,
+  "t1": 77.95,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Léo encara o seletor como um pote gigante; a trava quebra: 10, 11, 12",
+  "alvos": [
+   {
+    "palavra": "agarro",
+    "t": 69.45
+   },
+   {
+    "palavra": "pote",
+    "t": 70.85,
+    "viagem": 0.8
+   },
+   {
+    "palavra": "gigante",
+    "t": 71.8,
+    "viagem": 0.65
+   },
+   {
+    "palavra": "giro",
+    "t": 72.6,
+    "viagem": 0.55
+   },
+   {
+    "palavra": "giro",
+    "t": 73.25,
+    "viagem": 0.5
+   },
+   {
+    "palavra": "CRAC",
+    "t": 73.84,
+    "viagem": 0.45
+   },
+   {
+    "palavra": "trava",
+    "t": 74.85,
+    "viagem": 0.6
+   },
+   {
+    "palavra": "dez",
+    "t": 75.72,
+    "viagem": 0.55
+   },
+   {
+    "palavra": "onze",
+    "t": 76.5,
+    "viagem": 0.55
+   },
+   {
+    "palavra": "doze",
+    "t": 77.35,
+    "viagem": 0.6
+   }
+  ]
+ },
+ {
+  "i": 25,
+  "t0": 77.95,
+  "t1": 78.62,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "whoosh",
+  "desc": "Léo dispara no 12, salta da ponte e pega o Tobias a um palmo da água",
+  "alvos": [
+   {
+    "palavra": "FUUUM",
+    "t": 78
+   }
+  ]
+ },
+ {
+  "i": 26,
+  "t0": 78.62,
+  "t1": 81.3,
+  "set": "p",
+  "light": "frente",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Léo salta da ponte e pega o Tobias a um palmo da água",
+  "alvos": [
+   {
+    "palavra": "salto",
+    "t": 78.65
+   },
+   {
+    "palavra": "peguei",
+    "t": 79.22,
+    "viagem": 0.45
+   }
+  ]
+ },
+ {
+  "i": 27,
+  "t0": 81.3,
+  "t1": 84.5,
+  "set": "p",
+  "light": "fn",
+  "close": false,
+  "wide": false,
+  "sfx": "",
+  "desc": "Léo chega primeiro; a turma faz fila com os potes",
+  "alvos": [
+   {
+    "palavra": "dessa vez",
+    "t": 81.35
+   },
+   {
+    "palavra": "cheguei",
+    "t": 82.2,
+    "viagem": 0.65
+   },
+   {
+    "palavra": "potes",
+    "t": 83.55,
+    "viagem": 0.95
+   }
+  ]
+ }
+]

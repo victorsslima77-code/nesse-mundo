@@ -1,0 +1,6 @@
+// node render3.mjs nome so:f0-f1 so:f0-f1 ...
+import { openPage } from './render_srv.mjs'; import fs from 'fs'; const [nome, ...P] = process.argv.slice(2); fs.mkdirSync('frames', { recursive: true });
+for (const q of P) { const [so, r] = q.split(':'), [a, b] = r.split('-').map(Number); const todo = () => { const L = []; for (let f = a; f < b; f++) if (!fs.existsSync(`frames/f${String(f).padStart(5, '0')}.jpg`)) L.push(f); return L; };
+  let L = todo(); while (L.length) { let browser, page; try { ({ browser, page } = await openPage(`http://app.local/scene.html?w=1080&h=1920&so=${so}`, 540, 960)); await page.waitForFunction('window.READY===true', null, { timeout: 900000 }); let c = 0; const t0 = Date.now();
+      for (const f of L) { const d = await page.evaluate(t => window.renderAt(t, 0.95), f / 30); if (await page.evaluate(() => window.lost())) { console.log(nome, 'contexto perdido', f); break; } const fn = `frames/f${String(f).padStart(5, '0')}.jpg`; fs.writeFileSync(fn + '.tmp', Buffer.from(d.split(',')[1], 'base64')); fs.renameSync(fn + '.tmp', fn); if (++c % 30 === 0) console.log(nome, f, ((Date.now() - t0) / c / 1000).toFixed(2), 's/q'); if (c >= 350) break; } } catch (e) { console.log(nome, 'erro', e.message.split('\n')[0]); }
+    try { await browser.close(); } catch (e) { } L = todo(); } } console.log(nome, 'fim');

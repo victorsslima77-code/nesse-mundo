@@ -1,0 +1,213 @@
+O SELETOR TRAVADO: O FILME
+Roteiro de narração para o Gemini TTS (voz Charon)
+
+COMO GERAR
+- Cole o ESTILO GERAL no campo de instruções e gere cada parte em um áudio: parte_1.wav e parte_2.wav.
+- Mesma voz nas duas partes. Só voz, sem música.
+- As linhas entre colchetes são direção de atuação. Os títulos de capítulo com "##" não fazem parte da narração: apague antes de gerar.
+
+ESTILO GERAL
+Read in Brazilian Portuguese as a young male storyteller telling the biggest adventure of his life. Fast, excited, very expressive, big melodic intonation, clear diction. Deadpan on the jokes, sincere on the emotional moments. Short sentences, no long pauses between them. No whispering, no audible breaths. Keep the same voice from start to finish. Never read the brackets aloud.
+
+
+==================== PARTE 1 ====================
+
+## 1. O CADEADO
+[estilo: fast, excited, very expressive storyteller, no pauses]
+Neste mundo, todo mundo nasce com um seletor de velocidade no cinto. O meu tem um cadeado. E no dia em que o meu irmão caiu da ponte, eu descobri quem me trancou.
+
+Funciona assim. Gira no três, você corre. Gira no sete, você vira vento. Gira no dez, e ninguém consegue te parar. Nem você.
+
+Meu nome é Léo. E eu ando no um. Só no um. Desde sempre.
+
+A cidade toma café, vai trabalhar e volta para o almoço. E eu ainda estou atravessando a rua. Os pombos me ultrapassam. Uma vez, uma velhinha no dois me mandou sair da frente.
+
+Eu giro esse seletor mil vezes por dia. Ele nunca sai do lugar. Mas, de tanto girar, as minhas mãos ficaram fortes. Fortes demais.
+
+Léo, abre os potes! Minha mãe pede isso todo santo dia. Picles, geleia, mel, até o pote de prego. E cada dia ela fecha mais apertado. Eu nunca entendi por quê.
+
+E tem o Tobias, meu irmãozinho. Também no um. Ele me espera em toda esquina e segura a minha mão. O estranho é o tênis dele. Vive furado na sola. Como é que alguém fura um tênis andando no um?
+
+## 2. O MAIS RÁPIDO DA ESCOLA
+[estilo: fast, playful, then cold and menacing for the rival]
+Na escola, o máximo é três. O dez só é liberado no último dia de aula. Mas tem um aluno que usa escondido. O Rafa, da minha sala. Campeão de tudo. Ele não anda. Ele aparece.
+
+VUM! Bem no meio do pátio. Topete ruivo, camiseta roxa, sorriso de campeão. Sexta é o último dia! Eu quero a escola inteira no dez! Todo mundo ao mesmo tempo, direto para a ponte!
+
+O pátio explode de alegria. Aí ele para na minha frente. E você, tartaruga? Vai assistir? O Caio, que ri de tudo que o Rafa fala, quase cai no chão de tanto rir.
+
+Só que o Rafa olha para o meu cinto. E o sorriso some.
+
+Que cadeado curioso. Quem colocou isso em você?
+
+Ninguém, eu respondo. Eu nasci assim.
+
+Ele chega bem perto. Ninguém nasce trancado, Léo.
+
+VUM! Sumiu. E aquela frase ficou.
+
+## 3. ÍRIS
+[estilo: warm, funny, charmed, light]
+Na saída, a turma vira um risco de vento. Tchau, tartaruga! Em dois segundos, não sobra ninguém.
+
+Só que dessa vez sobrou. Uma menina da minha sala, parada no portão. A Íris. Engraçada, veloz, e com um defeito enorme. Ela é irmã gêmea do Rafa.
+
+Eu tento fazer pose. E tropeço. No um. Demorei quatro segundos para cair.
+
+Ela ri. Mas não ri de mim. Ela me estende a mão e pergunta: como é andar no um?
+
+Ninguém nunca tinha me perguntado isso. É assim, eu digo. Dá tempo de escutar as coisas.
+
+Ela olha em volta. Põe a mão no cinto. Clique. Um. E os olhos dela crescem. Tem passarinho nessa rua?
+
+Sempre teve, Íris.
+
+E nós três fomos andando. Eu, ela e o Tobias segurando vela.
+
+## 4. A PRAIA
+[estilo: warm, dreamy, happy, still lively]
+No dia seguinte, ela aparece na minha porta. Me leva num lugar devagar?
+
+Eu levei os dois para a praia. Sabe o que é o mar no dez? Um borrão azul. No um, cada onda tem um desenho. A Íris ficou uma hora inteira vendo as ondas nascerem.
+
+Tobias, busca três cocos gelados? O quiosque ficava do outro lado da praia. Ele voltou em dois segundos. Tinha fila? Não, ele diz. E esconde o tênis, soltando fumaça. Eu devia ter percebido. Mas eu estava olhando para ela.
+
+[estilo: soft, romantic, sincere]
+O sol começa a descer. A mão dela encosta na minha. Eu sempre passei pelo pôr do sol, ela diz. Nunca tinha ficado nele.
+
+Meu coração foi parar no dez. O resto de mim continuou no um.
+
+Eu junto toda a coragem. Íris, eu preciso te dizer uma coisa.
+
+[estilo: urgent, shocked, then cold and menacing]
+VUM! A areia explode. Topete ruivo. Sorriso de campeão. O Rafa. E ele diz três palavras que acabam com o meu dia. Bom trabalho, maninha.
+
+Bom trabalho?
+
+Ele agarra o meu cadeado e puxa. Nada. Puxa com as duas mãos. Nada. Um cadeado desse tamanho só serve para uma coisa, ele diz. Prender alguém mais rápido do que eu. Quer saber quem trancou você? Pergunta para a sua mãe.
+
+A Íris chora. Léo, eu não sabia que ele vinha atrás! Mas eu já tinha virado as costas.
+
+[estilo: deadpan, bitter, comedic timing]
+Sabe o que é pior do que ir embora com raiva? Ir embora com raiva no um. Levei vinte minutos para sair da praia.
+
+## 5. QUEM ME TRANCOU
+[estilo: serious, emotional, slower]
+Em casa, a mesa está cheia de potes. Eu não abro nenhum. Mãe, quem me trancou?
+
+O pano cai da mão dela. <long pause> Fui eu.
+
+No dia em que você engatinhou, o seu seletor girou sozinho. Dez. Onze. Doze. Ninguém nunca tinha visto um doze. Você atravessou a cidade engatinhando. E não conseguia parar. Eu te alcancei na ponte, a um palmo da água. Então eu tranquei você no um. E joguei a chave no mar.
+
+Eu passei a vida inteira achando que era o mais lento do mundo. E eu era o mais rápido.
+
+Você devia ter me contado! Eu gritei com a minha mãe. E, naquela noite, eu soltei até a mão do Tobias.
+
+[estilo: quiet, tender, then growing tension]
+Três da manhã. Alguém bate na janela. É a Íris. Descabelada, com os pés cheios de areia.
+
+Eu vim andando, ela diz. No um. Da praia até aqui.
+
+Por quê?
+
+Porque eu queria saber quanto custa chegar até você.
+
+Aí ela abre um desenho amassado. É a torre velha da ponte. E, dentro dela, um seletor gigante, esquecido há cem anos. O seletor que manda em todos os outros. O Rafa achou. Amanhã, quando mil seletores baterem no dez ao mesmo tempo, ele acorda. E puxa a velocidade da cidade inteira. Todos vão ficar no um. Para sempre. Menos ele.
+
+
+==================== PARTE 2 ====================
+
+## 6. O ÚLTIMO DIA
+[estilo: fast, excited storyteller, tension rising]
+Sexta-feira. Último dia de aula. O plano era simples. A Íris sobe na torre e trava a máquina. Eu aviso a turma antes do sinal. O plano só tinha um defeito. Eu. No um.
+
+Saí de casa às cinco da manhã. Ao meio-dia, eu ainda estava na avenida, com o Tobias segurando a minha mão.
+
+Não gira! É uma armadilha! Eu grito até ficar sem voz. Mas quem escuta a tartaruga? O Caio dá risada. Fica aí com o seu um!
+
+[estilo: urgent, breathless, fast]
+O sinal toca. No alto da torre, o Rafa levanta os braços. Cinco! Quatro! Três! Dois! Um!
+
+Clique. Mil seletores no dez. VUM! A multidão dispara pela avenida, direto para a ponte do rio.
+
+E lá em cima, o seletor gigante acorda. A Íris puxa com toda a força. Ele não se mexe. A torre treme. E a ponte começa a abrir.
+
+Rafa, para! Eles vão cair!
+
+O Rafa nem pisca. É só eles frearem.
+
+Mas, no dez, ninguém consegue frear.
+
+## 7. O RESGATE
+[estilo: emotional, intense, fast]
+Aí o Tobias solta a minha mão. Desculpa, Léo. E põe os dedos no cinto. Clique. Dez.
+
+O meu irmão nunca foi lento. Todo dia, ele girava para o um só para andar comigo. O tênis furado. Os cocos em dois segundos. Estava tudo na minha cara.
+
+[estilo: urgent, breathless, fast]
+Ele vira um risco verde. Passa por cem. Passa por mil. Chega na frente de todo mundo e abre os braços. A ponte! Gira para o um! Gira para o um!
+
+A turma gira. Os tênis gritam no asfalto. O Caio para com a ponta do pé no vazio. Todo mundo parou.
+
+Menos o Tobias. Ele escorrega na beirada. E cai.
+
+E eu estou do outro lado da avenida. No um. Eu nunca vou chegar.
+
+Eu agarro o cadeado. Giro. Nada. Giro. Nada. E aí eu lembro da voz da minha mãe. Léo, abre os potes.
+
+[estilo: soft, emotional, sudden realization]
+<long pause> Todo dia. Cada dia mais apertado. Ela jogou a chave no mar e se arrependeu. Então ela me deu potes. A chave sempre foi a minha mão.
+
+[estilo: explosive, triumphant, fast]
+É só um pote, Léo. Giro! Giro! CRAC! O cadeado explode! Dez! Onze! Doze! FUUUUM!
+
+O mundo inteiro para. As gotas param no ar. Os pombos param no ar. Dessa vez, sou eu que passo por eles.
+
+Eu atravesso a avenida. Pulo no vazio. E agarro o Tobias a um palmo da água.
+
+[estilo: tender, warm, light humor]
+Ele abre um olho. Você demorou.
+
+Eu aperto ele bem forte. Desculpa. É que eu vim do um.
+
+## 8. O POTE GIGANTE
+[estilo: tense, dark, then determined]
+Mas a torre acende. E o número no meu cinto despenca. Doze. Oito. Três. Um. O meu e o de todo mundo. A cidade inteira, travada no um.
+
+No alto da ponte, o cinto do Rafa brilha vermelho. Doze. Acabou, tartaruga! Agora só eu corro!
+
+Em volta de mim, é puro pânico. O Caio está chorando. Como é que se anda assim? Eu estendo a mão para ele. Um pé. Depois o outro. Vem comigo.
+
+E eu vou andando para a torre. Devagar. O Rafa dá uma gargalhada e vem para cima de mim. No doze!
+
+[estilo: deadpan, confident, comedic timing]
+Só que ele esqueceu uma coisa. No doze, ninguém consegue frear. Então eu dou um passo para o lado. Um.
+
+Ele passa reto. TCHIBUUUUM!
+
+[estilo: urgent, emotional, building to triumph]
+Na torre, a Íris está pendurada no seletor gigante. Não gira, Léo! É duro demais!
+
+Eu olho para aquilo. Redondo. Serrilhado. Emperrado. E começo a rir. Íris, isso é só um pote. Um pote gigante.
+
+A mão dela em cima da minha. A do Tobias em cima da dela. E a do Caio em cima de todas. Giro! Giro! CRAC! BUUUUUM!
+
+Uma onda de luz varre a cidade. E cada pessoa recebe de volta o seu número.
+
+## 9. QUEM ESPERA
+[estilo: warm, emotional, hopeful]
+O Rafa sai do rio, pingando. O cinto dele parou no um. Ninguém ajuda. Ele tenta andar e tropeça. Eu sempre cheguei primeiro, ele diz baixinho. E nunca tinha ninguém lá.
+
+Eu desço até a margem e estendo a mão. Vem. A gente espera. A Íris segura a outra.
+
+[estilo: light, romantic, funny]
+No fim da tarde, a gente volta para a praia. A Íris gira o seletor. Clique. Um. Você ainda me deve uma frase, ela diz.
+
+Eu perco a voz. E ela me dá um beijo na bochecha. Dez! Onze! Doze! FUUUUM! Fui parar do outro lado da praia.
+
+Voltei andando.
+
+[estilo: warm, emotional, hopeful]
+Hoje eu posso ser o mais rápido do mundo. Mas, toda manhã, eu giro para o um. O Tobias também. E a gente vai de mãos dadas. Porque correndo a gente chega primeiro. Mas é devagar que a gente chega junto.
+
+E em casa, minha mãe me espera com a mesa cheia. Eu abraço ela bem forte. E abro todos os potes.
