@@ -145,6 +145,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `pao_queimado` | `PROP_PAO_QUEIMADO` | Props/Personagem | Assadeira de ferro (`assadeira`, alças em x ±1,62) com 6 pães carbonizados soltos `pao_0..5`; brasa em `pq_brasa` (emissivo 0,7). Pão normal: clareie `pq_casca` e `pq_pestana` | 3,3 × 2,0 × 0,6 | `scripts/modelos/pao_queimado.py` |
 | `cachorro` | `PERSONAGEM_CACHORRO` | Personagens | Vira-lata caramelo de blocos, bravo, coleira azul. Pivôs (vazios): `cachorro`, `cachorro_cabeca`, `cachorro_mandibula`, `cachorro_orelha_e/d`, `cachorro_perna_de/dd/te/td`, `cachorro_rabo`. Frente −Y, patas em z 0 | 1,6 × 4,4 × 3,3 | `scripts/modelos/cachorro.py` |
 | `gol_futebol` | `PROP_GOL_FUTEBOL` | Props/Jogo | Gol (boca em y 0, aberta para −Y): `gol_trave`, `gol_rede` (desloque vértices em +Y para balançar), `bola` (raio 0,5, em (0, −6, 0,5)). Sólidos: postes x ±9, travessão z 7,2 | 18,4 × 4,7 × 7,4 | `scripts/modelos/gol_futebol.py` |
+| `fim_da_cidade` | `CENARIO_FIM_DA_CIDADE` | Cenarios | Fim da cidade (episódio do dia que se repete): rua de bairro que se desfaz em cubos (asfalto, calçada, grama e terra) até uma borda sobre o vazio, últimas casas e árvores meio desfeitas em cubos flutuando, vidro do tamanho do céu com versão inteira e rachada (seção própria abaixo) | 640 de chão × 480 (vidro 1800 × 950) | `scripts/modelos/fim_da_cidade.py` |
 | `bandeira_chegada` | `PROP_BANDEIRA_CHEGADA` | Props/Jogo | Bandeira de chegada de fase: base de pedra, mastro branco com anéis e bola dourados, pano quadriculado `bandeira_pano` (UV 0..1, ondulável no three.js), bandeira para +X | 3,6 × 3,6 × 17 | `scripts/modelos/bandeira_chegada.py` |
 | `fase_lava` | `CENARIO_FASE_LAVA` | Cenarios | Fase de lava de videogame (seção própria abaixo) | 520 × 610 | `scripts/modelos/fase_lava.py` |
 | `fase_castelo` | `CENARIO_FASE_CASTELO` | Cenarios | Fase do castelo sobre as nuvens (seção própria abaixo) | 320 × 340 | `scripts/modelos/fase_castelo.py` |
@@ -1018,3 +1019,19 @@ Interior da torre velha da ponte (episódio "O seletor travado: o filme"). Orige
 | Outros | caixotes (5,6, −9,6), (−5,6, −10), (−14, −10,2); barris (−14,6, −6,6), (−12,6, −7,2); contrapesos (−7,2, 0,2) e (7,2, −1,2) a partir de z 9,8 | Lâmpadas `sm_lampada_*` em z 14,25 |
 
 Câmeras (`CAM_SALA_MAQUINA`): `cam_sm_geral`, `cam_sm_frontal`, `cam_sm_tablado`, `cam_sm_varanda`, `cam_sm_alto`. Sólidos: `sm_tablado_*`, `sm_painel`, `sm_roda`, `sm_mancal_*`, `sm_tubo_base_*`, `sm_tubo_vidro_*`, `sm_caixote_*`, `sm_barril_*`, `sm_alcapao_gradil`, `sm_contrapeso_*`, paredes `sm_frente_*`, `sm_lado_*`, `sm_parede_fundo`.
+
+## Cenário: FIM DA CIDADE (coleção `CENARIO_FIM_DA_CIDADE`)
+
+Episódio "O dia que se repete há 100 anos". A rua corre ao longo de **+Y** (o Léo corre para +Y rumo ao vidro). Mesmas medidas da rua da escola: asfalto x ±12 (topo z 0), calçadas 12–23 (topo z 0,55), grama além (z −0,05), faixa amarela dupla em x ±0,25–0,6.
+
+- **Chão inteiro:** y −420 a −20 (`fc_rua`, `fc_calcada_l/o`, `fc_guia_l/o`, `fc_grama_inteira`, `fc_terra_inteira`).
+- **Chão em cubos (2 × 2):** y −20 a 60. `fc_cubos_asf/calc/grama` (topo) + `fc_cubos_terra` (terra embaixo, fundo irregular); `fc_soltos_*` são os cubos que já flutuam. Uma "língua" de asfalto em x ±4 segue inteira até a **borda em y ≈ 58** (ponto do soco: Léo em (0, 57, 0)).
+- **Casas inteiras** (fachada para a rua): `fc_casa_l1` (x 34, y −150), `fc_casa_l2` (y −110), `fc_casa_o1` (x −34, y −140), `fc_casa_o2` (y −100). Lotes com cerca, caminho e caixa de correio.
+- **Casas em cubos (1,5):** `fc_casa_l3` (x 34, y −68, pouco desfeita), `fc_casa_o3` (x −34, y −58, metade), `fc_casa_l4` (x 34, y −28, quase toda solta); peças `<casa>_sid/tel/vid/luz/porta/base` e `<casa>_solto_*` (cubos no ar). Janelas `luz` acendem à noite.
+- **Árvores:** 9 inteiras (`fc_arvore_*`) e 2 em cubos (`fc_arvore_cubos_l` em (28, −46), `fc_arvore_cubos_o` em (−28, −32)).
+- **Postes:** `fc_poste_0..4` (y −190 a −32, alternando os lados, lâmpada `fc_lampada` emissiva) e `fc_poste_solto` (tombado, flutuando em (9, 22, 7)). **Carro** vermelho em (−9, −42) com a traseira virando cubos (`fc_carro_cubos`). **Placa** "SEM SAÍDA" em (14,2, −24).
+- **Vazio:** `fc_vazio` (escuro, z −150) com grade azul luminosa `fc_grade_vazio` (quadrados de 20).
+- **Vidro:** `fc_vidro` em **y 64** (x ±900, z −150 a 800; alfa 0,09) + reflexos diagonais `fc_vidro_brilho`. **Rachado:** `fc_rachaduras` (raios e teia luminosos, impacto em (0, 63,9, 4,6)) e `fc_cacos` (14 cacos); para o vidro inteiro, esconda os dois. No three.js, o olho e a sala do alienígena entram atrás do vidro (y > 64).
+- **Noite (23h50):** as cores e as luzes são do three.js; as lâmpadas e as janelas `luz` já são emissivas.
+- **Câmeras** (`CAM_FIM_DA_CIDADE`): `cam_fc_rua` (0, −125, 7) → (0, 0, 9), 55°; `cam_fc_aerea` (95, −175, 115) → (0, −20, 0); `cam_fc_casas` (−14, −175, 9) → (30, −60, 8), 50°; `cam_fc_casa_cubos` (−6, −48, 4) → (34, −24, 12), 62°; `cam_fc_borda` (−9, 38, 4,5) → (2, 66, 10), 66°; `cam_fc_vidro_baixo` (0,5, 53, 2,4) → (0, 64, 40), 72°; `cam_fc_lado_borda` (28, 50, 6) → (0, 62, 2), 58°.
+- **Sólidos para colisão:** `fc_rua`, `fc_calcada_*`, `fc_cubos_*` (piso), corpos das casas (`*_corpo`, `*_sid`, `*_base`), `fc_carro_lataria`, `fc_poste_*`, `fc_placa_haste`, troncos `*_tronco` e `fc_vidro` (parede em y 64).

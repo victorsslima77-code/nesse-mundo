@@ -253,6 +253,13 @@
    "descricao": "Fase de lava de videogame: mar de lava, caminho de pedras flutuantes, botão de pressão, pedra elevadora, plataforma final com portal, paredões com cachoeiras de lava e vulcão. 520 x 610."
   },
   {
+   "nome": "fim_da_cidade",
+   "tipo": "cenario",
+   "glb": "fim_da_cidade.glb",
+   "cena": "fim_da_cidade.json",
+   "descricao": "Fim da cidade: rua de bairro que se desfaz em cubos até uma borda sobre o vazio, últimas casas meio desfeitas, vidro do tamanho do céu em y 64 (fc_vidro) com rachaduras (fc_rachaduras, fc_cacos)"
+  },
+  {
    "nome": "fundo_espacial",
    "tipo": "cenario",
    "glb": "fundo_espacial.glb",
