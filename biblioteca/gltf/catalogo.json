@@ -316,6 +316,13 @@
    "descricao": "Avenida de cidade sobre rio largo com ponte levadiça de duas folhas de aço (plv_folha_s/n giráveis), pilares de pedra, 4 torres de tijolo com cabine de vidro, cancelas, semáforos, prédios com lojas, cais com gradil, postes, árvores e morros."
   },
   {
+   "nome": "praca_festival",
+   "tipo": "cenario",
+   "glb": "praca_festival.glb",
+   "cena": "praca_festival.json",
+   "descricao": "Praça do festival: calçamento de pedra 56 x 56 com chafariz no centro, coreto ao norte, canteiros com árvores, bancos e postes; rua em volta; sobrados coloridos com lojas e a prefeitura com torre do relógio; rua da escola saindo ao sul. ~280 x 280."
+  },
+  {
    "nome": "praia",
    "tipo": "cenario",
    "glb": "praia.glb",
