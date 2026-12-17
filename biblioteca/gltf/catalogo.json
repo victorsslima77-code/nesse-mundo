@@ -1,0 +1,879 @@
+{
+ "itens": [
+  {
+   "nome": "PERSONAGEM_ANJO_GUARDA",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_ANJO_GUARDA.glb",
+   "catalogo": "Personagens",
+   "descricao": "Avatar R6 de anjo da guarda com duas variantes trocáveis no mesmo rig: Anjo Perfeito (túnica impecável, broche de estrela, auréola com estrelas, asas duplas cheias) e Mila Estranha (túnica folgada com cinto torto e remendo, mangas compridas, auréola torta com curativo, asinhas minúsculas assimétricas). Mesmos ossos e rosto do kit."
+  },
+  {
+   "nome": "PERSONAGEM_CACHORRO",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_CACHORRO.glb",
+   "catalogo": "Personagens",
+   "descricao": "Cachorro vira-lata caramelo de blocos, com cabeça, mandíbula, orelhas, pernas e rabo articulados."
+  },
+  {
+   "nome": "PERSONAGEM_CAPITAO",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_CAPITAO.glb",
+   "catalogo": "Personagens",
+   "descricao": "Capitão do submarino de blocos: farda branca com botões e condecorações pintados, dragonas douradas, calça azul-marinho com faixa, quepe branco com pala. Sem cabelo fixo (use cabelos_destaque)."
+  },
+  {
+   "nome": "PERSONAGEM_DEMONIO",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_DEMONIO.glb",
+   "catalogo": "Personagens",
+   "descricao": "Demônio de pedra vulcânica rachada em brasa (transformação do Nilo): armadura em peças soltas, peito aberto com núcleo, elmo fechado de cavaleiro, chifres enrolados, capa queimada e tridente."
+  },
+  {
+   "nome": "PERSONAGEM_FERREIRO",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_FERREIRO.glb",
+   "catalogo": "Personagens",
+   "descricao": "Ferreiro grandalhão de blocos: careca com cabelo grisalho dos lados, barba castanha cheia, avental de couro com rebites, braçadeiras, cinto com tenaz, botas pesadas e martelo na mão direita. Mesmos ossos e faixa de rosto do protagonista."
+  },
+  {
+   "nome": "PERSONAGEM_FIGURANTE_cacheado",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_FIGURANTE_cacheado.glb",
+   "catalogo": "Personagens",
+   "descricao": "Figurante de blocos, cabelo cacheado (mesmo modelo, outro cabelo)"
+  },
+  {
+   "nome": "PERSONAGEM_FIGURANTE_curto",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_FIGURANTE_curto.glb",
+   "catalogo": "Personagens",
+   "descricao": "Figurante de blocos, cabelo curto: camiseta e calça de uma cor só (cores trocáveis pelos materiais fig_*); mesmos ossos e rosto do protagonista"
+  },
+  {
+   "nome": "PERSONAGEM_FIGURANTE_longo",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_FIGURANTE_longo.glb",
+   "catalogo": "Personagens",
+   "descricao": "Figurante de blocos, cabelo longo com rabo de cavalo (mesmo modelo, outro cabelo)"
+  },
+  {
+   "nome": "PERSONAGEM_GIGANTE_NEVE",
+   "tipo": "avatar",
+   "glb": "gigante_neve.glb",
+   "catalogo": "Personagens",
+   "descricao": "Gigante de pedra e neve (~118), olhos de gelo, pálpebras móveis."
+  },
+  {
+   "nome": "PERSONAGEM_GUARDA_POCO",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_GUARDA_POCO.glb",
+   "catalogo": "Personagens",
+   "descricao": "Guarda do poço de blocos: farda cinza-azulada com distintivo de latão e tarja GUARDA pintados na peça, calça escura com faixa, botas pretas, cinto, rádio de ombro, capacete com aba e lanterna na mão direita (luz gp_lanterna_luz). Sem arma, sem cabelo (o capacete cobre)."
+  },
+  {
+   "nome": "PERSONAGEM_MECANICO",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_MECANICO.glb",
+   "catalogo": "Personagens",
+   "descricao": "Seu Bento, mecânico de blocos: macacão azul com zíper, crachá BENTO e graxa pintados na peça, luvas de couro, botas, cinto de ferramentas e rádio de cinto (mec_radio, luz mec_radio_luz). Sem cabelo fixo (usar cabelo_repicado grisalho)."
+  },
+  {
+   "nome": "PERSONAGEM_MONSTRO_VOADOR",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_MONSTRO_VOADOR.glb",
+   "catalogo": "Personagens",
+   "descricao": "Gárgula alada gigante (~17 de altura, envergadura ~38): corpo musculoso cor de cobre manchado, crânio ósseo com cristas, asas membranosas ocre com dedos articulados, mandíbula e garras."
+  },
+  {
+   "nome": "PERSONAGEM_NILO",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_NILO.glb",
+   "catalogo": "Personagens",
+   "descricao": "Nilo: menino franzino de vila antiga, túnica remendada, cabelo vinho com pontas em brasa e mechas em forma de chifrinhos, olhos de fogo."
+  },
+  {
+   "nome": "PERSONAGEM_PADRE",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_PADRE.glb",
+   "catalogo": "Personagens",
+   "descricao": "Padre de vila antiga: hábito marrom com capuz abaixado, corda na cintura, crucifixo, sandálias, careca com cabelo branco dos lados e livro."
+  },
+  {
+   "nome": "PERSONAGEM_PREFEITO",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_PREFEITO.glb",
+   "catalogo": "Personagens",
+   "descricao": "Prefeito de blocos: terno escuro, camisa branca, gravata vermelha e faixa diagonal verde-dourada pintados na peca; sem cabelo fixo para usar cabelos_destaque."
+  },
+  {
+   "nome": "PERSONAGEM_PROTAGONISTA",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_PROTAGONISTA.glb",
+   "catalogo": "Personagens",
+   "descricao": "Protagonista do canal: avatar de blocos (5,3 de altura), jaqueta laranja aberta com gola abaixada, camiseta preta, jeans grafite rasgado no joelho, luvas pretas sem dedos, botas pretas, cabelo preto espetado para cima, curativo na bochecha. Esqueleto com ossos nos pivôs; rosto em camadas do kit (presets protagonista_*), curativo fixo."
+  },
+  {
+   "nome": "PERSONAGEM_REI",
+   "tipo": "avatar",
+   "glb": "rei.glb",
+   "catalogo": "Personagens",
+   "descricao": "Rei rabugento: barba e cabelo pretos com pontas verdes, coroa, manto verde, cetro de esmeralda."
+  },
+  {
+   "nome": "PERSONAGEM_VACA",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_VACA.glb",
+   "catalogo": "Personagens",
+   "descricao": "Vaca de blocos malhada (manchas pintadas na superfície), focinho rosa, chifres, sino; pivôs para cabeça, pernas, rabo e sino. ~3,3 x 7,6 x 4,9."
+  },
+  {
+   "nome": "PERSONAGEM_ZUMBI",
+   "tipo": "avatar",
+   "glb": "props/PERSONAGEM_ZUMBI.glb",
+   "catalogo": "Personagens",
+   "descricao": "Zumbi de blocos versão família: pele verde-acinzentada, camisa e calça rasgadas pintadas na peça, cabelo ralo; cores por material para a horda."
+  },
+  {
+   "nome": "bunker_patio",
+   "tipo": "cenario",
+   "glb": "bunker_patio.glb",
+   "cena": "bunker_patio.json",
+   "descricao": "Bunker dos sobreviventes: barricada com trecho quebrável, abrigo com beliches e vaga da placa, garagem com portão derrubável e vaga do ônibus, horta, pátio com vaga da rampa. Mesmo sistema da cidade_muralha."
+  },
+  {
+   "nome": "cabine_capitao",
+   "tipo": "cenario",
+   "glb": "cabine_capitao.glb",
+   "cena": "cabine_capitao.json",
+   "descricao": "Cabine do capitão do submarino: vigias para o mar, console com painel do ar e luz verde, radar, alavanca de subida, periscópio, cadeira, mesa de cartas, grade do duto."
+  },
+  {
+   "nome": "campo_milho",
+   "tipo": "cenario",
+   "glb": "campo_milho.glb",
+   "cena": "campo_milho.json",
+   "descricao": "Campo de milho extenso com clareira central gramada, estrada de terra, espantalho e árvores/arbustos detalhados reaproveitados da biblioteca, cercas, fardos de feno, celeiro vermelho, silo, moinho e colinas verdes 360°."
+  },
+  {
+   "nome": "campo_planeta",
+   "tipo": "cenario",
+   "glb": "campo_planeta.glb",
+   "cena": "campo_planeta.json",
+   "descricao": "Campo do planeta ao redor do trilho em anel (episódio do trem): vale verde vivo em z = −3 na faixa do anel (R = 160), clareira florida em θ = 0 com grande carvalho de balanço, banco, trilha de terra, cerca rústica e fardos de feno; lago com píer de madeira, barco, vitórias-régias e taboas; casinhas de campo, celeiro vermelho e moinho nas colinas; bosques densos (~330 árvores) e cordilheira fechando 360° o horizonte. 1840 × 1840."
+  },
+  {
+   "nome": "casinha_heroi",
+   "tipo": "cenario",
+   "glb": "casinha_heroi.glb",
+   "cena": "casinha_heroi.json",
+   "descricao": "Casinha do herói: exterior de taipa e palha e interior mobiliado (cama, segunda cama, lareira, mesa, riscos dos dias na parede)."
+  },
+  {
+   "nome": "castelo_rei",
+   "tipo": "cenario",
+   "glb": "castelo_rei.glb",
+   "catalogo": "Cenarios",
+   "descricao": "Castelo de pedra nevado sobre morro: muralha, 4 torres cônicas, menagem com sacada, grade levadiça."
+  },
+  {
+   "nome": "cidade_casco",
+   "tipo": "cenario",
+   "glb": "cidade_casco.glb",
+   "cena": "cidade_casco.json",
+   "descricao": "Vila de pescadores sobre o casco da tartaruga_gigante (mesma origem): chão de pedra no domo, ~200 casinhas coloridas em anéis, 6 ruas radiais, praça no topo com coreto, farol listrado, mureta da borda, portão com a placa da regra (face placa_regra_face), escadaria até a borda da frente e escada de corda até o pescoço, postes, árvores, píeres com barcos."
+  },
+  {
+   "nome": "cidade_chuva_sol",
+   "tipo": "cenario",
+   "glb": "cidade_chuva_sol.glb",
+   "cena": "cidade_chuva_sol.json",
+   "descricao": "Cidade dividida ao meio (Chuva x<0, Sol x>0) com fronteira energizada, placa da regra, quiosque de agua, casas/arvores da biblioteca e colinas 360."
+  },
+  {
+   "nome": "cidade_muralha",
+   "tipo": "cenario",
+   "glb": "cidade_muralha.glb",
+   "cena": "cidade_muralha.json",
+   "descricao": "Cidade tomada por zumbis cercada por muro gigante de concreto (y 60..66, altura 42) com arame farpado e holofotes; rua do muro, cidade abandonada, carro do alarme e o outro lado com estrada livre. Usa o mesmo sistema do bunker_patio."
+  },
+  {
+   "nome": "dois_reinos",
+   "tipo": "cenario",
+   "glb": "dois_reinos.glb",
+   "cena": "dois_reinos.json",
+   "descricao": "Vale dos dois reinos cortado por uma linha reta (noite x<0, dia x>0): plantações em retalhos, sebes, estradas, florestas, castelo e vila de cada lado, poço seco, lago, forja, placas da regra, montanha nevada central."
+  },
+  {
+   "nome": "dutos_ventilacao",
+   "tipo": "cenario",
+   "glb": "dutos_ventilacao.glb",
+   "cena": "dutos_ventilacao.json",
+   "descricao": "Duto de ventilação por dentro (para engatinhar): chapa com emendas e rebites, grades no piso com a luz do cômodo embaixo, curva e grade da ponta."
+  },
+  {
+   "nome": "escola",
+   "tipo": "cenario",
+   "glb": "escola.glb",
+   "cena": "cena.json",
+   "descricao": "Escola Vale Verde, rua e bairro"
+  },
+  {
+   "nome": "escola_bruxaria",
+   "tipo": "cenario",
+   "glb": "escola_bruxaria.glb",
+   "cena": "escola_bruxaria.json",
+   "descricao": "Escola de bruxaria gótica (design próprio): claustro com arcadas ogivais, pátio com chafariz, salão com portal de arcos escalonados e rosácea, torre com agulha de ardósia, montanhas."
+  },
+  {
+   "nome": "esportes",
+   "tipo": "cenario",
+   "glb": "esportes.glb",
+   "cena": "esportes.json",
+   "descricao": "Complexo esportivo da escola: pista de atletismo de 6 raias, arquibancada, refletores e piscina 50x25 com raias, blocos e banco"
+  },
+  {
+   "nome": "fabrica_racao",
+   "tipo": "cenario",
+   "glb": "fabrica_racao.glb",
+   "cena": "fabrica_racao.json",
+   "descricao": "Fábrica de ração escondida (cozinha do capitão): esteira, funil e gaiolas das baratas, moedor com engrenagens, tanques, latas, fogão de luxo, grade do duto que cai."
+  },
+  {
+   "nome": "fase_castelo",
+   "tipo": "cenario",
+   "glb": "fase_castelo.glb",
+   "cena": "fase_castelo.json",
+   "descricao": "Fase do castelo de videogame (design próprio): ilhas flutuantes sobre as nuvens, blocos de pedra flutuando, plataforma suspensa, castelo de tijolo com torres de telhado vermelho e vaga da bandeira de chegada. 320 x 340."
+  },
+  {
+   "nome": "fase_lava",
+   "tipo": "cenario",
+   "glb": "fase_lava.glb",
+   "cena": "fase_lava.json",
+   "descricao": "Fase de lava de videogame: mar de lava, caminho de pedras flutuantes, botão de pressão, pedra elevadora, plataforma final com portal, paredões com cachoeiras de lava e vulcão. 520 x 610."
+  },
+  {
+   "nome": "fundo_espacial",
+   "tipo": "cenario",
+   "glb": "fundo_espacial.glb",
+   "cena": "fundo_espacial.json",
+   "descricao": "Domo de céu espacial (esfera invertida R 4000) com estrelas, Via Láctea, nebulosas e sol distante; emissivo. Textura 8192x4096 gerada por fundo_espacial_tex.py."
+  },
+  {
+   "nome": "montanha_neve",
+   "tipo": "cenario",
+   "glb": "montanha_neve.glb",
+   "catalogo": "Cenarios",
+   "descricao": "Montanha nevada com planalto do gigante e cordilheira (use threejs/neve_shader.js no material mon_neve)."
+  },
+  {
+   "nome": "poco_planeta",
+   "tipo": "cenario",
+   "glb": "poco_planeta.glb",
+   "cena": "poco_planeta.json",
+   "descricao": "Poço que atravessa o planeta com a cidade nas paredes: núcleo de lava, andares dos pobres (barracos de chapa), zona do meio com canos e andaimes, grade de ferro com 4 portões (z 410), andares dos ricos (sobrados claros) e funil com claraboias e o gargalo da escotilha (z 650)."
+  },
+  {
+   "nome": "ponte_desabada",
+   "tipo": "cenario",
+   "glb": "ponte_desabada.glb",
+   "cena": "ponte_desabada.json",
+   "descricao": "Ponte rodoviaria de concreto sobre ravina com rio ao fundo, arcos estruturais, postes, placa de perigo, floresta densa e colinas 360 graus, com vao central desabado em lajes e entulho separados para animacao. 840 x 840."
+  },
+  {
+   "nome": "ponte_levadica",
+   "tipo": "cenario",
+   "glb": "ponte_levadica.glb",
+   "cena": "ponte_levadica.json",
+   "descricao": "Avenida de cidade sobre rio largo com ponte levadiça de duas folhas de aço (plv_folha_s/n giráveis), pilares de pedra, 4 torres de tijolo com cabine de vidro, cancelas, semáforos, prédios com lojas, cais com gradil, postes, árvores e morros."
+  },
+  {
+   "nome": "praia",
+   "tipo": "cenario",
+   "glb": "praia.glb",
+   "cena": "praia.json",
+   "descricao": "Praia em enseada: areia com restinga, mar com fundo inclinado, coqueiros, guarda-sóis, quiosque, salva-vidas, barcos, calçadão de ondas e avenida (vídeo 'Poder de tartaruga')"
+  },
+  {
+   "nome": "praia_detalhada",
+   "tipo": "cenario",
+   "glb": "praia_detalhada.glb",
+   "cena": "praia_detalhada.json",
+   "descricao": "Praia em enseada detalhada: areia pisada, coqueiros 3D, morros de granito com mata, quiosque, torre, objetos e cidade à beira-mar."
+  },
+  {
+   "nome": "quarto_infantil",
+   "tipo": "cenario",
+   "glb": "quarto_infantil.glb",
+   "cena": "quarto_infantil.json",
+   "descricao": "Quarto infantil do Leo: piso de tabuas PBR, paredes listradas, cama com vao embaixo, criado-mudo com abajur solto (qi_abajur), escrivaninha, estante, tapete, poster, porta com viga travando (qi_viga_porta), janela inteira/quebrada com arvore tombavel (qi_arvore_queda) e teto central destacavel para desabamento. 38 x 32 x 14."
+  },
+  {
+   "nome": "sala_maquina",
+   "tipo": "cenario",
+   "glb": "sala_maquina.glb",
+   "cena": "sala_maquina.json",
+   "descricao": "Sala da máquina da torre velha da ponte: seletor mestre gigante em forma de tampa de pote, engrenagens, tubos de energia, painel com alavanca, varanda, alçapão com escada."
+  },
+  {
+   "nome": "submarino_exterior",
+   "tipo": "cenario",
+   "glb": "submarino_exterior.glb",
+   "cena": "submarino_exterior.json",
+   "descricao": "Submarino gigante por fora (casco, vela com escotilha do topo, periscópio, lemes, hélice, faróis, janelas acesas) + fundo do mar com pedras, algas, corais e a borda da fossa."
+  },
+  {
+   "nome": "submarino_interior",
+   "tipo": "cenario",
+   "glb": "submarino_interior.glb",
+   "cena": "submarino_interior.json",
+   "descricao": "Submarino gigante por dentro: andar dos pobres (chapa, beliches, fila da ração, dutos) e dos ricos (banquete, lustres), átrio com escada e portão, eclusa com a placa da regra, escotilhas com mar falso."
+  },
+  {
+   "nome": "tartaruga_gigante",
+   "tipo": "cenario",
+   "glb": "tartaruga_gigante.glb",
+   "cena": "tartaruga_gigante.json",
+   "descricao": "Tartaruga marinha colossal (casco 400 x 500, topo z 75; pescoço caminhável de ~170 com dobras de apoio; cabeça com bico; olhos leitosos de raio 9 com pálpebras móveis; nadadeiras e cauda). Feita para levar a cidade_casco nas costas. Água de referência agua_ref em z 0."
+  },
+  {
+   "nome": "torre_clima",
+   "tipo": "cenario",
+   "glb": "torre_clima.glb",
+   "cena": "torre_clima.json",
+   "descricao": "Torre do Clima sobre a fronteira: base com grade e tubos gigantes, fachada escalavel e plataforma de controle no topo com alavanca, botao do alto-falante e nucleo."
+  },
+  {
+   "nome": "vagao_cinema",
+   "tipo": "cenario",
+   "glb": "vagao_cinema.glb",
+   "cena": "vagao_cinema.json",
+   "descricao": "Vagão cinema por dentro (episódio do trem): tela iluminada com cortinas de veludo e caixas de som, 12 poltronas vermelhas em 6 fileiras com degraus e frisos dourados (vagas vc_seat_slot_r_c), corredor central livre, pipocas/copos, projetor de rolos no teto, máquina de pipoca e cortinas entreabertas revelando as janelas espaciais. 12 x 56,8 x 14,6."
+  },
+  {
+   "nome": "vagao_fazenda",
+   "tipo": "cenario",
+   "glb": "vagao_fazenda.glb",
+   "cena": "vagao_fazenda.json",
+   "descricao": "Vagão fazenda por dentro (episódio do trem): canteiros com alface, cenoura, tomate e milho, luzes de cultivo, curral com feno, fardos, cocho e bebedouro, ferramentas e sacos; mesma casca dos vagões (janelas com céu falso). 12 x 56,8 x 14,6."
+  },
+  {
+   "nome": "vagao_residencial",
+   "tipo": "cenario",
+   "glb": "vagao_residencial.glb",
+   "cena": "vagao_residencial.json",
+   "descricao": "Vagão residencial por dentro (episódio do trem): corredor com tapete, 14 janelas com o céu falso atrás do vidro, cabines com bancos estofados e mesinhas, bagageiros com malas, teto abobadado, portas laterais e de intercomunicação, 2 sirenes; janela d_4 com estados inteira/rachada/quebrada. 12 x 56 x 14,6."
+  },
+  {
+   "nome": "vagao_sala_aula",
+   "tipo": "cenario",
+   "glb": "vagao_sala_aula.glb",
+   "cena": "vagao_sala_aula.json",
+   "descricao": "Vagão sala de aula por dentro (episódio do trem): lousa verde com esquema da órbita do Expresso Círculo, mesa do professor com globo, 10 carteiras em 2 colunas com corredor livre (vagas vs_desk_slot_r_c), estante, mural, relógio, cartazes e janelas com céu espacial falso. 12 x 56,8 x 14,6."
+  },
+  {
+   "nome": "velha_pedreira",
+   "tipo": "cenario",
+   "glb": "velha_pedreira.glb",
+   "cena": "velha_pedreira.json",
+   "descricao": "Velha pedreira de pedra cinza com veios brancos: paredes de corte em bancadas, blocos cortados, duas estátuas inacabadas, guindaste de madeira, andaime, ferramentas, carrinho de mão e cancela com placa. 90 x 70."
+  },
+  {
+   "nome": "vila_neve",
+   "tipo": "cenario",
+   "glb": "vila_neve.glb",
+   "catalogo": "Cenarios",
+   "descricao": "Vila medieval na neve: casas enxaimel, praça com pinheiro antigo, rua para a montanha, lampiões, placa da regra."
+  },
+  {
+   "nome": "vila_profecia",
+   "tipo": "cenario",
+   "glb": "vila_profecia.glb",
+   "cena": "vila_profecia.json",
+   "descricao": "Vila da profecia: praça com vaga para a rocha, igreja com sino, casas claras de palha, poço, barracas, milharal, colinas e bosques 360°."
+  },
+  {
+   "nome": "PROP_ASAS_ANJO",
+   "tipo": "objeto",
+   "glb": "props/PROP_ASAS_ANJO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Asas de anjo brancas com penas em camadas e base dourada, no espaço do avatar R6; três formas com a mesma topologia (aberta, fechada, batida) para animar por morph."
+  },
+  {
+   "nome": "PROP_BALDE_FURADO",
+   "tipo": "objeto",
+   "glb": "props/PROP_BALDE_FURADO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Balde metalico furado e amassado com alca e agua no fundo."
+  },
+  {
+   "nome": "PROP_BANDEIRA_CHEGADA",
+   "tipo": "objeto",
+   "glb": "props/PROP_BANDEIRA_CHEGADA.glb",
+   "catalogo": "Props/Jogo",
+   "descricao": "Bandeira de chegada de fase de videogame (design próprio): base de pedra, mastro branco com anéis e bola dourados, bandeira quadriculada ondulada 'bandeira_pano'. 3,6 x 3,6 x 17."
+  },
+  {
+   "nome": "PROP_BARREIRA_QUEBRADA",
+   "tipo": "objeto",
+   "glb": "props/PROP_BARREIRA_QUEBRADA.glb",
+   "catalogo": "Props/Cenario",
+   "descricao": "Trecho leste da barricada do bunker derrubado (x 63, y −44..−16): jerseys tombados, chapas amassadas, estacas quebradas, sacos e entulho; peças com pivô na base para animar a queda."
+  },
+  {
+   "nome": "PROP_BILHETE_MAE",
+   "tipo": "objeto",
+   "glb": "props/PROP_BILHETE_MAE.glb",
+   "catalogo": "Props",
+   "descricao": "Bilhete da mãe em dois estados: bilhete_dobrado (dobrado em quatro, com fita adesiva bilhete_fita) e bilhete_aberto (folha 1,6 × 2,0 com vincos em cruz e UV 0..1 para escrever a letra no three.js sobre texturas/bilhete_mae/papel.png)."
+  },
+  {
+   "nome": "PROP_CABELOS_DESTAQUE",
+   "tipo": "objeto",
+   "glb": "props/PROP_CABELOS_DESTAQUE.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "8 cabelos de mechas pontudas para antagonistas e coadjuvantes (repicado, maria-chiquinha, espetado, ondulado com flor, longo em camadas, topete, franja lateral, coque). No espaço do avatar; prender ao osso cabeca."
+  },
+  {
+   "nome": "PROP_CAPA_VILAO",
+   "tipo": "objeto",
+   "glb": "capa_vilao.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Capa preta longa de bordas rasgadas com capuz erguido/abaixado e broche, no espaço do avatar R6."
+  },
+  {
+   "nome": "PROP_CASCO_TARTARUGA",
+   "tipo": "objeto",
+   "glb": "props/PROP_CASCO_TARTARUGA.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Casco de tartaruga para as costas de um avatar (escudos hexagonais); origem no encaixe das costas"
+  },
+  {
+   "nome": "PROP_COCO_GELADO",
+   "tipo": "objeto",
+   "glb": "props/PROP_COCO_GELADO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Coco verde gelado com canudo listrado e sombrinha de papel, para segurar na mão."
+  },
+  {
+   "nome": "PROP_COLAR_CHAVE",
+   "tipo": "objeto",
+   "glb": "props/PROP_COLAR_CHAVE.glb",
+   "catalogo": "Props",
+   "descricao": "Colar da mãe: cordão de couro com chavinha de latão (chavinha com origem no anel, solta para encaixar na fechadura do escotilha_gigante). Feito nas coordenadas do avatar R6: na origem do protagonista, veste no pescoço."
+  },
+  {
+   "nome": "PROP_CONTROLE_VIDEOGAME",
+   "tipo": "objeto",
+   "glb": "props/PROP_CONTROLE_VIDEOGAME.glb",
+   "catalogo": "Props/Jogo",
+   "descricao": "Controle de videogame de design próprio com adesivo 'JOGADOR 2' (ctl_adesivo), barra de luz ctl_luz e corpo ctl_corpo. 3,1 x 1,7 x 0,6."
+  },
+  {
+   "nome": "PROP_DESENHO_VULTO",
+   "tipo": "objeto",
+   "glb": "props/PROP_DESENHO_VULTO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Caderno de desenho com espiral metálica, lápis encaixado na lateral e desenho a lápis de cor do vulto da menina na janela com estrelas ('O VULTO NA JANELA'). Origem na borda inferior central, desenho para −Y. 1,9 × 0,2 × 2,2."
+  },
+  {
+   "nome": "PROP_DIARIO_ANJO",
+   "tipo": "objeto",
+   "glb": "props/PROP_DIARIO_ANJO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Diario minusculo da anjinha Mila em duas pecas (da_fechado e da_aberto com paginas escritas e manchas de lagrima) + lapis dourado (da_lapis). Origem no centro da base."
+  },
+  {
+   "nome": "PROP_ESCOTILHA_GIGANTE",
+   "tipo": "objeto",
+   "glb": "props/PROP_ESCOTILHA_GIGANTE.glb",
+   "catalogo": "Props/Cenario",
+   "descricao": "Escotilha gigante de aço rebitado (raio 12,6) com aro, colar de pedra e faixa de aviso; tampa esc_tampa com origem na dobradiça (gire em Y: 0 fechada, +1,9 aberta para cima), fechadura minúscula de latão esc_fechadura no centro da face de dentro. Encaixa no gargalo do poco_planeta (centro (0,0,660))."
+  },
+  {
+   "nome": "PROP_ESPANTALHO",
+   "tipo": "objeto",
+   "glb": "props/PROP_ESPANTALHO.glb",
+   "catalogo": "Props/Cenario",
+   "descricao": "Espantalho de treino: estaca em cruz, cabeça de estopa com rosto costurado, chapéu de palha solto, camisa xadrez remendada."
+  },
+  {
+   "nome": "PROP_ESPELHO_AVO",
+   "tipo": "objeto",
+   "glb": "props/PROP_ESPELHO_AVO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Espelho retangular laranja (referência clássica brasileira) de bordas arredondadas do avô (2,60 x 0,75 x 3,85): moldura de plástico laranja com argolinha no topo, 3 arranhões fundos de garra, vidro refletor com rachadura e alças de couro nas costas."
+  },
+  {
+   "nome": "PROP_ESTATUAS_PEDRA",
+   "tipo": "objeto",
+   "glb": "props/PROP_ESTATUAS_PEDRA.glb",
+   "catalogo": "Props/Cenario",
+   "descricao": "10 estátuas de pedra cinza com veios brancos (avatares de blocos em poses congeladas) sobre pedestais de rocha, e uma versão partida ao meio com entulho. Altura ~6,6 com pedestal."
+  },
+  {
+   "nome": "PROP_ESTILINGUES",
+   "tipo": "objeto",
+   "glb": "props/PROP_ESTILINGUES.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Estilingues de forquilha natural (madeira clara do dia, escura da noite, e um puxado em mira) com couro e borracha, 8 pedras de munição e um saco de couro com pedras."
+  },
+  {
+   "nome": "PROP_GALOES_AGUA",
+   "tipo": "objeto",
+   "glb": "props/PROP_GALOES_AGUA.glb",
+   "catalogo": "Props",
+   "descricao": "Galões de água na vara: vara de madeira com pano no ombro direito (galoes_vara) e dois galões azuis de plástico com água, tampa, alça e cordas (galao_frente, galao_tras; origem na amarração, balançam girando em X). Feito nas coordenadas do avatar R6."
+  },
+  {
+   "nome": "PROP_GOL_FUTEBOL",
+   "tipo": "objeto",
+   "glb": "props/PROP_GOL_FUTEBOL.glb",
+   "catalogo": "Props/Jogo",
+   "descricao": "Gol de futebol com rede (18 × 7,2) e bola de gomos."
+  },
+  {
+   "nome": "PROP_GUARDA_CHUVA",
+   "tipo": "objeto",
+   "glb": "props/PROP_GUARDA_CHUVA.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Guarda-chuva aberto estilizado com cabo curvo e copa recolorivel (gc_copa)."
+  },
+  {
+   "nome": "PROP_ITENS_BUNKER",
+   "tipo": "objeto",
+   "glb": "props/PROP_ITENS_BUNKER.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Itens do bunker: radio_walkie (+ luz), caixa_som (+ luz), panela, chave_inglesa."
+  },
+  {
+   "nome": "PROP_ITENS_ESCOLA_MAGIA",
+   "tipo": "objeto",
+   "glb": "itens_escola_magia.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Pulseira trançada (2 metades), livros voadores gigantes, lápis inteiro/quebrado, bandeirolas e barraca de festival."
+  },
+  {
+   "nome": "PROP_ITENS_SUBMARINO",
+   "tipo": "objeto",
+   "glb": "props/PROP_ITENS_SUBMARINO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Itens do submarino: boné amarelo do Tobias (nas coordenadas do avatar), barata (para enxame), tigela de ração de lata e o banquete (bolo de dois andares, frango assado, fruteira, jarra e taças)."
+  },
+  {
+   "nome": "PROP_LANTERNA_MAE",
+   "tipo": "objeto",
+   "glb": "props/PROP_LANTERNA_MAE.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Lanterna antiga de latão e vidro âmbar da mãe (luz interna emissiva lanterna_luz, alça em arco). Origem no centro da base; topo da alça (pega) em z 1,68 (empty lanterna_pega); altura ~1,7."
+  },
+  {
+   "nome": "PROP_MILHO",
+   "tipo": "objeto",
+   "glb": "props/PROP_MILHO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Milho: espiga crua com palha, no espeto cru e assado com pontos tostados."
+  },
+  {
+   "nome": "PROP_MOCHILA",
+   "tipo": "objeto",
+   "glb": "props/PROP_MOCHILA.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Mochila escolar de blocos arredondados azul-royal com bolso frontal laranja, ziperes metalicos, alca de topo e alcas acolchoadas nas costas. Origem no centro da base, frente -Y. 2,3 x 1,7 x 2,7."
+  },
+  {
+   "nome": "PROP_ONIBUS_FUGA",
+   "tipo": "objeto",
+   "glb": "props/PROP_ONIBUS_FUGA.glb",
+   "catalogo": "Props/Veiculos",
+   "descricao": "Ônibus do Seu Bento PRONTO PARA A FUGA (variação do onibus_remendado): as 4 rodas no chão (z 0), chapas soldadas, grades, aríete em V, bagageiro com estepe e galões, faróis extras. Frente -Y."
+  },
+  {
+   "nome": "PROP_ONIBUS_REMENDADO",
+   "tipo": "objeto",
+   "glb": "props/PROP_ONIBUS_REMENDADO.glb",
+   "catalogo": "Props/Veiculos",
+   "descricao": "Ônibus escolar velho e remendado do Seu Bento EM CONSTRUÇÃO (variação do onibus da escola): sem rodas, sobre cavaletes; chapas soldadas, grades, aríete em V, bagageiro, faróis extras. Frente -Y."
+  },
+  {
+   "nome": "PROP_PAO_QUEIMADO",
+   "tipo": "objeto",
+   "glb": "props/PROP_PAO_QUEIMADO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Assadeira com 6 pães franceses carbonizados, rachaduras em brasa."
+  },
+  {
+   "nome": "PROP_PLACA_CONTAGEM",
+   "tipo": "objeto",
+   "glb": "props/PROP_PLACA_CONTAGEM.glb",
+   "catalogo": "Props/Cenario",
+   "descricao": "Placa de contagem de dias do bunker: tábuas, faixa de título (pc_titulo_face) e quadro-negro do número (pc_numero_face), UV 0..1."
+  },
+  {
+   "nome": "PROP_POTES_CASA",
+   "tipo": "objeto",
+   "glb": "props/PROP_POTES_CASA.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "7 potes de vidro com tampa separada (picles, geleia, prego, mel, azeitona, pimenta, biscoito) e bandeja de madeira"
+  },
+  {
+   "nome": "PROP_PRATO_COMIDA",
+   "tipo": "objeto",
+   "glb": "props/PROP_PRATO_COMIDA.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Conjunto de almoco: prato fundo fosco off-white com macarrao/almondegas, colher, copo de suco e peca separada pc_caco_vidro para o flashback. Origem no centro da base do prato."
+  },
+  {
+   "nome": "PROP_RAMPA_SKATE_IMPROVISADA",
+   "tipo": "objeto",
+   "glb": "props/PROP_RAMPA_SKATE_IMPROVISADA.glb",
+   "catalogo": "Props/Cenario",
+   "descricao": "Rampa de skate improvisada do Léo (kicker 38×16×15): portas, mesas e placas como peças soltas (rampa_peca_i_e/d), borda de aço, vigas, caixotes, pneus, tambores."
+  },
+  {
+   "nome": "PROP_ROCHA_PROFECIA",
+   "tipo": "objeto",
+   "glb": "props/PROP_ROCHA_PROFECIA.glb",
+   "catalogo": "Props/Cenario",
+   "descricao": "Rocha da profecia: monólito entalhado com o herói caindo e o demônio, texto em português e o fim da profecia tapado por tufos de musgo soltos."
+  },
+  {
+   "nome": "PROP_ROUPAS_OFICIOS",
+   "tipo": "objeto",
+   "glb": "props/PROP_ROUPAS_OFICIOS.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Roupas de ofícios para o figurante: chapéu e avental de padeiro, bolsa e carta de carteiro, luvas e número de goleiro."
+  },
+  {
+   "nome": "PROP_SELETOR_CINTO",
+   "tipo": "objeto",
+   "glb": "props/PROP_SELETOR_CINTO.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Cinto com seletor redondo digital: aro laranja giratório serrilhado, tela redonda para o número, 12 LEDs (11-12 vermelhos) e trava de latão quebrável"
+  },
+  {
+   "nome": "PROP_SETA_JOGADOR",
+   "tipo": "objeto",
+   "glb": "props/PROP_SETA_JOGADOR.glb",
+   "catalogo": "Props/Jogo",
+   "descricao": "Seta amarela 3D que marca o personagem do jogador; ponta na origem, aponta para baixo"
+  },
+  {
+   "nome": "PROP_SKATE",
+   "tipo": "objeto",
+   "glb": "props/PROP_SKATE.glb",
+   "catalogo": "Props/Personagem",
+   "descricao": "Skate do Léo: shape com kick, lixa, chama laranja embaixo, trucks e rodas. Rodas em z=0, bico para -Y."
+  },
+  {
+   "nome": "PROP_TREM_ESPACIAL",
+   "tipo": "objeto",
+   "glb": "props/PROP_TREM_ESPACIAL.glb",
+   "catalogo": "Props/Veiculos",
+   "descricao": "Trem de passageiros retrô-futurista (design próprio): locomotiva de bico aerodinâmico 'EXPRESSO CÍRCULO' + 2 vagões; azul-marinho, faixa creme, frisos dourados; janelas com tampas de aço (*_tampas) sobre vidro (*_vidros); portas de correr nomeadas. Locomotiva ~12 x 72 x 20; vagão 12 x 59 x 19,7."
+  },
+  {
+   "nome": "PROP_TRILHO_ANEL",
+   "tipo": "objeto",
+   "glb": "props/PROP_TRILHO_ANEL.glb",
+   "catalogo": "Props/Veiculos",
+   "descricao": "Ferrovia circular de raio 160 para o trem_espacial (bitola 9). Trilhos, dormentes, fixações; versão espaço (treliça de aço + balizas azuis) e versão planeta (lastro de brita). Diâmetro ~342."
+  },
+  {
+   "nome": "arbusto",
+   "tipo": "objeto",
+   "glb": "props/arbusto.glb",
+   "catalogo": "Props/Natureza",
+   "descricao": "Arbusto com folhas 3D"
+  },
+  {
+   "nome": "arvore_a",
+   "tipo": "objeto",
+   "glb": "props/arvore_a.glb",
+   "catalogo": "Props/Natureza",
+   "descricao": "Árvore redonda, copa em tufos com folhas 3D"
+  },
+  {
+   "nome": "arvore_a_longe",
+   "tipo": "objeto",
+   "glb": "props/arvore_a_longe.glb",
+   "catalogo": "Props/Natureza",
+   "descricao": "Versão leve da arvore_a, para fundos e florestas"
+  },
+  {
+   "nome": "arvore_b",
+   "tipo": "objeto",
+   "glb": "props/arvore_b.glb",
+   "catalogo": "Props/Natureza",
+   "descricao": "Árvore alta verde-clara, folhas 3D"
+  },
+  {
+   "nome": "arvore_b_longe",
+   "tipo": "objeto",
+   "glb": "props/arvore_b_longe.glb",
+   "catalogo": "Props/Natureza",
+   "descricao": "Versão leve da arvore_b, para fundos e florestas"
+  },
+  {
+   "nome": "arvore_c",
+   "tipo": "objeto",
+   "glb": "props/arvore_c.glb",
+   "catalogo": "Props/Natureza",
+   "descricao": "Árvore grande e aberta, galhos à vista, folhas 3D"
+  },
+  {
+   "nome": "arvore_c_longe",
+   "tipo": "objeto",
+   "glb": "props/arvore_c_longe.glb",
+   "catalogo": "Props/Natureza",
+   "descricao": "Versão leve da arvore_c, para fundos e florestas"
+  },
+  {
+   "nome": "arvore_d",
+   "tipo": "objeto",
+   "glb": "props/arvore_d.glb",
+   "catalogo": "Props/Natureza",
+   "descricao": "Árvore pequena, folhas 3D"
+  },
+  {
+   "nome": "arvore_d_longe",
+   "tipo": "objeto",
+   "glb": "props/arvore_d_longe.glb",
+   "catalogo": "Props/Natureza",
+   "descricao": "Versão leve da arvore_d, para fundos e florestas"
+  },
+  {
+   "nome": "banco",
+   "tipo": "objeto",
+   "glb": "props/banco.glb",
+   "catalogo": "Props/Mobiliario",
+   "descricao": "Banco de praça"
+  },
+  {
+   "nome": "carro0",
+   "tipo": "objeto",
+   "glb": "props/carro0.glb",
+   "catalogo": "Props/Veiculos",
+   "descricao": "Carro"
+  },
+  {
+   "nome": "carro1",
+   "tipo": "objeto",
+   "glb": "props/carro1.glb",
+   "catalogo": "Props/Veiculos",
+   "descricao": "Carro"
+  },
+  {
+   "nome": "carro2",
+   "tipo": "objeto",
+   "glb": "props/carro2.glb",
+   "catalogo": "Props/Veiculos",
+   "descricao": "Carro"
+  },
+  {
+   "nome": "carro3",
+   "tipo": "objeto",
+   "glb": "props/carro3.glb",
+   "catalogo": "Props/Veiculos",
+   "descricao": "Carro"
+  },
+  {
+   "nome": "carro4",
+   "tipo": "objeto",
+   "glb": "props/carro4.glb",
+   "catalogo": "Props/Veiculos",
+   "descricao": "Carro"
+  },
+  {
+   "nome": "casa_0",
+   "tipo": "objeto",
+   "glb": "props/casa_0.glb",
+   "catalogo": "Construcoes/Casas",
+   "descricao": "Casa de madeira do bairro"
+  },
+  {
+   "nome": "casa_1",
+   "tipo": "objeto",
+   "glb": "props/casa_1.glb",
+   "catalogo": "Construcoes/Casas",
+   "descricao": "Casa de madeira do bairro"
+  },
+  {
+   "nome": "casa_2",
+   "tipo": "objeto",
+   "glb": "props/casa_2.glb",
+   "catalogo": "Construcoes/Casas",
+   "descricao": "Casa de madeira do bairro"
+  },
+  {
+   "nome": "casa_3",
+   "tipo": "objeto",
+   "glb": "props/casa_3.glb",
+   "catalogo": "Construcoes/Casas",
+   "descricao": "Casa de madeira do bairro"
+  },
+  {
+   "nome": "casa_4",
+   "tipo": "objeto",
+   "glb": "props/casa_4.glb",
+   "catalogo": "Construcoes/Casas",
+   "descricao": "Casa de madeira do bairro"
+  },
+  {
+   "nome": "casa_5",
+   "tipo": "objeto",
+   "glb": "props/casa_5.glb",
+   "catalogo": "Construcoes/Casas",
+   "descricao": "Casa de madeira do bairro"
+  },
+  {
+   "nome": "casa_6",
+   "tipo": "objeto",
+   "glb": "props/casa_6.glb",
+   "catalogo": "Construcoes/Casas",
+   "descricao": "Casa de madeira do bairro"
+  },
+  {
+   "nome": "casa_7",
+   "tipo": "objeto",
+   "glb": "props/casa_7.glb",
+   "catalogo": "Construcoes/Casas",
+   "descricao": "Casa de madeira do bairro"
+  },
+  {
+   "nome": "janela_a",
+   "tipo": "objeto",
+   "glb": "props/janela_a.glb",
+   "catalogo": "Construcoes/Detalhes",
+   "descricao": "Janela de escola com desenhos"
+  },
+  {
+   "nome": "janela_b",
+   "tipo": "objeto",
+   "glb": "props/janela_b.glb",
+   "catalogo": "Construcoes/Detalhes",
+   "descricao": "Janela de escola com desenhos"
+  },
+  {
+   "nome": "janela_c",
+   "tipo": "objeto",
+   "glb": "props/janela_c.glb",
+   "catalogo": "Construcoes/Detalhes",
+   "descricao": "Janela de escola com desenhos"
+  },
+  {
+   "nome": "onibus",
+   "tipo": "objeto",
+   "glb": "props/onibus.glb",
+   "catalogo": "Props/Veiculos",
+   "descricao": "Ônibus escolar amarelo"
+  },
+  {
+   "nome": "poste",
+   "tipo": "objeto",
+   "glb": "props/poste.glb",
+   "catalogo": "Props/Mobiliario",
+   "descricao": "Poste com globo"
+  }
+ ]
+}

@@ -14,7 +14,7 @@ videos/**/work/
 *.mp3
 __pycache__/
 node_modules/
-biblioteca/gltf/
+biblioteca/gltf/*.log
 
 # rascunhos e referências de modelagem (apagados ao aprovar ou reprovar)
 biblioteca/rascunho/
