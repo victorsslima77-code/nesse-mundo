@@ -183,6 +183,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `itens_escola_magia` | `PROP_ITENS_ESCOLA_MAGIA` | Props/Personagem | `pulseira_couro` (conta azul emissiva) e `pulseira_preta`, `livro_0..3` (livros gigantes abertos para voar), `lapis` e `lapis_quebrado_a/_b`, `bandeirolas`, `barraca_festival` (seção própria abaixo) | vários | `scripts/modelos/itens_escola_magia.py` |
 | `muralha_gigante` | `CENARIO_MURALHA_GIGANTE` | Cenarios | Muralha anelar de pedra antiga em volta da `praca_festival` (mesma origem): 100 acima da cidade, mar de fora em z 92, contrafortes, cornijas, passarela com ameias e lanternas, corda de subida, placa da regra e setor sul em 64 blocos soltos com rachaduras para a enchente (seção própria abaixo) | Ø ~384 × 130 (z −30 a 105) | `scripts/modelos/muralha_gigante.py` |
 | `mar_submerso` | `CENARIO_MAR_SUBMERSO` | Cenarios | Mar em volta da `muralha_gigante` (mesma origem): água de referência em z 92 até r 4000, 30 prédios afundados (topos z 100–185) com janelas, telhados equipados e limo na linha d'água, skyline distante e camada `ms_vida_*` (varais, hortas, barracas, lanternas, escadas de corda, pontes de corda, barcos, feira flutuante) para vazio × habitado (seção própria abaixo) | r 186 a 2600 | `scripts/modelos/mar_submerso.py` |
+| `cozinha_leo` | `CENARIO_COZINHA_LEO` | Cenarios | Cozinha de casa (episódio "A muralha"): lajota, faixa de azulejo, bancada com pia e fogão, geladeira retrô, guarda-louça alto (topo z 8,5), mesa e 4 cadeiras soltas, vassoura solta, porta para a rua com casas em frente, janela, luminária pendente, teto removível (seção própria abaixo) | 36 × 28 × 16 (+ rua lá fora) | `scripts/modelos/cozinha_leo.py` |
 | `cidade_muralha` | `CENARIO_CIDADE_MURALHA` | Cenarios | Cidade tomada por zumbis cercada por muro gigante de concreto (seção própria abaixo) | 840 × 980 (+ colinas até r 900) | `scripts/modelos/cidade_muralha.py` |
 | `bunker_patio` | `CENARIO_BUNKER_PATIO` | Cenarios | Bunker dos sobreviventes: barricada, abrigo, garagem, horta e pátio (seção própria abaixo); mesmo sistema da `cidade_muralha` | 128 × 128 | `scripts/modelos/bunker_patio.py` |
 | `rampa_skate_improvisada` | `PROP_RAMPA_SKATE_IMPROVISADA` | Props/Cenario | Kicker curvo de 38 × 16 × 15 feito de portas, mesas e placas de trânsito (peças soltas `rampa_peca_<i>_<e/d>`, i = 0 no pé a 9 na borda), borda de aço, vigas, caixotes, pneus, tambores. Origem no pé (y −19), sobe para +Y; perfil z = 15·t^2,2 com t = (y+19)/38 | 20 × 38 × 15 | `scripts/modelos/rampa_skate_improvisada.py` |
@@ -1241,3 +1242,24 @@ Câmeras (`CAM_MAR_SUBMERSO`): `cam_ms_topo_muralha` (4, −178, 107) → (0, �
 
 - **Pontos bons para personagens:** telhados (z = topo + 0,85; cada `ms_predio_<i>` tem o próprio), balsas da feira (z 92,5), barcos (z ~92,3).
 - **Sólidos para colisão:** `ms_predio_*`; boias e balsas de `ms_vida_feira`.
+
+## Cenário: COZINHA DO LÉO (coleção `CENARIO_COZINHA_LEO`)
+
+Origem no centro do piso; paredes em x ±18 e y ±14, pé-direito 16 (teto `cz_teto`, esconda para filmar de cima). Paredes creme lisas, piso de lajota.
+
+| Parte | Onde fica (x, y, z) | Detalhes |
+| --- | --- | --- |
+| Porta para a rua | parede −Y, vão x 6–12, até z 10,5 | `cz_porta`: origem na dobradiça (12, −13,65), aberta encostada na parede; feche girando −π em Z. A enchente entra por aqui |
+| Bancada | parede +Y, x −14 a 8, tampo z 3,75 | Armários verde-água, tampo de granito, cuba (x −6,5 a −2,5), torneira, azulejos z 4–9, prateleira com potes (z 10,5), barra com panelas (x 1–7) |
+| Fogão / geladeira | fogão x 8,4–12,4; geladeira x 12,8–17,6 (até z 11,5) | |
+| Guarda-louça alto | parede −X, x −17,8 a −14,4, y −5 a 5; topo `cz_armario_alto_topo` em z 8,85 | **Onde o Tobias fica** (sentado ou agachado no topo: a cabeça não pode passar de z 16) |
+| Mesa (solta) | `cz_mesa`, origem no chão em (−2, −1); tampo z 3,2–3,6, 9 × 5,6 | Para virar: gire π em X ou Y e suba o tampo para a linha d'água. Toalha, fruteira e frutas soltas por cima (`cz_toalha`, `cz_fruteira`, `cz_fruta_*`) |
+| Cadeiras (soltas) | `cz_cadeira_0..3` em (−4/0, −5,2) e (−4/0, 3,2); assento z 2,3 | Boiam na enchente |
+| Vassoura (solta) | `cz_vassoura`, origem no pé (2, −12,4), encostada na parede −Y | Cabo de z 1,2 a 8,2; Léo rema com ela |
+| Janela | parede +X, y −5 a 5, z 5–11,5 | Quintal com grama e muro, céu pintado |
+| Luzes práticas | pendente sobre a mesa (−2, −1, z 10,9) | Use PointLight ali |
+| Lá fora | y < −14,6 | Calçada, rua (y −28 a −52), casas em frente e céu (`cz_ceu_frente`) |
+
+Câmeras (`CAM_COZINHA_LEO`): `cam_cz_porta` (da porta para dentro), `cam_cz_armario` (para o guarda-louça), `cam_cz_mesa`, `cam_cz_bancada`, `cam_cz_fora` (da rua para a porta).
+
+- **Sólidos para colisão:** `cz_parede_*`, `cz_bancada_base`, `cz_fogao`, `cz_geladeira`, `cz_armario_alto`, `cz_mesa`, `cz_cadeira_*`, `cz_porta`.

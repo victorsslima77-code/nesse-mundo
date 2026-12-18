@@ -218,6 +218,13 @@
    "descricao": "Cidade tomada por zumbis cercada por muro gigante de concreto (y 60..66, altura 42) com arame farpado e holofotes; rua do muro, cidade abandonada, carro do alarme e o outro lado com estrada livre. Usa o mesmo sistema do bunker_patio."
   },
   {
+   "nome": "cozinha_leo",
+   "tipo": "cenario",
+   "glb": "cozinha_leo.glb",
+   "cena": "cozinha_leo.json",
+   "descricao": "Cozinha de casa (36 x 28 x 16): piso de lajota, paredes creme com faixa de azulejo, bancada com pia e fogão, geladeira, guarda-louça alto (topo z 8,5), mesa de madeira e 4 cadeiras soltas, vassoura solta, porta para a rua (-Y) com calçada e casas em frente, janela (+X), luminária pendente, prateleiras, panelas e teto removível."
+  },
+  {
    "nome": "cupula_cidade",
    "tipo": "cenario",
    "glb": "cupula_cidade.glb",
