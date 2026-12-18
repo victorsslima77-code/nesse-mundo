@@ -302,6 +302,13 @@
    "descricao": "Domo de céu espacial (esfera invertida R 4000) com estrelas, Via Láctea, nebulosas e sol distante; emissivo. Textura 8192x4096 gerada por fundo_espacial_tex.py."
   },
   {
+   "nome": "mar_submerso",
+   "tipo": "cenario",
+   "glb": "mar_submerso.glb",
+   "cena": "mar_submerso.json",
+   "descricao": "Oceano em z 92 em volta da muralha_gigante com 30 prédios afundados (topos de z 97 a 140) e skyline distante; camada de vida nos telhados (ms_vida_*: varais, hortas, barracas, pontes e escadas de corda, cordas até a água, barcos, lanternas e feira flutuante) para alternar entre mundo vazio e habitado."
+  },
+  {
    "nome": "montanha_neve",
    "tipo": "cenario",
    "glb": "montanha_neve.glb",

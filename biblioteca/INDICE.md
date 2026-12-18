@@ -182,6 +182,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `capa_vilao` | `PROP_CAPA_VILAO` | Props/Personagem | Capa preta longa de bordas rasgadas (forro roxo) com `capuz_erguido` / `capuz_abaixado` e broche, já no espaço do avatar R6 (seção própria abaixo) | 5,7 × 3,2 × 5,5 | `scripts/modelos/capa_vilao.py` |
 | `itens_escola_magia` | `PROP_ITENS_ESCOLA_MAGIA` | Props/Personagem | `pulseira_couro` (conta azul emissiva) e `pulseira_preta`, `livro_0..3` (livros gigantes abertos para voar), `lapis` e `lapis_quebrado_a/_b`, `bandeirolas`, `barraca_festival` (seção própria abaixo) | vários | `scripts/modelos/itens_escola_magia.py` |
 | `muralha_gigante` | `CENARIO_MURALHA_GIGANTE` | Cenarios | Muralha anelar de pedra antiga em volta da `praca_festival` (mesma origem): 100 acima da cidade, mar de fora em z 92, contrafortes, cornijas, passarela com ameias e lanternas, corda de subida, placa da regra e setor sul em 64 blocos soltos com rachaduras para a enchente (seção própria abaixo) | Ø ~384 × 130 (z −30 a 105) | `scripts/modelos/muralha_gigante.py` |
+| `mar_submerso` | `CENARIO_MAR_SUBMERSO` | Cenarios | Mar em volta da `muralha_gigante` (mesma origem): água de referência em z 92 até r 4000, 30 prédios afundados (topos z 100–185) com janelas, telhados equipados e limo na linha d'água, skyline distante e camada `ms_vida_*` (varais, hortas, barracas, lanternas, escadas de corda, pontes de corda, barcos, feira flutuante) para vazio × habitado (seção própria abaixo) | r 186 a 2600 | `scripts/modelos/mar_submerso.py` |
 | `cidade_muralha` | `CENARIO_CIDADE_MURALHA` | Cenarios | Cidade tomada por zumbis cercada por muro gigante de concreto (seção própria abaixo) | 840 × 980 (+ colinas até r 900) | `scripts/modelos/cidade_muralha.py` |
 | `bunker_patio` | `CENARIO_BUNKER_PATIO` | Cenarios | Bunker dos sobreviventes: barricada, abrigo, garagem, horta e pátio (seção própria abaixo); mesmo sistema da `cidade_muralha` | 128 × 128 | `scripts/modelos/bunker_patio.py` |
 | `rampa_skate_improvisada` | `PROP_RAMPA_SKATE_IMPROVISADA` | Props/Cenario | Kicker curvo de 38 × 16 × 15 feito de portas, mesas e placas de trânsito (peças soltas `rampa_peca_<i>_<e/d>`, i = 0 no pé a 9 na borda), borda de aço, vigas, caixotes, pneus, tambores. Origem no pé (y −19), sobe para +Y; perfil z = 15·t^2,2 com t = (y+19)/38 | 20 × 38 × 15 | `scripts/modelos/rampa_skate_improvisada.py` |
@@ -1220,3 +1221,23 @@ Câmeras (`CAM_MURALHA_GIGANTE`): `cam_mg_aerea` (−330, −420, 230) → (0, �
 - **Pontos bons para personagens:** topo da passarela (z 100, entre r 173,4 e 182,5), pé da corda, fim da rua da escola diante da placa.
 - **Sólidos para colisão:** `mg_anel`, `mg_bloco_*`, `mg_topo`, `mg_cornijas` (contrafortes), `mg_placa_poste_*`, `mg_lanterna_poste`.
 - **Revisão com contexto:** `scripts/revisao_cenas.py` (linka outros cenários com `--link arquivo:COLECAO`, põe avatares-bloco de 5,3 com `--boneco x,y,z` e um mar de teste com `--agua z`, e renderiza as câmeras de `--cam CAM_X`).
+
+## Cenário: MAR SUBMERSO (coleção `CENARIO_MAR_SUBMERSO`)
+
+O lado de fora da `muralha_gigante` (episódio "A muralha"). **Mesma origem** da muralha e da `praca_festival`. Cidade antiga afundada: só os andares de cima dos prédios ficam fora d'água.
+
+| Parte | Onde fica (Blender) | Detalhes |
+| --- | --- | --- |
+| Água | `ms_agua`: anel z 92, de r 186 (encostado na muralha) até r 4000 | Só referência: no three.js troque pela água animada (normal map) e pela neblina do horizonte |
+| Grupo sul (resgate e feira) | `ms_predio_0..11` em 3 fileiras: y ≈ −250/−262, −325/−340 e −405/−420, x de −150 a 160 | Topos z 112–150; a feira fica no meio do grupo |
+| Prédios espalhados | `ms_predio_12..29`, r 270 a 1300 | Topos z 100–185; uns inclinados, uns com canto do telhado desabado |
+| Cada prédio | pé em z 40 (submerso) | Materiais: `ms_limo` (até z 86), `ms_molhado` (z 86–95), fachada (`ms_fachada_concreto/reboco/tijolo/azul/vidro`), `ms_janela` e `ms_janela_luz` (≈40% das janelas; emissivo 0 = apagado, ~2,5 = aceso), `ms_telhado`, `ms_borda` (peitoris, cornija, parapeito), `ms_metal` (caixa d'água, antena). Telhado com parapeito, casa de máquinas e caixa d'água |
+| Skyline | `ms_skyline`, r 1500–2600 | Caixas simples (`ms_longe`) |
+| **Vida (versão habitada)** | `ms_vida_predio_<i>` (prédios do sul e os a menos de 700 do centro), `ms_vida_pontes`, `ms_vida_feira` | Varal com roupas, horta em caixotes, barraca de lona, fio de lanternas (`ms_vida_lanterna`: 0,5 apagado / ~4 aceso), escada de corda e corda simples descendo até a água na face virada para a muralha, barco amarrado; 9 pontes de corda entre telhados do grupo sul; feira = 9 balsas com bancas e toldos num anel em volta de (−40, −300) e 10 barcos soltos |
+
+**Versões:** *vazio* = esconda `ms_vida_*` e deixe `ms_janela_luz` e `ms_vida_lanterna` apagados (o mundo "acabou"). *Habitado* = mostre `ms_vida_*` e acenda as luzes. As luzes "acendendo uma por uma" do roteiro saem do emissivo de `ms_janela_luz` (clone o material por prédio para acender em sequência).
+
+Câmeras (`CAM_MAR_SUBMERSO`): `cam_ms_topo_muralha` (4, −178, 107) → (0, −500, 90), a vista de quem subiu na muralha; `cam_ms_rasante` (−10, −200, 95), rasante entre os prédios; `cam_ms_feira` (60, −250, 104) → feira; `cam_ms_telhado` (−60, −285, 122); `cam_ms_aerea` (380, −700, 320).
+
+- **Pontos bons para personagens:** telhados (z = topo + 0,85; cada `ms_predio_<i>` tem o próprio), balsas da feira (z 92,5), barcos (z ~92,3).
+- **Sólidos para colisão:** `ms_predio_*`; boias e balsas de `ms_vida_feira`.

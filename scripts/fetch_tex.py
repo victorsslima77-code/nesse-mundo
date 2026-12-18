@@ -15,7 +15,7 @@ TEX = {"red_brick": "2k", "interlocking_concrete_pavers": "2k", "asphalt_02": "2
        # praia detalhada (bases de biblioteca/texturas/praia_d)
        "dense_sand": "1k", "damp_beach_sand": "1k", "palm_tree_bark": "1k", "weathered_planks": "1k",
        # muralha gigante (episódio da muralha)
-       "castle_brick_01": "1k", "medieval_wood": "1k"}
+       "castle_brick_01": "1k", "medieval_wood": "1k", "white_plaster_rough_01": "1k"}
 for name, res in TEX.items():
     f = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://api.polyhaven.com/files/{name}", headers=H), timeout=60).read())
     for m, key in [("Diffuse", "diff"), ("nor_gl", "nor"), ("Rough", "rough"), ("Displacement", "disp")]:
