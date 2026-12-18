@@ -659,6 +659,13 @@
    "descricao": "Itens do bunker: radio_walkie (+ luz), caixa_som (+ luz), panela, chave_inglesa."
   },
   {
+   "nome": "PROP_ITENS_ENCHENTE",
+   "tipo": "objeto",
+   "glb": "props/PROP_ITENS_ENCHENTE.glb",
+   "catalogo": "Props/Cenario",
+   "descricao": "Objetos que boiam na enchente: 2 portas soltas, 2 bacias, mesa redonda de plástico, mesinha de madeira, escorregador de parquinho, pneu, caixote de feira, isopor e boia de câmara de ar. Um objeto por item, origem na base."
+  },
+  {
    "nome": "PROP_ITENS_ESCOLA_MAGIA",
    "tipo": "objeto",
    "glb": "itens_escola_magia.glb",
