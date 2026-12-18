@@ -181,6 +181,7 @@ Cada modelo novo tem o seu próprio arquivo `.blend`, para não cair em cima de 
 | `escola_bruxaria` | `CENARIO_ESCOLA_BRUXARIA` | Cenarios | Escola de bruxaria gótica (design próprio): claustro de arenito com arcadas ogivais e rendilhado, pátio de calçamento com chafariz de dois níveis, bancos, lanternas e canteiros, salão com portal de arcos escalonados, rosácea roxa, estandartes com estrela, torre alta com agulha de ardósia e sacada, torre redonda, terraço, árvores e montanhas (seção própria abaixo) | 1800 × 1800 (prédios ~112 × 148; torre até z 126) | `scripts/modelos/escola_bruxaria.py` |
 | `capa_vilao` | `PROP_CAPA_VILAO` | Props/Personagem | Capa preta longa de bordas rasgadas (forro roxo) com `capuz_erguido` / `capuz_abaixado` e broche, já no espaço do avatar R6 (seção própria abaixo) | 5,7 × 3,2 × 5,5 | `scripts/modelos/capa_vilao.py` |
 | `itens_escola_magia` | `PROP_ITENS_ESCOLA_MAGIA` | Props/Personagem | `pulseira_couro` (conta azul emissiva) e `pulseira_preta`, `livro_0..3` (livros gigantes abertos para voar), `lapis` e `lapis_quebrado_a/_b`, `bandeirolas`, `barraca_festival` (seção própria abaixo) | vários | `scripts/modelos/itens_escola_magia.py` |
+| `muralha_gigante` | `CENARIO_MURALHA_GIGANTE` | Cenarios | Muralha anelar de pedra antiga em volta da `praca_festival` (mesma origem): 100 acima da cidade, mar de fora em z 92, contrafortes, cornijas, passarela com ameias e lanternas, corda de subida, placa da regra e setor sul em 64 blocos soltos com rachaduras para a enchente (seção própria abaixo) | Ø ~384 × 130 (z −30 a 105) | `scripts/modelos/muralha_gigante.py` |
 | `cidade_muralha` | `CENARIO_CIDADE_MURALHA` | Cenarios | Cidade tomada por zumbis cercada por muro gigante de concreto (seção própria abaixo) | 840 × 980 (+ colinas até r 900) | `scripts/modelos/cidade_muralha.py` |
 | `bunker_patio` | `CENARIO_BUNKER_PATIO` | Cenarios | Bunker dos sobreviventes: barricada, abrigo, garagem, horta e pátio (seção própria abaixo); mesmo sistema da `cidade_muralha` | 128 × 128 | `scripts/modelos/bunker_patio.py` |
 | `rampa_skate_improvisada` | `PROP_RAMPA_SKATE_IMPROVISADA` | Props/Cenario | Kicker curvo de 38 × 16 × 15 feito de portas, mesas e placas de trânsito (peças soltas `rampa_peca_<i>_<e/d>`, i = 0 no pé a 9 na borda), borda de aço, vigas, caixotes, pneus, tambores. Origem no pé (y −19), sobe para +Y; perfil z = 15·t^2,2 com t = (y+19)/38 | 20 × 38 × 15 | `scripts/modelos/rampa_skate_improvisada.py` |
@@ -1198,3 +1199,24 @@ Câmeras (`CAM_SALA_TELAO`): `cam_st_geral` (6,5, −5, 4,5) → (−3, 3, 2); `
 - **Pontos bons para personagens:** frente da mesa (x −4,5, y 0–3), atrás do púlpito (0, 4,2), chão sob o duto (−5,5, 4,5).
 - **Sólidos para colisão:** `st_paredes`, `st_mesa`, `st_pulpito`, `st_tripe_perna_*`, `st_camera_corpo`, `st_refletor_*_haste`, `st_porta`.
 
+## Cenário: MURALHA GIGANTE (coleção `CENARIO_MURALHA_GIGANTE`)
+
+Anel de pedra antiga (`castle_brick_01` em blocos grandes) em volta da cidade, para o episódio "A muralha". **Mesma origem da `praca_festival`**: carregue as duas juntas; a rua da escola (x ±6) termina no pé da muralha. Por fora fica o mar, com nível em **z 92** (só 8 abaixo do topo): a cidade está muito abaixo do mar. No three.js: (x, z, −y).
+
+| Parte | Onde fica (Blender) | Detalhes |
+| --- | --- | --- |
+| Parede | anel; face de dentro r = 168 + 4·t, face de fora r = 192 − 8·t, com t = (z + 30)/130; base z −30, topo z 100 | `mg_anel`. Materiais por faixa: `mg_pedra` (comum), `mg_pedra_musgo` (dentro, z 0–8), `mg_pedra_limo` (fora, abaixo de z 80, submersa), `mg_pedra_molhada` (fora, linha d'água z 80–96) |
+| Cornijas e contrafortes | cornijas em z 30, 62 e 90 (por fora só acima do mar); 48 contrafortes por dentro a cada 7,5°, em 3 degraus até z 88 | `mg_cornijas` (`stone_wall`) |
+| Topo | passarela em z 100 (largura ~12); parapeito de dentro até z 103,2; de fora até 102,6 com ameias até z 105,4 a cada ~5 | `mg_topo`; 24 lanternas em postes (`mg_lanterna_poste`, luz `mg_lanterna_luz` emissiva, em z ~110) |
+| **Setor sul (desaba)** | az −90° ± 20° (de x ≈ −60 a 60, em y ≈ −170 a −192) | `mg_bloco_<col>_<lin>`: col 0–7 (5° cada, de oeste para leste), lin 0–7 (16,25 de altura cada, de z −30 a 100). Origem no centro de cada bloco: anime caindo para dentro da cidade (−r) e girando. Juntos formam a parede inteira |
+| Rachaduras | setor sul, faces de dentro e de fora | `mg_racha_dentro_0..2` (do topo até a base) e `mg_racha_fora_0..2`. Esconda para a muralha inteira; mostre para a rachada |
+| Jatos d'água | 6 vazios `mg_jato_0..5` sobre as rachaduras de dentro, z ~2 a 25 | Eixo local +X aponta para o centro da cidade: origem dos jatos/partículas da enchente |
+| Corda de subida | az −78°: pé em (34,8, −163,5, 0), gancho no parapeito em z ~103 | `mg_corda` (pendurada, afastada da pedra), `mg_gancho`, `mg_corda_rolo` no chão |
+| Placa da regra | fim da rua da escola, postes em (8,5 / 17,5, −152), face em z 4,8–8,8, frente +Y (para a cidade) | `mg_placa_face` UV 0..1 para o texto no three.js; `mg_placa_moldura` |
+| Chão | anel r 138 até o pé do muro, z 0,02 | `mg_chao` (grama rala), trilha de terra `mg_trilha` (9 de largura junto ao muro), `mg_pedras_pe` (entulho) |
+
+Câmeras (`CAM_MURALHA_GIGANTE`): `cam_mg_aerea` (−330, −420, 230) → (0, −40, 30); `cam_mg_rua` (4, −40, 4) → (0, −175, 55), a rua da escola terminando na muralha; `cam_mg_base_cima` (6, −120, 3) contra-plongée; `cam_mg_topo_mar` no topo do setor sul olhando o mar; `cam_mg_topo_cidade` no topo olhando a cidade; `cam_mg_racha` (detalhe das rachaduras); `cam_mg_corda`.
+
+- **Pontos bons para personagens:** topo da passarela (z 100, entre r 173,4 e 182,5), pé da corda, fim da rua da escola diante da placa.
+- **Sólidos para colisão:** `mg_anel`, `mg_bloco_*`, `mg_topo`, `mg_cornijas` (contrafortes), `mg_placa_poste_*`, `mg_lanterna_poste`.
+- **Revisão com contexto:** `scripts/revisao_cenas.py` (linka outros cenários com `--link arquivo:COLECAO`, põe avatares-bloco de 5,3 com `--boneco x,y,z` e um mar de teste com `--agua z`, e renderiza as câmeras de `--cam CAM_X`).

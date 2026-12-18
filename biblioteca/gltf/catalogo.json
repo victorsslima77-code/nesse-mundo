@@ -218,6 +218,20 @@
    "descricao": "Cidade tomada por zumbis cercada por muro gigante de concreto (y 60..66, altura 42) com arame farpado e holofotes; rua do muro, cidade abandonada, carro do alarme e o outro lado com estrada livre. Usa o mesmo sistema do bunker_patio."
   },
   {
+   "nome": "cupula_cidade",
+   "tipo": "cenario",
+   "glb": "cupula_cidade.glb",
+   "cena": "cupula_cidade.json",
+   "descricao": "Cúpula de vidro escuro (semiesfera de raio 170) sobre a cidade, inteiriça (sem nervuras), base de concreto, postes de luz e portão ao sul. Mesma origem da praca_festival."
+  },
+  {
+   "nome": "deserto_fora",
+   "tipo": "cenario",
+   "glb": "deserto_fora.glb",
+   "cena": "deserto_fora.json",
+   "descricao": "Deserto ensolarado em volta da cupula_cidade: areia lisa, fileira de 18 estátuas + 6 vagas encostada na cúpula, dunas, rio com margens verdes e acampamento dos sumidos ao sul."
+  },
+  {
    "nome": "dois_reinos",
    "tipo": "cenario",
    "glb": "dois_reinos.glb",
@@ -295,6 +309,13 @@
    "descricao": "Montanha nevada com planalto do gigante e cordilheira (use threejs/neve_shader.js no material mon_neve)."
   },
   {
+   "nome": "muralha_gigante",
+   "tipo": "cenario",
+   "glb": "muralha_gigante.glb",
+   "cena": "muralha_gigante.json",
+   "descricao": "Muralha anelar de pedra antiga (raio ~170-192, altura 100 acima da cidade, base em z -30) em volta da praca_festival, com contrafortes, cornijas, passarela com ameias e lanternas no topo, corda de subida, placa da regra e setor sul em blocos soltos com rachaduras para a enchente. Mar de fora em z 92 (8 abaixo do topo)."
+  },
+  {
    "nome": "poco_planeta",
    "tipo": "cenario",
    "glb": "poco_planeta.glb",
@@ -314,6 +335,13 @@
    "glb": "ponte_levadica.glb",
    "cena": "ponte_levadica.json",
    "descricao": "Avenida de cidade sobre rio largo com ponte levadiça de duas folhas de aço (plv_folha_s/n giráveis), pilares de pedra, 4 torres de tijolo com cabine de vidro, cancelas, semáforos, prédios com lojas, cais com gradil, postes, árvores e morros."
+  },
+  {
+   "nome": "porao_prefeitura",
+   "tipo": "cenario",
+   "glb": "porao_prefeitura.glb",
+   "cena": "porao_prefeitura.json",
+   "descricao": "Porão de pedra da prefeitura: salão com arcos e lampiões, ~150 estátuas em fileiras, oficina do escultor ao fundo, porta com escada e saída do duto de ar."
   },
   {
    "nome": "praca_festival",
@@ -356,6 +384,13 @@
    "glb": "sala_maquina.glb",
    "cena": "sala_maquina.json",
    "descricao": "Sala da máquina da torre velha da ponte: seletor mestre gigante em forma de tampa de pote, engrenagens, tubos de energia, painel com alavanca, varanda, alçapão com escada."
+  },
+  {
+   "nome": "sala_telao",
+   "tipo": "cenario",
+   "glb": "sala_telao.glb",
+   "cena": "sala_telao.json",
+   "descricao": "Sala de transmissão da prefeitura (16 × 12 × 6,5): púlpito com fundo, câmera no tripé, mesa com monitores e alavanca do portão, janela para a praça, AO VIVO e duto."
   },
   {
    "nome": "submarino_exterior",
@@ -568,6 +603,13 @@
    "descricao": "10 estátuas de pedra cinza com veios brancos (avatares de blocos em poses congeladas) sobre pedestais de rocha, e uma versão partida ao meio com entulho. Altura ~6,6 com pedestal."
   },
   {
+   "nome": "PROP_ESTATUAS_RETRATO",
+   "tipo": "objeto",
+   "glb": "props/PROP_ESTATUAS_RETRATO.glb",
+   "catalogo": "Props/Cenario",
+   "descricao": "Estátuas-retrato de pedra: o pai (cabelo repicado) e o Léo inacabado (cabelo espetado, curativo, base em bloco bruto)."
+  },
+  {
    "nome": "PROP_ESTILINGUES",
    "tipo": "objeto",
    "glb": "props/PROP_ESTILINGUES.glb",
@@ -720,6 +762,13 @@
    "glb": "props/PROP_SKATE.glb",
    "catalogo": "Props/Personagem",
    "descricao": "Skate do Léo: shape com kick, lixa, chama laranja embaixo, trucks e rodas. Rodas em z=0, bico para -Y."
+  },
+  {
+   "nome": "PROP_TELAO_PRACA",
+   "tipo": "objeto",
+   "glb": "props/PROP_TELAO_PRACA.glb",
+   "catalogo": "Props/Cenario",
+   "descricao": "Telão gigante 16:9 (tela 24 × 13,5) sobre torres de treliça, com caixas de som e LED. Tela com UV 0..1."
   },
   {
    "nome": "PROP_TREM_ESPACIAL",
